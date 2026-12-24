@@ -41,5 +41,5 @@ To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`,
 - Artist & artwork texts are written for this site; dates and collection facts follow Wikipedia / museum records.
 - Images are from Wikimedia Commons / Wikipedia and remain the property of their respective holders. Photographs carrying CC BY-SA licences include *La plage de Dinard* by Pymouss and *Olé!* by Wilfredor (CC BY-SA 4.0). Public-domain works (Michelangelo, Bernini, Turner, Monet, Gagnon) are reproduced for non-commercial study.
 - David Hockney's paintings are still in copyright, so no originals are reproduced; the site shows original flat-colour SVG studies (`plates.js`) that only echo each work's palette and composition.
-- Fonts: logo in **Array**, body copy & controls in **Sora** (both via [Fontshare](https://www.fontshare.com/), ITF Free Font License; woff2 self-hosted in `assets/fonts/`); editorial headings in Cormorant Garamond & Noto Serif SC, Chinese body fallback Noto Sans SC (via Google Fonts, OFL).
+- Fonts: logo in **Array**, all headings & titles in **Bespoke Serif**, body copy, buttons & notes in **Sora** (all via [Fontshare](https://www.fontshare.com/), ITF Free Font License; woff2 self-hosted in `assets/fonts/`); Chinese fallbacks Noto Serif SC (headings) & Noto Sans SC (body) via Google Fonts, OFL.
 - A personal, non-commercial collection.
