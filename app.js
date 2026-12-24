@@ -109,7 +109,7 @@ function langBtn() {
 function brandBtn() {
   return (
     '<button class="brand" data-go="#/" aria-label="拾光集 LUMEN">' +
-    '<span>拾光集</span><span class="dot">·</span><span>LUMEN</span></button>'
+    '<span class="brand-cn">拾光集</span><span class="dot">·</span><span class="brand-en">LUMEN</span></button>'
   );
 }
 function dlBooksBtn(cls) {
