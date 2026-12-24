@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>拾光集 · LUMEN — 私人收藏图录</title>
+  <meta name="description" content="拾光集 LUMEN：一份关于米开朗琪罗、贝尼尼、透纳、莫奈、加尼翁与霍克尼的私人艺术收藏图录。生平、阶段、代表作、馆藏与延伸书单。">
+  <meta name="theme-color" content="#f1e9d8">
+  <meta property="og:title" content="拾光集 · LUMEN">
+  <meta property="og:description" content="Six artists, four hundred and sixty years — a private collection catalogue.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='16' fill='%23f1e9d8'/%3E%3Ccircle cx='50' cy='50' r='26' fill='%23b4492a'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <svg class="grain" aria-hidden="true" focusable="false">
+    <filter id="grain-f">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#grain-f)"/>
+  </svg>
+
+  <noscript>
+    <div style="padding:48px;font-family:Georgia,serif;max-width:640px;margin:0 auto;color:#231c14">
+      <h1>拾光集 · LUMEN</h1>
+      <p>This site needs JavaScript to draw the catalogue. / 本页面需要开启 JavaScript 才能浏览。</p>
+    </div>
+  </noscript>
+
+  <script src="data.js"></script>
+  <script src="plates.js"></script>
+  <script src="artist.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
