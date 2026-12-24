@@ -1,11 +1,11 @@
 /* =====================================================================
-   拾光集 · LUMEN — app core: state, router, cover, stage, lightbox
+   拾光集 · LUMEN — app core: state, router, gallery corridor, lightbox
    Classic script (no modules) so the site also works from file://
    ===================================================================== */
 
 const state = {
   lang: "zh",
-  view: "cover", // cover | stage | artist
+  view: "corridor", // corridor | artist
   artistIdx: 0,
   artistId: null,
   lb: null // { artistIdx, workIdx } when the lightbox is open
@@ -13,17 +13,23 @@ const state = {
 
 const LS_LANG = "lumen-lang";
 
-const TIMELINE = { from: 1475, to: 1960 };
+/* Artists are kept in chronological order; chapter numbers are derived so
+   adding a new artist only means adding one object to ARTISTS in data.js. */
+ARTISTS.sort((a, b) => a.birthYear - b.birthYear);
+ARTISTS.forEach((a, i) => { a.no = pad2(i + 1); });
 
-const SLOTS = [
-  { x: 24, y: 48, w: 300, wm: 26, r: -3.4, z: 3 },
-  { x: 50, y: 31, w: 305, wm: 27, r: 1.6, z: 2 },
-  { x: 75, y: 47, w: 305, wm: 27, r: 3.0, z: 4 },
-  { x: 39, y: 68, w: 240, wm: 23, r: 2.4, z: 5 },
-  { x: 12, y: 66, w: 215, wm: 20, r: -6.0, z: 1 },
-  { x: 89, y: 24, w: 190, wm: 17, r: 5.6, z: 1 }
-];
+/* The timeline span grows or shrinks with the artists' birth years. */
+const TIMELINE = (() => {
+  const yrs = ARTISTS.map((a) => a.birthYear);
+  const min = Math.min.apply(null, yrs);
+  const max = Math.max.apply(null, yrs);
+  let from = Math.floor((min - 5) / 10) * 10;
+  let to = Math.ceil((max + 5) / 10) * 10;
+  if (to - from < 100) to = from + 100;
+  return { from, to };
+})();
 
+/* Optional short labels for the timeline; falls back to the artist's name. */
 const SHORT_NAMES = {
   michelangelo: { zh: "米开朗琪罗", en: "Michelangelo" },
   bernini: { zh: "贝尼尼", en: "Bernini" },
@@ -79,6 +85,13 @@ function tlPct(year) {
 function dashYears(s) {
   return String(s || "").replace(/\s*—\s*/g, "–");
 }
+function shortNameOf(a) {
+  return SHORT_NAMES[a.id] ? L(SHORT_NAMES[a.id]) : L(a.name);
+}
+function spanYears() {
+  const yrs = ARTISTS.map((a) => a.birthYear);
+  return Math.max.apply(null, yrs) - Math.min.apply(null, yrs);
+}
 function prefersReduced() {
   return typeof window !== "undefined" && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
@@ -104,161 +117,95 @@ function dlBooksBtn(cls) {
 }
 
 /* ---------------------------------------------------------------------
-   Cover
+   Timeline (shared by the gallery corridor)
    --------------------------------------------------------------------- */
-function renderCover() {
-  const thumbs = ARTISTS.map((a, i) => {
-    const w = WORK_INDEX[a.cover].work;
-    const media = w.plate
-      ? plateSVG(w.plate, L(w.title))
-      : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
-    return (
-      '<button class="cover-thumb rise" style="--d:' + (0.34 + i * 0.07).toFixed(2) + '" data-artist="' + a.id + '" aria-label="' + esc(L(a.name)) + '">' +
-      media +
-      '<span class="cover-thumb-cap">' + esc(L(a.name)) + "<small>" + esc(L(a.era)) + " · " + esc(dashYears(a.years)) + "</small></span></button>"
-    );
-  }).join("");
-
-  return (
-    '<div class="cover">' +
-    '<div class="cover-sun"></div><div class="cover-sun b"></div>' +
-    '<header class="topbar">' + brandBtn() + '<div class="topbar-right">' + langBtn() + "</div></header>" +
-    '<main class="cover-main">' +
-    '<div class="cover-kicker rise" style="--d:0">' + esc(t("coverKicker")) + "</div>" +
-    '<h1 class="cover-title rise" style="--d:.06">拾光集</h1>' +
-    '<div class="cover-latin rise" style="--d:.12">LUMEN</div>' +
-    '<div class="cover-rule rise" style="--d:.16"></div>' +
-    '<div class="cover-sub rise" style="--d:.18">' + esc(t("coverSub")) + "</div>" +
-    '<p class="cover-lead rise" style="--d:.24">' + esc(t("coverLead")) + "</p>" +
-    '<div class="rise" style="--d:.32"><button class="btn-primary" data-go="#/stage">' + esc(t("enter")) + ' <span class="arr">→</span></button></div>' +
-    "</main>" +
-    '<div class="cover-index rise" style="--d:.4">' + esc(t("coverIndexHint")) + "</div>" +
-    '<div class="cover-strip">' + thumbs + "</div>" +
-    '<footer class="cover-foot">' + esc(t("credits")) + "</footer>" +
-    "</div>"
-  );
-}
-
-/* ---------------------------------------------------------------------
-   Stage
-   --------------------------------------------------------------------- */
-function stageMarkerHTML() {
+function timelineMarkersHTML() {
   return ARTISTS.map((a, i) => {
     const pct = tlPct(a.birthYear);
-    const sn = SHORT_NAMES[a.id] ? L(SHORT_NAMES[a.id]) : L(a.name);
     return (
       '<button class="tl-marker" data-tl-idx="' + i + '" style="--p:' + pct.toFixed(2) + '" aria-label="' + esc(L(a.name) + " · " + dashYears(a.years)) + '">' +
-      '<span class="tl-dot"></span><span class="tl-name">' + esc(sn) + "</span></button>"
+      '<span class="tl-dot"></span><span class="tl-name">' + esc(shortNameOf(a)) + "</span></button>"
     );
   }).join("");
 }
 
-function stageTicksHTML() {
+function timelineTicksHTML() {
   let out = "";
-  for (let y = 1480; y <= 1960; y += 10) {
+  const firstDecade = Math.ceil((TIMELINE.from + 1) / 10) * 10;
+  for (let y = firstDecade; y <= TIMELINE.to; y += 10) {
     const p = tlPct(y).toFixed(3) + "%";
     const cent = y % 100 === 0;
     out += '<span class="tl-tick' + (cent ? " century" : "") + '" style="left:' + p + '"></span>';
   }
-  for (let y = 1500; y <= 1900; y += 100) {
+  const firstCentury = Math.ceil(TIMELINE.from / 100) * 100;
+  for (let y = firstCentury; y <= TIMELINE.to; y += 100) {
     out += '<span class="tl-tick-year" style="left:' + tlPct(y).toFixed(3) + '%">' + y + "</span>";
   }
   return out;
 }
 
-function renderStage() {
-  const a = ARTISTS[state.artistIdx] || ARTISTS[0];
-  return (
-    '<div class="stage" id="stage" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
-    '<header class="topbar">' + brandBtn() +
-    '<div class="topbar-right">' + dlBooksBtn() + langBtn() + "</div></header>" +
-    '<div id="stage-head"></div>' +
-    '<div class="side side-l" id="side-l" aria-label="' + esc(t("beside")) + '"></div>' +
-    '<div class="side side-r" id="side-r"></div>' +
-    '<div id="stage-wall"></div>' +
-    '<div class="stage-hint">' + esc(t("dragHint")) + " · " + esc(t("clickHint")) + "</div>" +
-    '<div id="timeline"><div class="tl-track" id="tl-track" role="slider" aria-label="' + esc(t("timelineTitle")) + '" aria-valuemin="' + TIMELINE.from + '" aria-valuemax="' + TIMELINE.to + '" aria-valuenow="' + a.birthYear + '" tabindex="0">' +
-    '<div class="tl-pill" id="tl-pill"></div>' +
-    '<div class="tl-line"></div>' +
-    stageTicksHTML() +
-    stageMarkerHTML() +
-    "</div></div>" +
-    '<div class="stage-credit">' + esc(t("credits")) + "</div>" +
-    "</div>"
-  );
-}
-
-function wallCardHTML(w, i, artistIdx) {
-  const s = SLOTS[i] || SLOTS[SLOTS.length - 1];
-  const mirror = artistIdx % 2 === 1;
-  const x = mirror ? 100 - s.x : s.x;
-  const r = mirror ? -s.r : s.r;
+/* ---------------------------------------------------------------------
+   Gallery corridor (home)
+   --------------------------------------------------------------------- */
+function corridorCardHTML(w, i) {
   const media = w.plate
     ? plateSVG(w.plate, L(w.title))
-    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async" draggable="false">';
+    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
+  const line = w.year + (w.museum ? " · " + L(w.museum) : "");
   return (
-    '<button class="wall-card" data-work="' + w.id + '" style="--x:' + x + ";--y:" + s.y + ";--w:" + s.w + "px;--wm:" + s.wm + "vw;--r:" + r + ";--z:" + s.z + ";--i:" + i + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
-    '<span class="mat">' + media + "</span>" +
-    '<span class="cap"><span class="cap-t">' + esc(L(w.title)) + '</span><span class="cap-y">' + esc(w.year) + "</span></span></button>"
+    '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
+    '<span class="wt-media">' + media + "</span>" +
+    '<span class="wt-meta"><span class="wt-no">' + pad2(i + 1) + "</span>" +
+    '<span class="wt-title">' + esc(L(w.title)) + "</span>" +
+    '<span class="wt-year">' + esc(line) + "</span></span></button>"
   );
 }
 
-function sideBtnsHTML(list, dir) {
-  return list
-    .map((d) => {
-      const a = ARTISTS[d.idx];
-      return (
-        '<button class="side-btn" data-tl-idx="' + d.idx + '" aria-label="' + esc((dir < 0 ? t("prevArtist") : t("nextArtist")) + " · " + L(a.name)) + '">' +
-        '<span class="k">' + esc(L(a.era)) + '</span><span class="n">' + esc(L(a.name)) + "</span></button>"
-      );
-    })
-    .join("");
+function corridorSectionHTML(a, idx) {
+  const total = ARTISTS.length;
+  const cards = a.works.map((w, i) => corridorCardHTML(w, i)).join("");
+  return (
+    '<section class="g-sec" id="g-' + esc(a.id) + '" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
+    '<header class="g-head">' +
+    '<div class="g-head-main">' +
+    '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(L(a.era)) + " · " + esc(other(a.era)) + "</div>" +
+    '<h2 class="g-name"><button class="g-name-btn" data-artist="' + a.id + '">' +
+    '<span>' + esc(L(a.name)) + '</span><span class="g-alt">' + esc(other(a.name)) + "</span></button></h2>" +
+    '<div class="g-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(L(a.place)) + "</div>" +
+    "</div>" +
+    '<div class="g-head-side">' +
+    '<p class="g-epithet">' + esc(L(a.epithet)) + "</p>" +
+    '<button class="btn-outline" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " <span>→</span></button>" +
+    "</div></header>" +
+    '<div class="g-wall">' + cards + "</div>" +
+    "</section>"
+  );
 }
 
-function setActiveArtist(idx, force) {
-  const n = ARTISTS.length;
-  idx = ((idx % n) + n) % n;
-  const root = document.getElementById("stage");
-  if (!root) return;
-  if (!force && root.dataset.artist === ARTISTS[idx].id) return;
-  state.artistIdx = idx;
-  const a = ARTISTS[idx];
-  root.dataset.artist = a.id;
-  root.style.setProperty("--tint", a.color);
-  root.style.setProperty("--tint-soft", hexToRgba(a.color, 0.13));
-
-  const head = document.getElementById("stage-head");
-  if (head) {
-    head.innerHTML =
-      '<div class="stage-chapter">' + esc(a.no) + " / " + pad2(n) + " · " + esc(L(a.era)) + " · " + esc(other(a.era)) + "</div>" +
-      '<h1 class="stage-name">' + esc(L(a.name)) + '<span class="stage-alt">' + esc(other(a.name)) + "</span></h1>" +
-      '<div class="stage-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(L(a.place)) + "</div>" +
-      '<div class="stage-cta"><button class="btn-outline" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " <span>→</span></button></div>";
-  }
-
-  const wall = document.getElementById("stage-wall");
-  if (wall) {
-    const byId = {};
-    a.works.forEach((w) => (byId[w.id] = w));
-    wall.innerHTML = a.wall
-      .map((wid, i) => (byId[wid] ? wallCardHTML(byId[wid], i, idx) : ""))
-      .join("");
-    wall.setAttribute("aria-label", L(a.name));
-  }
-
-  const sl = document.getElementById("side-l");
-  const sr = document.getElementById("side-r");
-  if (sl) sl.innerHTML = sideBtnsHTML([{ idx: idx - 1 }, { idx: idx - 2 }], -1);
-  if (sr) sr.innerHTML = sideBtnsHTML([{ idx: idx + 1 }, { idx: idx + 2 }], 1);
-
-  syncTimeline();
-  if (state.view === "stage") updateTitle();
+function renderCorridor() {
+  const a0 = ARTISTS[0];
+  return (
+    '<div class="corridor" id="corridor" style="--tint:' + a0.color + ";--tint-soft:" + hexToRgba(a0.color, 0.13) + '">' +
+    '<header class="topbar">' + brandBtn() +
+    '<div class="topbar-right">' + dlBooksBtn() + langBtn() + "</div></header>" +
+    '<main class="corridor-main">' +
+    ARTISTS.map((a, i) => corridorSectionHTML(a, i)).join("") +
+    "</main>" +
+    '<footer class="g-foot">' + esc(t("credits")) + "</footer>" +
+    '<div id="timeline"><div class="tl-track" id="tl-track" role="slider" aria-label="' + esc(t("timelineTitle")) + '" aria-valuemin="' + TIMELINE.from + '" aria-valuemax="' + TIMELINE.to + '" aria-valuenow="' + a0.birthYear + '" tabindex="0">' +
+    '<div class="tl-pill" id="tl-pill"></div>' +
+    '<div class="tl-line"></div>' +
+    timelineTicksHTML() +
+    timelineMarkersHTML() +
+    "</div></div>" +
+    "</div>"
+  );
 }
 
 function syncTimeline() {
   const track = document.getElementById("tl-track");
   if (!track) return;
-  const a = ARTISTS[state.artistIdx];
+  const a = ARTISTS[state.artistIdx] || ARTISTS[0];
   const pct = tlPct(a.birthYear);
   Array.prototype.forEach.call(track.querySelectorAll(".tl-marker"), (m) => {
     const on = parseInt(m.getAttribute("data-tl-idx"), 10) === state.artistIdx;
@@ -275,26 +222,50 @@ function syncTimeline() {
   track.setAttribute("aria-valuetext", L(a.name) + " · " + dashYears(a.years));
 }
 
-let suppressIdxClick = false;
+function scrollToArtist(id, smooth) {
+  const sec = document.getElementById("g-" + id);
+  if (!sec) return;
+  const y = sec.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0) - 56;
+  window.scrollTo({ top: Math.max(0, y), behavior: smooth && !prefersReduced() ? "smooth" : "instant" });
+}
 
-function stageSelect(idx) {
+function corridorSelect(idx, opts) {
   const n = ARTISTS.length;
   idx = ((idx % n) + n) % n;
-  if (idx !== state.artistIdx || document.getElementById("stage").dataset.artist !== ARTISTS[idx].id) {
-    setActiveArtist(idx);
-  }
+  state.artistIdx = idx;
+  if (state.view !== "corridor") return;
   syncTimeline();
-  const hash = "#/stage?artist=" + ARTISTS[idx].id;
-  if (location.hash !== hash) {
+  const hash = "#/?artist=" + ARTISTS[idx].id;
+  if (typeof location !== "undefined" && location.hash !== hash) {
     try {
       history.replaceState(null, "", hash);
     } catch (e) {
       /* file:// in some browsers */
     }
   }
+  if (!opts || opts.scroll !== false) scrollToArtist(ARTISTS[idx].id, true);
 }
 
-function bindTimeline() {
+function syncCorridorFromScroll() {
+  if (state.view !== "corridor" || state.lb) return;
+  const secs = document.querySelectorAll(".g-sec");
+  if (!secs.length) return;
+  const focus = window.innerHeight * 0.34;
+  let best = 0;
+  for (let i = 0; i < secs.length; i++) {
+    if (secs[i].getBoundingClientRect().top <= focus) best = i;
+  }
+  const doc = document.documentElement;
+  if (window.innerHeight + (window.scrollY || 0) >= doc.scrollHeight - 4) best = secs.length - 1;
+  if (best !== state.artistIdx) {
+    state.artistIdx = best;
+    syncTimeline();
+  }
+}
+
+let suppressIdxClick = false;
+
+function bindCorridorTimeline() {
   const track = document.getElementById("tl-track");
   if (!track) return;
   const stops = ARTISTS.map((a) => tlPct(a.birthYear));
@@ -346,13 +317,12 @@ function bindTimeline() {
     if (!d.moved && e) {
       const mk = d.downTarget && d.downTarget.closest ? d.downTarget.closest(".tl-marker") : null;
       if (mk) {
-        stageSelect(parseInt(mk.getAttribute("data-tl-idx"), 10));
+        corridorSelect(parseInt(mk.getAttribute("data-tl-idx"), 10));
         return;
       }
     }
     const idx = e && e.clientX !== undefined ? nearestIdx(fracOf(e) * 100) : state.artistIdx;
-    if (idx !== state.artistIdx) stageSelect(idx);
-    else syncTimeline();
+    corridorSelect(idx);
   };
   track.addEventListener("pointerup", finish);
   track.addEventListener("pointercancel", () => {
@@ -364,7 +334,7 @@ function bindTimeline() {
     if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
       e.preventDefault();
       e.stopPropagation();
-      stageSelect(state.artistIdx + (e.key === "ArrowLeft" ? -1 : 1));
+      corridorSelect(state.artistIdx + (e.key === "ArrowLeft" ? -1 : 1));
     }
   });
 }
@@ -560,13 +530,10 @@ function downloadReadingList() {
 /* ---------------------------------------------------------------------
    Rendering into #app
    --------------------------------------------------------------------- */
-function renderCoverInto() {
-  document.getElementById("app").innerHTML = renderCover();
-}
-function renderStageInto() {
-  document.getElementById("app").innerHTML = renderStage();
-  setActiveArtist(state.artistIdx, true);
-  bindTimeline();
+function renderCorridorInto() {
+  document.getElementById("app").innerHTML = renderCorridor();
+  syncTimeline();
+  bindCorridorTimeline();
 }
 function renderArtistInto() {
   const a = ARTISTS[ARTIST_INDEX[state.artistId]];
@@ -575,15 +542,11 @@ function renderArtistInto() {
 }
 
 function updateTitle() {
-  let s = "拾光集 · LUMEN";
-  if (state.view === "stage") {
-    const a = ARTISTS[state.artistIdx];
-    s = L(a.name) + " · " + L(a.era) + " — " + s;
-  } else if (state.view === "artist") {
+  const zh = state.lang === "zh";
+  let s = zh ? "拾光集 · LUMEN — 作品回廊" : "拾光集 · LUMEN — The Gallery";
+  if (state.view === "artist") {
     const a = ARTISTS[ARTIST_INDEX[state.artistId]];
-    if (a) s = L(a.name) + " — " + s;
-  } else {
-    s = (state.lang === "zh" ? "拾光集 · LUMEN — 私人收藏图录" : "拾光集 · LUMEN — A Private Collection");
+    if (a) s = L(a.name) + " — 拾光集 · LUMEN";
   }
   document.title = s;
 }
@@ -593,38 +556,40 @@ function updateTitle() {
    --------------------------------------------------------------------- */
 function parseHash(hash) {
   const raw = String(hash == null ? (typeof location !== "undefined" ? location.hash : "") : hash).replace(/^#/, "");
-  if (!raw || raw === "/") return { view: "cover" };
   const parts = raw.split("?");
-  const seg = parts[0].split("/").filter(Boolean);
-  if (seg[0] === "stage") {
-    let id = null;
-    const qs = new URLSearchParams(parts[1] || "");
-    const qid = qs.get("artist");
-    if (qid && ARTIST_INDEX[qid] !== undefined) id = qid;
-    return { view: "stage", artistId: id };
-  }
+  const seg = String(parts[0] || "").split("/").filter(Boolean);
   if (seg[0] === "artist" && seg[1] && ARTIST_INDEX[seg[1]] !== undefined) {
     return { view: "artist", artistId: seg[1] };
   }
-  return { view: "cover" };
+  let id = null;
+  const qs = new URLSearchParams(parts[1] || "");
+  const qid = qs.get("artist");
+  if (qid && ARTIST_INDEX[qid] !== undefined) id = qid;
+  return { view: "corridor", artistId: id };
 }
 
 function route() {
   if (state.lb) closeLightbox();
   const r = parseHash();
-  if (r.view === "cover") {
-    state.view = "cover";
-    renderCoverInto();
-  } else if (r.view === "stage") {
-    state.view = "stage";
-    if (r.artistId) state.artistIdx = ARTIST_INDEX[r.artistId];
-    renderStageInto();
-  } else {
+  if (r.view === "artist") {
     state.view = "artist";
     state.artistId = r.artistId;
     renderArtistInto();
+    window.scrollTo({ top: 0, behavior: "instant" });
+  } else {
+    state.view = "corridor";
+    state.artistId = null;
+    if (r.artistId) state.artistIdx = ARTIST_INDEX[r.artistId];
+    renderCorridorInto();
+    if (r.artistId) {
+      scrollToArtist(r.artistId, false);
+    } else {
+      window.scrollTo({ top: 0, behavior: "instant" });
+      state.artistIdx = 0;
+      syncTimeline();
+    }
+    syncCorridorFromScroll();
   }
-  window.scrollTo(0, 0);
   updateTitle();
 }
 
@@ -640,15 +605,15 @@ function toggleLang() {
   state.lang = state.lang === "zh" ? "en" : "zh";
   try { localStorage.setItem(LS_LANG, state.lang); } catch (e) {}
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
-  if (state.view === "cover") {
-    renderCoverInto();
-    window.scrollTo(0, 0);
-  } else if (state.view === "stage") {
-    renderStageInto();
+  if (state.view === "corridor") {
+    const y = window.scrollY || 0;
+    renderCorridorInto();
+    window.scrollTo({ top: y, behavior: "instant" });
+    syncCorridorFromScroll();
   } else if (state.view === "artist") {
     const y = window.scrollY || 0;
     renderArtistInto();
-    window.scrollTo(0, y);
+    window.scrollTo({ top: y, behavior: "instant" });
   }
   updateTitle();
 }
@@ -686,7 +651,7 @@ function onDocClick(e) {
   }
   if (tgt.hasAttribute("data-tl-idx")) {
     if (suppressIdxClick) { suppressIdxClick = false; return; }
-    stageSelect(parseInt(tgt.getAttribute("data-tl-idx"), 10));
+    corridorSelect(parseInt(tgt.getAttribute("data-tl-idx"), 10));
     return;
   }
   if (tgt.hasAttribute("data-lang-toggle")) { toggleLang(); return; }
@@ -714,10 +679,19 @@ function onKeyDown(e) {
     else if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
     return;
   }
-  if (state.view === "stage") {
-    if (e.key === "ArrowRight") { e.preventDefault(); stageSelect(state.artistIdx + 1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); stageSelect(state.artistIdx - 1); }
+  if (state.view === "corridor") {
+    if (e.key === "ArrowRight") { e.preventDefault(); corridorSelect(state.artistIdx + 1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); corridorSelect(state.artistIdx - 1); }
   }
+}
+
+let corridorScrollRaf = 0;
+function onCorridorScroll() {
+  if (state.view !== "corridor" || state.lb || corridorScrollRaf) return;
+  corridorScrollRaf = requestAnimationFrame(() => {
+    corridorScrollRaf = 0;
+    syncCorridorFromScroll();
+  });
 }
 
 function init() {
@@ -729,6 +703,8 @@ function init() {
   window.addEventListener("hashchange", route);
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeyDown);
+  window.addEventListener("scroll", onCorridorScroll, { passive: true });
+  window.addEventListener("resize", onCorridorScroll);
   route();
 }
 

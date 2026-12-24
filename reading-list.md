@@ -1,6 +1,6 @@
 # 拾光集 · LUMEN — 推荐书单
 
-> 六位艺术家 · 四百六十年 · 私人收藏的延伸书桌
+> 6 位艺术家 · 462 年 · 私人收藏的延伸书桌
 
 ## 01 · 米开朗琪罗 Michelangelo（1475 — 1564）
 
@@ -237,7 +237,7 @@
 
 # 拾光集 · LUMEN — Recommended Reading
 
-> Six artists · four hundred and sixty years · the reading desk beside a private collection
+> 6 artists · 462 years · the reading desk beside a private collection
 
 ## 01 · Michelangelo 米开朗琪罗（1475 — 1564）
 

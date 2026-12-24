@@ -5,24 +5,10 @@
    ===================================================================== */
 
 const UI = {
-  coverKicker: { zh: "私人收藏 · 第一卷", en: "PRIVATE COLLECTION · VOL. I" },
-  coverSub: { zh: "六位艺术家 · 四百六十年", en: "SIX ARTISTS · FOUR HUNDRED AND SIXTY YEARS" },
-  coverLead: {
-    zh: "这里存放的不是画，是我一次又一次凝望过的光。从佛罗伦萨的大理石，到洛杉矶的泳池；从透纳的雾，到劳伦琴的雪——六个人，用各自的方式回答了同一个问题：光落在世界上，是什么样子。",
-    en: "What is kept here is not paintings, but light I have returned to, again and again. From Florentine marble to a Los Angeles swimming pool; from Turner’s mist to the snow of the Laurentians — six artists, one question: what does light look like when it falls on the world?"
-  },
-  enter: { zh: "进入收藏", en: "Enter the Collection" },
-  coverIndexHint: { zh: "点击任意一幅，直接前往该艺术家", en: "Click any image to go straight to that artist" },
-  coverFoot: {
-    zh: "图像来自 Wikimedia Commons 与 Wikipedia · 个人非商业收藏 · 霍克尼作品因版权原因以色彩示意",
-    en: "Images via Wikimedia Commons & Wikipedia · Personal, non-commercial collection · Hockney works shown as stylised colour studies for copyright reasons"
-  },
   readingList: { zh: "书单", en: "Reading List" },
   downloadList: { zh: "下载完整书单（Markdown）", en: "Download the full reading list" },
-  backTimeline: { zh: "时间轴", en: "Timeline" },
+  backTimeline: { zh: "作品回廊", en: "The Gallery" },
   timelineTitle: { zh: "时间轴", en: "Timeline" },
-  dragHint: { zh: "拖动时间轴 · 穿越四百六十年", en: "DRAG THE TIMELINE · ACROSS FOUR HUNDRED AND SIXTY YEARS" },
-  clickHint: { zh: "点击任意作品，细看片刻", en: "Click any work to linger for a moment" },
   enterArtist: { zh: "进入艺术家馆", en: "Enter the artist’s rooms" },
   enterArtistSub: { zh: "生平 · 阶段 · 代表作 · 馆藏 · 书单", en: "Life · Phases · Masterworks · Museums · Books" },
   lookCloser: { zh: "细看", en: "A closer look" },

@@ -213,7 +213,7 @@ function renderArtist(a) {
   return (
     '<div class="ap" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
     '<header class="topbar">' +
-    '<button class="ap-back" data-go="#/stage?artist=' + a.id + '">← ' + esc(t("backTimeline")) + "</button>" +
+    '<button class="ap-back" data-go="#/?artist=' + a.id + '">← ' + esc(t("backTimeline")) + "</button>" +
     '<span class="topbar-note">' + esc(a.no) + " / " + pad2(total) + "</span>" +
     '<div class="topbar-right">' + langBtn() + "</div>" +
     "</header>" +
@@ -228,13 +228,15 @@ function renderArtist(a) {
 function buildReadingList(lang) {
   const pick = (v) => (typeof v === "string" ? v : (v && (v[lang] || v.zh || v.en)) || "");
   const isZh = lang === "zh";
+  const yrs = ARTISTS.map((a) => a.birthYear);
+  const span = Math.max.apply(null, yrs) - Math.min.apply(null, yrs);
   const lines = [];
   lines.push(isZh ? "# 拾光集 · LUMEN — 推荐书单" : "# 拾光集 · LUMEN — Recommended Reading");
   lines.push("");
   lines.push(
     isZh
-      ? "> 六位艺术家 · 四百六十年 · 私人收藏的延伸书桌"
-      : "> Six artists · four hundred and sixty years · the reading desk beside a private collection"
+      ? "> " + ARTISTS.length + " 位艺术家 · " + span + " 年 · 私人收藏的延伸书桌"
+      : "> " + ARTISTS.length + " artists · " + span + " years · the reading desk beside a private collection"
   );
   lines.push("");
   ARTISTS.forEach((a) => {
