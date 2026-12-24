@@ -1,5 +1,5 @@
 /* =====================================================================
-   拾光集 · LUMEN — 收藏图录内容数据 (bilingual zh / en)
+   zooollery — 收藏图录内容数据 (bilingual zh / en)
    All artwork images live in assets/img/. Hockney works are represented by
    original stylised colour plates (no image file) for copyright reasons.
    ===================================================================== */
@@ -35,7 +35,7 @@ const UI = {
   secBooksSub: { zh: "带回家慢慢翻", en: "To take home and read slowly" },
   secNote: { zh: "收藏手记", en: "A Collector’s Note" },
   secNoteSub: { zh: "为什么是这一位", en: "Why this one" },
-  noteSign: { zh: "—— 拾光集 · 藏者手记", en: "— The Collector, LUMEN" },
+  noteSign: { zh: "—— zooollery · 藏者手记", en: "— The Collector, zooollery" },
   museumSite: { zh: "官网", en: "Website" },
   bookGoogle: { zh: "Google 图书", en: "Google Books" },
   bookDouban: { zh: "豆瓣", en: "Douban" },

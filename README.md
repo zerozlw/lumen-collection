@@ -1,6 +1,6 @@
-# 拾光集 · LUMEN
+# zooollery
 
-一份私人艺术收藏图录：第一辑六位艺术家——米开朗琪罗、贝尼尼、透纳、莫奈、加尼翁、霍克尼。
+一份私人艺术收藏图录：六位艺术家——米开朗琪罗、贝尼尼、透纳、莫奈、加尼翁、霍克尼。
 A private collection catalogue — a gallery of works, and the lives, places and books behind them. Bilingual (中文 / English).
 
 **Live:** https://zerozlw.github.io/lumen-collection/

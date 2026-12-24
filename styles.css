@@ -1,5 +1,5 @@
 /* =====================================================================
-   拾光集 · LUMEN — warm-paper editorial catalogue
+   zooollery — warm-paper editorial catalogue
    ===================================================================== */
 
 /* Fontshare (ITF Free Font License) — self-hosted so the site also works offline */
@@ -118,33 +118,19 @@ img { max-width: 100%; }
 .brand {
   display: inline-flex;
   align-items: baseline;
-  gap: 8px;
   background: none;
   border: none;
   padding: 4px 0;
   cursor: pointer;
-  font-family: "Array", "Noto Serif SC", serif;
-  font-size: 13px;
-  letter-spacing: .22em;
+  font-family: "Array", "Sora", sans-serif;
+  font-size: 18px;
+  letter-spacing: .1em;
   font-weight: 400;
+  line-height: 1;
   color: var(--ink);
   transition: color .25s;
 }
 .brand:hover { color: var(--accent); }
-.brand .dot { color: var(--accent); letter-spacing: 0; }
-.brand .brand-cn {
-  font-family: "Noto Serif SC", "Songti SC", "STSong", serif;
-  font-weight: 600;
-  font-size: 13px;
-  letter-spacing: .28em;
-}
-.brand .brand-en {
-  font-family: "Array", sans-serif;
-  font-weight: 400;
-  font-size: 15px;
-  line-height: 1;
-  letter-spacing: .16em;
-}
 
 /* Display headings keep the editorial serif; body copy & controls use Sora */
 .g-name, .g-epithet, .ap-name, .ap-alt, .ap-epithet, .ap-sec-title, .ap-sec-sub,

@@ -1,4 +1,4 @@
-# 拾光集 · LUMEN — 推荐书单
+# zooollery — 推荐书单
 
 > 6 位艺术家 · 462 年 · 私人收藏的延伸书桌
 
@@ -235,7 +235,7 @@
 
 ---
 
-# 拾光集 · LUMEN — Recommended Reading
+# zooollery — Recommended Reading
 
 > 6 artists · 462 years · the reading desk beside a private collection
 

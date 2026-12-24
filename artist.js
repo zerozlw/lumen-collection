@@ -1,5 +1,5 @@
 /* =====================================================================
-   拾光集 · LUMEN — artist page renderer + reading-list builder
+   zooollery — artist page renderer + reading-list builder
    (depends on globals from data.js / plates.js / app.js at call time)
    ===================================================================== */
 
@@ -231,7 +231,7 @@ function buildReadingList(lang) {
   const yrs = ARTISTS.map((a) => a.birthYear);
   const span = Math.max.apply(null, yrs) - Math.min.apply(null, yrs);
   const lines = [];
-  lines.push(isZh ? "# 拾光集 · LUMEN — 推荐书单" : "# 拾光集 · LUMEN — Recommended Reading");
+  lines.push(isZh ? "# zooollery — 推荐书单" : "# zooollery — Recommended Reading");
   lines.push("");
   lines.push(
     isZh

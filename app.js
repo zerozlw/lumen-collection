@@ -1,5 +1,5 @@
 /* =====================================================================
-   拾光集 · LUMEN — app core: state, router, gallery corridor, lightbox
+   zooollery — app core: state, router, gallery corridor, lightbox
    Classic script (no modules) so the site also works from file://
    ===================================================================== */
 
@@ -108,8 +108,8 @@ function langBtn() {
 }
 function brandBtn() {
   return (
-    '<button class="brand" data-go="#/" aria-label="拾光集 LUMEN">' +
-    '<span class="brand-cn">拾光集</span><span class="dot">·</span><span class="brand-en">LUMEN</span></button>'
+    '<button class="brand" data-go="#/" aria-label="zooollery">' +
+    '<span class="brand-en">zooollery</span></button>'
   );
 }
 function dlBooksBtn(cls) {
@@ -520,7 +520,7 @@ function downloadReadingList() {
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
-  a.download = "lumen-reading-list-" + lang + ".md";
+  a.download = "zooollery-reading-list-" + lang + ".md";
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -543,10 +543,10 @@ function renderArtistInto() {
 
 function updateTitle() {
   const zh = state.lang === "zh";
-  let s = zh ? "拾光集 · LUMEN — 作品回廊" : "拾光集 · LUMEN — The Gallery";
+  let s = zh ? "zooollery — 作品回廊" : "zooollery — The Gallery";
   if (state.view === "artist") {
     const a = ARTISTS[ARTIST_INDEX[state.artistId]];
-    if (a) s = L(a.name) + " — 拾光集 · LUMEN";
+    if (a) s = L(a.name) + " — zooollery";
   }
   document.title = s;
 }

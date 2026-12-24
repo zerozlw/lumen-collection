@@ -1,5 +1,5 @@
 /* =====================================================================
-   拾光集 · LUMEN — original stylised colour plates for David Hockney works
+   zooollery — original stylised colour plates for David Hockney works
    (Hockney's paintings are still in copyright, so the site does not
    reproduce them; these flat-colour SVG studies merely echo each work's
    palette and composition. No <defs>/ids on purpose — plates repeat.)
