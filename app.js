@@ -53,7 +53,7 @@ ARTISTS.forEach((a, i) => {
 /* ---------------------------------------------------------------------
    Small helpers
    --------------------------------------------------------------------- */
-function L(v) {
+function loc(v) {
   if (v == null) return "";
   if (typeof v === "string") return v;
   return v[state.lang] != null ? v[state.lang] : v.zh || v.en || "";
@@ -70,7 +70,7 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 function t(key) {
-  return L(UI[key]);
+  return loc(UI[key]);
 }
 function tf(key, vals) {
   return String(t(key)).replace(/\{(\w+)\}/g, (m, k) =>
@@ -93,7 +93,7 @@ function dashYears(s) {
   return String(s || "").replace(/\s*—\s*/g, "–");
 }
 function shortNameOf(a) {
-  return SHORT_NAMES[a.id] ? L(SHORT_NAMES[a.id]) : L(a.name);
+  return SHORT_NAMES[a.id] ? loc(SHORT_NAMES[a.id]) : loc(a.name);
 }
 function spanYears() {
   const yrs = ARTISTS.map((a) => a.birthYear);
@@ -171,7 +171,7 @@ function isFav(id) {
 
 function favBtnHTML(w) {
   const on = isFav(w.id);
-  const label = on ? tf("favSavedAria", { t: L(w.title) }) : tf("favAddAria", { t: L(w.title) });
+  const label = on ? tf("favSavedAria", { t: loc(w.title) }) : tf("favAddAria", { t: loc(w.title) });
   return (
     '<button class="fav-btn' + (on ? " on" : "") + '" data-fav="' + esc(w.id) + '"' +
     ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
@@ -180,15 +180,15 @@ function favBtnHTML(w) {
 }
 function workCardHTML(w, i) {
   const media = w.plate
-    ? plateSVG(w.plate, L(w.title))
-    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
-  const line = w.year + (w.museum ? " · " + L(w.museum) : "");
+    ? plateSVG(w.plate, loc(w.title))
+    : '<img src="' + esc(w.img) + '" alt="' + esc(loc(w.title)) + '" loading="lazy" decoding="async">';
+  const line = w.year + (w.museum ? " · " + loc(w.museum) : "");
   return (
     '<div class="work-card">' +
-    '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
+    '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(loc(w.title) + " — " + t("lookCloser")) + '">' +
     '<span class="wt-media">' + media + "</span>" +
     '<span class="wt-meta"><span class="wt-no">' + pad2(i + 1) + "</span>" +
-    '<span class="wt-title">' + esc(L(w.title)) + "</span>" +
+    '<span class="wt-title">' + esc(loc(w.title)) + "</span>" +
     '<span class="wt-year">' + esc(line) + "</span></span></button>" +
     favBtnHTML(w) +
     "</div>"
@@ -201,11 +201,11 @@ function syncFavButtons() {
     const ref = WORK_INDEX[id];
     if (!ref) return;
     if (btn.hasAttribute("data-fav-remove")) {
-      btn.setAttribute("aria-label", tf("favRemoveAria", { t: L(ref.work.title) }));
+      btn.setAttribute("aria-label", tf("favRemoveAria", { t: loc(ref.work.title) }));
       return;
     }
     const on = isFav(id);
-    const label = on ? tf("favSavedAria", { t: L(ref.work.title) }) : tf("favAddAria", { t: L(ref.work.title) });
+    const label = on ? tf("favSavedAria", { t: loc(ref.work.title) }) : tf("favAddAria", { t: loc(ref.work.title) });
     btn.classList.toggle("on", on);
     btn.setAttribute("aria-pressed", on ? "true" : "false");
     btn.setAttribute("aria-label", label);
@@ -241,7 +241,7 @@ function timelineMarkersHTML() {
   return ARTISTS.map((a, i) => {
     const pct = tlPct(a.birthYear);
     return (
-      '<button class="tl-marker" data-tl-idx="' + i + '" style="--p:' + pct.toFixed(2) + '" aria-label="' + esc(L(a.name) + " · " + dashYears(a.years)) + '">' +
+      '<button class="tl-marker" data-tl-idx="' + i + '" style="--p:' + pct.toFixed(2) + '" aria-label="' + esc(loc(a.name) + " · " + dashYears(a.years)) + '">' +
       '<span class="tl-dot"></span><span class="tl-name">' + esc(shortNameOf(a)) + "</span></button>"
     );
   }).join("");
@@ -276,13 +276,13 @@ function corridorSectionHTML(a, idx) {
     '<section class="g-sec" id="g-' + esc(a.id) + '" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
     '<header class="g-head">' +
     '<div class="g-head-main">' +
-    '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(L(a.era)) + " · " + esc(other(a.era)) + "</div>" +
+    '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(loc(a.era)) + " · " + esc(other(a.era)) + "</div>" +
     '<h2 class="g-name"><button class="g-name-btn" data-artist="' + a.id + '">' +
-    '<span>' + esc(L(a.name)) + '</span><span class="g-alt">' + esc(other(a.name)) + "</span></button></h2>" +
-    '<div class="g-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(L(a.place)) + "</div>" +
+    '<span>' + esc(loc(a.name)) + '</span><span class="g-alt">' + esc(other(a.name)) + "</span></button></h2>" +
+    '<div class="g-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(loc(a.place)) + "</div>" +
     "</div>" +
     '<div class="g-head-side">' +
-    '<p class="g-epithet">' + esc(L(a.epithet)) + "</p>" +
+    '<p class="g-epithet">' + esc(loc(a.epithet)) + "</p>" +
     '<button class="btn-outline" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " <span>→</span></button>" +
     "</div></header>" +
     '<div class="g-wall">' + cards + "</div>" +
@@ -327,7 +327,7 @@ function syncTimeline() {
     pill.textContent = String(a.birthYear);
   }
   track.setAttribute("aria-valuenow", String(a.birthYear));
-  track.setAttribute("aria-valuetext", L(a.name) + " · " + dashYears(a.years));
+  track.setAttribute("aria-valuetext", loc(a.name) + " · " + dashYears(a.years));
 }
 
 function scrollToArtist(id, smooth) {
@@ -458,12 +458,12 @@ function lightboxHTML() {
   const w = a.works[lb.workIdx];
   const total = a.works.length;
   const media = w.plate
-    ? plateSVG(w.plate, L(w.title))
-    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" draggable="false">';
+    ? plateSVG(w.plate, loc(w.title))
+    : '<img src="' + esc(w.img) + '" alt="' + esc(loc(w.title)) + '" draggable="false">';
   const rows =
     "<dt>" + esc(t("year")) + "</dt><dd>" + esc(w.year) + "</dd>" +
-    "<dt>" + esc(t("medium")) + "</dt><dd>" + esc(L(w.medium)) + "</dd>" +
-    (w.museum ? "<dt>" + esc(t("collection")) + "</dt><dd>" + esc(L(w.museum)) + "</dd>" : "");
+    "<dt>" + esc(t("medium")) + "</dt><dd>" + esc(loc(w.medium)) + "</dd>" +
+    (w.museum ? "<dt>" + esc(t("collection")) + "</dt><dd>" + esc(loc(w.museum)) + "</dd>" : "");
   let actions = "";
   if (w.link) {
     actions += '<a class="btn-outline" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(t("viewAtMuseum")) + " ↗</a>";
@@ -471,7 +471,7 @@ function lightboxHTML() {
   actions += '<button class="btn-ghost" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " →</button>";
   {
     const on = isFav(w.id);
-    const label = on ? tf("favSavedAria", { t: L(w.title) }) : tf("favAddAria", { t: L(w.title) });
+    const label = on ? tf("favSavedAria", { t: loc(w.title) }) : tf("favAddAria", { t: loc(w.title) });
     actions +=
       '<button class="btn-ghost fav-toggle' + (on ? " on" : "") + '" data-fav="' + esc(w.id) + '"' +
       ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(label) + '">' +
@@ -479,19 +479,19 @@ function lightboxHTML() {
   }
 
   return (
-    '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="' + esc(L(w.title)) + '">' +
+    '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="' + esc(loc(w.title)) + '">' +
     '<button class="lb-close" data-lb-close aria-label="' + esc(t("close")) + '">×</button>' +
     '<div class="lb-left">' +
     '<div class="lb-media' + (w.plate ? " plate-holder" : "") + '" data-lb-media>' + media + "</div>" +
     '<div class="lb-zoomhint">' + esc(t("zoomHint")) + "</div>" +
     "</div>" +
     '<div class="lb-right">' +
-    '<div class="lb-eyebrow">' + esc(L(a.name)) + " · " + esc(L(a.era)) + "</div>" +
-    '<h2 class="lb-title">' + esc(L(w.title)) + "</h2>" +
+    '<div class="lb-eyebrow">' + esc(loc(a.name)) + " · " + esc(loc(a.era)) + "</div>" +
+    '<h2 class="lb-title">' + esc(loc(w.title)) + "</h2>" +
     '<p class="lb-alt">' + esc(other(w.title)) + "</p>" +
     '<div class="lb-year">' + esc(w.year) + "</div>" +
     '<dl class="lb-placard">' + rows + "</dl>" +
-    (w.note ? '<p class="lb-note">' + esc(L(w.note)) + "</p>" : "") +
+    (w.note ? '<p class="lb-note">' + esc(loc(w.note)) + "</p>" : "") +
     (w.plate ? '<p class="lb-platenote">' + esc(t("plateNote")) + "</p>" : "") +
     '<div class="lb-actions">' + actions + "</div>" +
     '<div class="lb-nav">' +
@@ -700,23 +700,23 @@ function favCityWorkCount(c) {
 function favThumbHTML(ref) {
   const w = ref.work;
   const media = w.plate
-    ? plateSVG(w.plate, L(w.title), "fav-thumb-svg")
+    ? plateSVG(w.plate, loc(w.title), "fav-thumb-svg")
     : '<img src="' + esc(w.img) + '" alt="" loading="lazy" decoding="async">';
   return '<span class="fav-thumb">' + media + "</span>";
 }
 
 function favWorkItemHTML(ref, withRemove) {
   const w = ref.work;
-  const meta = L(ref.artist.name) + " · " + w.year;
+  const meta = loc(ref.artist.name) + " · " + w.year;
   return (
     '<div class="fav-work-item">' +
-    '<button class="fav-work-info" data-work="' + esc(w.id) + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
+    '<button class="fav-work-info" data-work="' + esc(w.id) + '" aria-label="' + esc(loc(w.title) + " — " + t("lookCloser")) + '">' +
     favThumbHTML(ref) +
-    '<span class="fav-work-text"><span class="fav-work-title">' + esc(L(w.title)) + "</span>" +
+    '<span class="fav-work-text"><span class="fav-work-title">' + esc(loc(w.title)) + "</span>" +
     '<span class="fav-work-meta">' + esc(meta) + "</span></span>" +
     "</button>" +
     (withRemove
-      ? '<button class="fav-remove" data-fav="' + esc(w.id) + '" data-fav-remove aria-label="' + esc(tf("favRemoveAria", { t: L(w.title) })) + '">' + esc(t("favRemove")) + "</button>"
+      ? '<button class="fav-remove" data-fav="' + esc(w.id) + '" data-fav-remove aria-label="' + esc(tf("favRemoveAria", { t: loc(w.title) })) + '">' + esc(t("favRemove")) + "</button>"
       : "") +
     "</div>"
   );
@@ -727,9 +727,9 @@ function favVenueHTML(it) {
   return (
     '<article class="fav-venue" data-place-card="' + esc(p.id) + '">' +
     '<div class="fav-venue-info">' +
-    '<div class="fav-venue-city">' + esc(L(p.city)) + "</div>" +
-    '<h3 class="fav-venue-name">' + esc(L(p.name)) + "</h3>" +
-    '<p class="fav-venue-addr"><span class="fav-addr-k">' + esc(t("travelAddress")) + "</span>" + esc(L(p.address)) + "</p>" +
+    '<div class="fav-venue-city">' + esc(loc(p.city)) + "</div>" +
+    '<h3 class="fav-venue-name">' + esc(loc(p.name)) + "</h3>" +
+    '<p class="fav-venue-addr"><span class="fav-addr-k">' + esc(t("travelAddress")) + "</span>" + esc(loc(p.address)) + "</p>" +
     '<div class="fav-venue-actions">' +
     '<button class="fav-map-jump" data-map-place="' + esc(p.id) + '">' + esc(t("travelMapJump")) + " ↗</button>" +
     (p.link
@@ -748,7 +748,7 @@ function favCityHTML(c, idx) {
     '<section class="fav-city" data-city="' + esc(c.key) + '">' +
     '<header class="fav-city-head">' +
     '<span class="fav-city-no">' + pad2(idx + 1) + "</span>" +
-    '<h2 class="fav-city-name">' + esc(L(c.city)) + "</h2>" +
+    '<h2 class="fav-city-name">' + esc(loc(c.city)) + "</h2>" +
     '<span class="fav-city-meta">' + esc(tf("travelCityWorks", { n: favCityWorkCount(c) })) + "</span>" +
     "</header>" +
     c.places.map((it) => favVenueHTML(it)).join("") +
@@ -781,16 +781,16 @@ function favPopupHTML(place, works) {
       const w = ref.work;
       return (
         '<li><button class="fav-pop-work" data-work="' + esc(w.id) + '">' +
-        '<span class="fav-pop-wt">' + esc(L(w.title)) + "</span>" +
+        '<span class="fav-pop-wt">' + esc(loc(w.title)) + "</span>" +
         '<span class="fav-pop-wy">' + esc(w.year) + "</span></button></li>"
       );
     })
     .join("");
   return (
     '<div class="fav-pop">' +
-    '<div class="fav-pop-city">' + esc(L(place.city)) + "</div>" +
-    '<div class="fav-pop-name">' + esc(L(place.name)) + "</div>" +
-    '<div class="fav-pop-addr">' + esc(L(place.address)) + "</div>" +
+    '<div class="fav-pop-city">' + esc(loc(place.city)) + "</div>" +
+    '<div class="fav-pop-name">' + esc(loc(place.name)) + "</div>" +
+    '<div class="fav-pop-addr">' + esc(loc(place.address)) + "</div>" +
     '<ul class="fav-pop-works">' + list + "</ul>" +
     (place.link
       ? '<a class="fav-pop-link" href="' + esc(place.link) + '" target="_blank" rel="noopener">' + esc(t("museumSite")) + " ↗</a>"
@@ -878,12 +878,22 @@ function initFavMap(opts) {
   }
   favCluster = null;
   favMarkers = {};
-  if (typeof window === "undefined" || !window.L) {
+  if (typeof window === "undefined") {
     el.classList.add("fav-map-fallback");
     el.innerHTML = '<div class="fav-map-msg">' + esc(t("travelMapFail")) + "</div>";
     return;
   }
-  const Leaf = window.L;
+  const Leaf =
+    window.L && typeof window.L.map === "function"
+      ? window.L
+      : window.leaflet && typeof window.leaflet.map === "function"
+        ? window.leaflet
+        : null;
+  if (!Leaf) {
+    el.classList.add("fav-map-fallback");
+    el.innerHTML = '<div class="fav-map-msg">' + esc(t("travelMapFail")) + "</div>";
+    return;
+  }
   const d = favoritesData();
   let map;
   try {
@@ -953,10 +963,10 @@ function initFavMap(opts) {
     const marker = Leaf.marker([p.lat, p.lng], {
       icon: favPinIcon(Leaf, it.works.length),
       favCount: it.works.length,
-      title: L(p.name),
+      title: loc(p.name),
       riseOnHover: true
     });
-    marker.bindTooltip(L(p.name), { direction: "top", offset: [0, -46], className: "fav-tip", opacity: 0.96 });
+    marker.bindTooltip(loc(p.name), { direction: "top", offset: [0, -46], className: "fav-tip", opacity: 0.96 });
     marker.bindPopup(favPopupHTML(p, it.works), { maxWidth: 300, minWidth: 232, className: "fav-popup", autoPanPadding: [26, 26] });
     cluster.addLayer(marker);
     favMarkers[p.id] = marker;
@@ -1026,7 +1036,7 @@ function updateTitle() {
   let s = zh ? "zooollery — 作品回廊" : "zooollery — The Gallery";
   if (state.view === "artist") {
     const a = ARTISTS[ARTIST_INDEX[state.artistId]];
-    if (a) s = L(a.name) + " — zooollery";
+    if (a) s = loc(a.name) + " — zooollery";
   } else if (state.view === "favorites") {
     s = zh ? "zooollery — 如果我在旅行" : "zooollery — If I Were Travelling";
   }

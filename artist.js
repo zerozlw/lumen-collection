@@ -49,22 +49,22 @@ function renderArtist(a) {
     '<section class="ap-hero">' +
     '<div class="ap-giant" aria-hidden="true">' + esc(a.no) + "</div>" +
     '<div class="ap-hero-text">' +
-    '<div class="ap-eyebrow">' + esc(L(a.era)) + " · " + esc(other(a.era)) + " · " + esc(L(a.place)) + "</div>" +
-    '<h1 class="ap-name">' + esc(L(a.name)) + "</h1>" +
+    '<div class="ap-eyebrow">' + esc(loc(a.era)) + " · " + esc(other(a.era)) + " · " + esc(loc(a.place)) + "</div>" +
+    '<h1 class="ap-name">' + esc(loc(a.name)) + "</h1>" +
     '<p class="ap-alt">' + esc(other(a.name)) + "</p>" +
-    '<div class="ap-meta"><b>' + esc(yearsDash(a)) + "</b> · " + esc(L(a.full)) + "</div>" +
-    '<p class="ap-epithet">' + esc(L(a.epithet)) + "</p>" +
-    '<p class="ap-intro">' + esc(L(a.intro)) + "</p>";
+    '<div class="ap-meta"><b>' + esc(yearsDash(a)) + "</b> · " + esc(loc(a.full)) + "</div>" +
+    '<p class="ap-epithet">' + esc(loc(a.epithet)) + "</p>" +
+    '<p class="ap-intro">' + esc(loc(a.intro)) + "</p>";
   if (a.quote) {
     hero +=
-      '<figure class="ap-quote"><blockquote>' + esc(L(a.quote.text)) + "</blockquote>" +
-      "<cite>— " + esc(L(a.quote.by)) + "</cite></figure>";
+      '<figure class="ap-quote"><blockquote>' + esc(loc(a.quote.text)) + "</blockquote>" +
+      "<cite>— " + esc(loc(a.quote.by)) + "</cite></figure>";
   }
   hero +=
     "</div>" +
     '<figure class="ap-portrait">' +
-    '<div class="ap-arch"><img src="' + esc(a.portrait) + '" alt="' + esc(L(a.name) + " — " + t("profile")) + '"></div>' +
-    "<figcaption><b>" + esc(t("profile")) + " · " + esc(L(a.name)) + "</b>" + esc(L(a.portraitNote) || "") + "</figcaption>" +
+    '<div class="ap-arch"><img src="' + esc(a.portrait) + '" alt="' + esc(loc(a.name) + " — " + t("profile")) + '"></div>' +
+    "<figcaption><b>" + esc(t("profile")) + " · " + esc(loc(a.name)) + "</b>" + esc(loc(a.portraitNote) || "") + "</figcaption>" +
     "</figure>" +
     "</section>";
 
@@ -85,8 +85,8 @@ function renderArtist(a) {
       .map(
         (it) =>
           '<div class="chr-item"><div class="chr-y">' + esc(it.y) + "</div>" +
-          '<h3 class="chr-t">' + esc(L(it.t)) + "</h3>" +
-          '<p class="chr-d">' + esc(L(it.d)) + "</p></div>"
+          '<h3 class="chr-t">' + esc(loc(it.t)) + "</h3>" +
+          '<p class="chr-d">' + esc(loc(it.d)) + "</p></div>"
       )
       .join("") +
     "</div></section>";
@@ -102,17 +102,17 @@ function renderArtist(a) {
             const w = wIndex[wid];
             if (!w) return "";
             const thumb = w.plate
-              ? plateSVG(w.plate, L(w.title), "pt-img")
+              ? plateSVG(w.plate, loc(w.title), "pt-img")
               : '<img class="pt-img" src="' + esc(w.img) + '" alt="" loading="lazy" decoding="async">';
-            return '<button class="phase-thumb" data-work="' + w.id + '">' + thumb + '<span class="pt-name">' + esc(L(w.title)) + "</span></button>";
+            return '<button class="phase-thumb" data-work="' + w.id + '">' + thumb + '<span class="pt-name">' + esc(loc(w.title)) + "</span></button>";
           })
           .join("");
         return (
           '<article class="phase">' +
           '<div class="phase-no">' + esc(p.no) + '<span class="phase-years">' + esc(p.years) + "</span></div>" +
           "<div>" +
-          '<h3 class="phase-name">' + esc(L(p.name)) + "</h3>" +
-          '<p class="phase-text">' + esc(L(p.text)) + "</p>" +
+          '<h3 class="phase-name">' + esc(loc(p.name)) + "</h3>" +
+          '<p class="phase-text">' + esc(loc(p.text)) + "</p>" +
           '<div class="phase-thumbs">' + thumbs + "</div>" +
           "</div></article>"
         );
@@ -137,9 +137,9 @@ function renderArtist(a) {
           ? '<a class="museum-link" href="' + esc(m.link) + '" target="_blank" rel="noopener">' + esc(t("museumSite")) + " ↗</a>"
           : '<span class="museum-link off" aria-hidden="true">—</span>';
         return (
-          '<div class="museum"><div class="museum-name">' + esc(L(m.name)) +
-          '<span class="museum-city">' + esc(L(m.city)) + "</span></div>" +
-          '<p class="museum-text">' + esc(L(m.text)) + "</p>" + link + "</div>"
+          '<div class="museum"><div class="museum-name">' + esc(loc(m.name)) +
+          '<span class="museum-city">' + esc(loc(m.city)) + "</span></div>" +
+          '<p class="museum-text">' + esc(loc(m.text)) + "</p>" + link + "</div>"
         );
       })
       .join("") +
@@ -152,14 +152,14 @@ function renderArtist(a) {
     a.books
       .map((b, i) => {
         const links = bookSearchLinks(b);
-        const title = state.lang === "zh" ? "《" + L(b.title) + "》" : L(b.title);
+        const title = state.lang === "zh" ? "《" + loc(b.title) + "》" : loc(b.title);
         const by = [b.author, b.publisher, b.year].filter(Boolean).join(" · ");
         return (
           '<div class="book"><div class="book-no">' + pad2(i + 1) + "</div>" +
           "<div>" +
           '<h3 class="book-title">' + esc(title) + "</h3>" +
           '<div class="book-by">' + esc(by) + "</div>" +
-          '<p class="book-note">' + esc(L(b.note)) + "</p>" +
+          '<p class="book-note">' + esc(loc(b.note)) + "</p>" +
           "</div>" +
           '<div class="book-links">' +
           '<a class="book-link" href="' + links.google + '" target="_blank" rel="noopener">' + esc(t("bookGoogle")) + " ↗</a>" +
@@ -178,7 +178,7 @@ function renderArtist(a) {
   /* ---------- VI · collector's note ---------- */
   const note =
     '<section class="ap-sec" id="sec-note">' + apSecHead("VI", "secNote", "secNoteSub") +
-    '<div class="note-wrap"><div class="note-card"><p>' + esc(L(a.note)) + "</p>" +
+    '<div class="note-wrap"><div class="note-card"><p>' + esc(loc(a.note)) + "</p>" +
     '<div class="note-sign">' + esc(t("noteSign")) + "</div></div></div></section>";
 
   /* ---------- prev / next ---------- */
@@ -186,11 +186,11 @@ function renderArtist(a) {
     '<div class="ap-end">' +
     '<button class="ap-next-btn prev" data-artist-prev="' + prev.id + '">' +
     '<span class="k">← ' + esc(t("prevArtist")) + "</span>" +
-    '<span class="n">' + esc(L(prev.name)) + "</span>" +
+    '<span class="n">' + esc(loc(prev.name)) + "</span>" +
     '<span class="e">' + esc(other(prev.name)) + " · " + esc(yearsDash(prev)) + "</span></button>" +
     '<button class="ap-next-btn next" data-artist-next="' + next.id + '">' +
     '<span class="k">' + esc(t("nextArtist")) + " →</span>" +
-    '<span class="n">' + esc(L(next.name)) + "</span>" +
+    '<span class="n">' + esc(loc(next.name)) + "</span>" +
     '<span class="e">' + esc(other(next.name)) + " · " + esc(yearsDash(next)) + "</span></button>" +
     "</div>";
 
