@@ -5,13 +5,15 @@
 
 const state = {
   lang: "zh",
-  view: "corridor", // corridor | artist
+  view: "corridor", // corridor | artist | favorites
   artistIdx: 0,
   artistId: null,
-  lb: null // { artistIdx, workIdx } when the lightbox is open
+  lb: null, // { artistIdx, workIdx } when the lightbox is open
+  favs: [] // work ids, persisted in localStorage
 };
 
 const LS_LANG = "lumen-lang";
+const LS_FAVS = "zooollery-favs";
 
 /* Artists are kept in chronological order; chapter numbers are derived so
    adding a new artist only means adding one object to ARTISTS in data.js. */
@@ -70,6 +72,11 @@ function esc(s) {
 function t(key) {
   return L(UI[key]);
 }
+function tf(key, vals) {
+  return String(t(key)).replace(/\{(\w+)\}/g, (m, k) =>
+    vals && vals[k] != null ? String(vals[k]) : m
+  );
+}
 function pad2(n) {
   return n < 10 ? "0" + n : "" + n;
 }
@@ -115,6 +122,117 @@ function brandBtn() {
 function dlBooksBtn(cls) {
   return '<button class="' + (cls || "link-btn") + '" data-dl-books>' + esc(t("downloadList")) + " ↓</button>";
 }
+function heartSVG(cls) {
+  return (
+    '<svg class="fav-ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
+    '<path d="M12 20.4 4.8 13.4a4.9 4.9 0 0 1 0-7 5 5 0 0 1 7 0l.2.2.2-.2a5 5 0 0 1 7 0 4.9 4.9 0 0 1 0 7Z"/>' +
+    "</svg>"
+  );
+}
+function favNavBtn() {
+  const n = state.favs.length;
+  return (
+    '<button class="fav-nav" data-go="#/favorites" aria-label="' + esc(tf("favNavAria", { n: n })) + '">' +
+    heartSVG("fav-nav-ico") +
+    '<span class="fav-nav-txt">' + esc(t("favNav")) + "</span>" +
+    '<span class="fav-nav-count" data-fav-count>' + (n ? n : "") + "</span></button>"
+  );
+}
+
+/* ---------------------------------------------------------------------
+   Favourites (localStorage) — collected works & their places
+   --------------------------------------------------------------------- */
+const PLACE_INDEX = {};
+PLACES.forEach((p) => { PLACE_INDEX[p.id] = p; });
+
+function loadFavs() {
+  try {
+    if (typeof localStorage === "undefined") return [];
+    const raw = localStorage.getItem(LS_FAVS);
+    const arr = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(arr)) return [];
+    const clean = [];
+    arr.forEach((id) => {
+      if (typeof id === "string" && WORK_INDEX[id] && clean.indexOf(id) === -1) clean.push(id);
+    });
+    return clean;
+  } catch (e) {
+    return [];
+  }
+}
+function saveFavs() {
+  try {
+    if (typeof localStorage !== "undefined") localStorage.setItem(LS_FAVS, JSON.stringify(state.favs));
+  } catch (e) {}
+}
+function isFav(id) {
+  return state.favs.indexOf(id) !== -1;
+}
+
+function favBtnHTML(w) {
+  const on = isFav(w.id);
+  const label = on ? tf("favSavedAria", { t: L(w.title) }) : tf("favAddAria", { t: L(w.title) });
+  return (
+    '<button class="fav-btn' + (on ? " on" : "") + '" data-fav="' + esc(w.id) + '"' +
+    ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
+    heartSVG() + "</button>"
+  );
+}
+function workCardHTML(w, i) {
+  const media = w.plate
+    ? plateSVG(w.plate, L(w.title))
+    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
+  const line = w.year + (w.museum ? " · " + L(w.museum) : "");
+  return (
+    '<div class="work-card">' +
+    '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
+    '<span class="wt-media">' + media + "</span>" +
+    '<span class="wt-meta"><span class="wt-no">' + pad2(i + 1) + "</span>" +
+    '<span class="wt-title">' + esc(L(w.title)) + "</span>" +
+    '<span class="wt-year">' + esc(line) + "</span></span></button>" +
+    favBtnHTML(w) +
+    "</div>"
+  );
+}
+function syncFavButtons() {
+  const n = state.favs.length;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav]"), (btn) => {
+    const id = btn.getAttribute("data-fav");
+    const ref = WORK_INDEX[id];
+    if (!ref) return;
+    if (btn.hasAttribute("data-fav-remove")) {
+      btn.setAttribute("aria-label", tf("favRemoveAria", { t: L(ref.work.title) }));
+      return;
+    }
+    const on = isFav(id);
+    const label = on ? tf("favSavedAria", { t: L(ref.work.title) }) : tf("favAddAria", { t: L(ref.work.title) });
+    btn.classList.toggle("on", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    btn.setAttribute("aria-label", label);
+    btn.setAttribute("title", label);
+    const txt = btn.querySelector("[data-fav-label]");
+    if (txt) txt.textContent = on ? t("favSaved") : t("favAdd");
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-fav-count]"), (el) => {
+    el.textContent = n ? String(n) : "";
+  });
+  Array.prototype.forEach.call(document.querySelectorAll(".fav-nav"), (el) => {
+    el.setAttribute("aria-label", tf("favNavAria", { n: n }));
+  });
+}
+function toggleFav(id) {
+  if (!WORK_INDEX[id]) return false;
+  const i = state.favs.indexOf(id);
+  const added = i === -1;
+  if (added) state.favs.push(id);
+  else state.favs.splice(i, 1);
+  saveFavs();
+  if (state.view === "favorites" && document.getElementById("app")) {
+    renderFavoritesInto({ keepView: true, keepScroll: true });
+  }
+  syncFavButtons();
+  return added;
+}
 
 /* ---------------------------------------------------------------------
    Timeline (shared by the gallery corridor)
@@ -148,17 +266,7 @@ function timelineTicksHTML() {
    Gallery corridor (home)
    --------------------------------------------------------------------- */
 function corridorCardHTML(w, i) {
-  const media = w.plate
-    ? plateSVG(w.plate, L(w.title))
-    : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
-  const line = w.year + (w.museum ? " · " + L(w.museum) : "");
-  return (
-    '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
-    '<span class="wt-media">' + media + "</span>" +
-    '<span class="wt-meta"><span class="wt-no">' + pad2(i + 1) + "</span>" +
-    '<span class="wt-title">' + esc(L(w.title)) + "</span>" +
-    '<span class="wt-year">' + esc(line) + "</span></span></button>"
-  );
+  return workCardHTML(w, i);
 }
 
 function corridorSectionHTML(a, idx) {
@@ -187,7 +295,7 @@ function renderCorridor() {
   return (
     '<div class="corridor" id="corridor" style="--tint:' + a0.color + ";--tint-soft:" + hexToRgba(a0.color, 0.13) + '">' +
     '<header class="topbar">' + brandBtn() +
-    '<div class="topbar-right">' + dlBooksBtn() + langBtn() + "</div></header>" +
+    '<div class="topbar-right">' + dlBooksBtn() + favNavBtn() + langBtn() + "</div></header>" +
     '<main class="corridor-main">' +
     ARTISTS.map((a, i) => corridorSectionHTML(a, i)).join("") +
     "</main>" +
@@ -361,6 +469,14 @@ function lightboxHTML() {
     actions += '<a class="btn-outline" href="' + esc(w.link) + '" target="_blank" rel="noopener">' + esc(t("viewAtMuseum")) + " ↗</a>";
   }
   actions += '<button class="btn-ghost" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " →</button>";
+  {
+    const on = isFav(w.id);
+    const label = on ? tf("favSavedAria", { t: L(w.title) }) : tf("favAddAria", { t: L(w.title) });
+    actions +=
+      '<button class="btn-ghost fav-toggle' + (on ? " on" : "") + '" data-fav="' + esc(w.id) + '"' +
+      ' aria-pressed="' + (on ? "true" : "false") + '" aria-label="' + esc(label) + '">' +
+      heartSVG() + '<span data-fav-label>' + esc(on ? t("favSaved") : t("favAdd")) + "</span></button>";
+  }
 
   return (
     '<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="' + esc(L(w.title)) + '">' +
@@ -528,17 +644,381 @@ function downloadReadingList() {
 }
 
 /* ---------------------------------------------------------------------
+   «如果我在旅行» — favourites page & watercolour map
+   --------------------------------------------------------------------- */
+const WATERCOLOR_TILES = "https://cdn.jsdelivr.net/gh/freetiler/watercolor@main/tiles/{z}/{x}/{y}.jpg";
+let favMap = null;
+let favCluster = null;
+let favMarkers = {};
+
+function favoritesData() {
+  const entries = state.favs.map((id) => WORK_INDEX[id]).filter(Boolean);
+  const byPlace = {};
+  const unlocated = [];
+  const placeOrder = {};
+  PLACES.forEach((p, i) => { placeOrder[p.id] = i; });
+  entries.forEach((ref) => {
+    const pids = (typeof WORK_PLACES !== "undefined" && WORK_PLACES[ref.work.id]) || [];
+    if (!pids.length) {
+      unlocated.push(ref);
+      return;
+    }
+    pids.forEach((pid) => {
+      if (!PLACE_INDEX[pid]) return;
+      (byPlace[pid] = byPlace[pid] || []).push(ref);
+    });
+  });
+  const placeList = Object.keys(byPlace).map((pid) => ({ place: PLACE_INDEX[pid], works: byPlace[pid] }));
+  placeList.sort((a, b) => placeOrder[a.place.id] - placeOrder[b.place.id]);
+  const cityMap = {};
+  const cities = [];
+  placeList.forEach((it) => {
+    const key = it.place.cityKey || it.place.city.en;
+    if (!cityMap[key]) {
+      cityMap[key] = { key: key, city: it.place.city, places: [] };
+      cities.push(cityMap[key]);
+    }
+    cityMap[key].places.push(it);
+  });
+  return { entries: entries, byPlace: byPlace, placeList: placeList, cities: cities, unlocated: unlocated };
+}
+
+function favCityWorkCount(c) {
+  const seen = {};
+  let n = 0;
+  c.places.forEach((it) => {
+    it.works.forEach((ref) => {
+      if (!seen[ref.work.id]) {
+        seen[ref.work.id] = true;
+        n++;
+      }
+    });
+  });
+  return n;
+}
+
+function favThumbHTML(ref) {
+  const w = ref.work;
+  const media = w.plate
+    ? plateSVG(w.plate, L(w.title), "fav-thumb-svg")
+    : '<img src="' + esc(w.img) + '" alt="" loading="lazy" decoding="async">';
+  return '<span class="fav-thumb">' + media + "</span>";
+}
+
+function favWorkItemHTML(ref, withRemove) {
+  const w = ref.work;
+  const meta = L(ref.artist.name) + " · " + w.year;
+  return (
+    '<div class="fav-work-item">' +
+    '<button class="fav-work-info" data-work="' + esc(w.id) + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
+    favThumbHTML(ref) +
+    '<span class="fav-work-text"><span class="fav-work-title">' + esc(L(w.title)) + "</span>" +
+    '<span class="fav-work-meta">' + esc(meta) + "</span></span>" +
+    "</button>" +
+    (withRemove
+      ? '<button class="fav-remove" data-fav="' + esc(w.id) + '" data-fav-remove aria-label="' + esc(tf("favRemoveAria", { t: L(w.title) })) + '">' + esc(t("favRemove")) + "</button>"
+      : "") +
+    "</div>"
+  );
+}
+
+function favVenueHTML(it) {
+  const p = it.place;
+  return (
+    '<article class="fav-venue" data-place-card="' + esc(p.id) + '">' +
+    '<div class="fav-venue-info">' +
+    '<div class="fav-venue-city">' + esc(L(p.city)) + "</div>" +
+    '<h3 class="fav-venue-name">' + esc(L(p.name)) + "</h3>" +
+    '<p class="fav-venue-addr"><span class="fav-addr-k">' + esc(t("travelAddress")) + "</span>" + esc(L(p.address)) + "</p>" +
+    '<div class="fav-venue-actions">' +
+    '<button class="fav-map-jump" data-map-place="' + esc(p.id) + '">' + esc(t("travelMapJump")) + " ↗</button>" +
+    (p.link
+      ? '<a class="fav-venue-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(t("museumSite")) + " ↗</a>"
+      : "") +
+    "</div></div>" +
+    '<div class="fav-venue-works">' +
+    '<div class="fav-venue-works-k">' + esc(t("travelWorksHere")) + "</div>" +
+    '<div class="fav-works">' + it.works.map((ref) => favWorkItemHTML(ref, true)).join("") + "</div>" +
+    "</div></article>"
+  );
+}
+
+function favCityHTML(c, idx) {
+  return (
+    '<section class="fav-city" data-city="' + esc(c.key) + '">' +
+    '<header class="fav-city-head">' +
+    '<span class="fav-city-no">' + pad2(idx + 1) + "</span>" +
+    '<h2 class="fav-city-name">' + esc(L(c.city)) + "</h2>" +
+    '<span class="fav-city-meta">' + esc(tf("travelCityWorks", { n: favCityWorkCount(c) })) + "</span>" +
+    "</header>" +
+    c.places.map((it) => favVenueHTML(it)).join("") +
+    "</section>"
+  );
+}
+
+function pinMiniHTML() {
+  return (
+    '<svg class="fav-pin-mini" width="18" height="22" viewBox="0 0 42 56" aria-hidden="true" focusable="false">' +
+    '<path d="M21 53C16.2 44.6 6 36.2 6 22.4 6 13.7 12.7 7 21 7s15 6.7 15 15.4C36 36.2 25.8 44.6 21 53Z"/>' +
+    "</svg>"
+  );
+}
+
+function favEmptyHTML() {
+  return (
+    '<div class="fav-empty">' +
+    heartSVG("fav-empty-ico") +
+    '<h2 class="fav-empty-title">' + esc(t("travelEmptyTitle")) + "</h2>" +
+    '<p class="fav-empty-body">' + esc(t("travelEmptyBody")) + "</p>" +
+    '<button class="btn-outline" data-go="#/">' + esc(t("travelEmptyCta")) + " <span>→</span></button>" +
+    "</div>"
+  );
+}
+
+function favPopupHTML(place, works) {
+  const list = works
+    .map((ref) => {
+      const w = ref.work;
+      return (
+        '<li><button class="fav-pop-work" data-work="' + esc(w.id) + '">' +
+        '<span class="fav-pop-wt">' + esc(L(w.title)) + "</span>" +
+        '<span class="fav-pop-wy">' + esc(w.year) + "</span></button></li>"
+      );
+    })
+    .join("");
+  return (
+    '<div class="fav-pop">' +
+    '<div class="fav-pop-city">' + esc(L(place.city)) + "</div>" +
+    '<div class="fav-pop-name">' + esc(L(place.name)) + "</div>" +
+    '<div class="fav-pop-addr">' + esc(L(place.address)) + "</div>" +
+    '<ul class="fav-pop-works">' + list + "</ul>" +
+    (place.link
+      ? '<a class="fav-pop-link" href="' + esc(place.link) + '" target="_blank" rel="noopener">' + esc(t("museumSite")) + " ↗</a>"
+      : "") +
+    "</div>"
+  );
+}
+
+function favPinIcon(Leaf, count) {
+  const html =
+    '<div class="fav-pin">' +
+    '<svg width="42" height="56" viewBox="0 0 42 56" aria-hidden="true" focusable="false">' +
+    '<path class="pin-body" d="M21 53C16.2 44.6 6 36.2 6 22.4 6 13.7 12.7 7 21 7s15 6.7 15 15.4C36 36.2 25.8 44.6 21 53Z"/>' +
+    '<circle class="pin-hole" cx="21" cy="22.4" r="9.2"/>' +
+    '<text class="pin-count" x="21" y="27" text-anchor="middle">' + esc(String(count)) + "</text>" +
+    "</svg></div>";
+  return Leaf.divIcon({
+    className: "fav-pin-wrap",
+    html: html,
+    iconSize: [42, 56],
+    iconAnchor: [21, 54],
+    popupAnchor: [0, -48],
+    tooltipAnchor: [0, -48]
+  });
+}
+
+function renderFavoritesPage() {
+  const d = favoritesData();
+  const empty = d.entries.length === 0;
+  const stats = tf("travelStats", { n: d.entries.length, c: d.cities.length, p: d.placeList.length });
+  const groups = d.cities.map((c, i) => favCityHTML(c, i)).join("");
+  const privateBlock = d.unlocated.length
+    ? '<section class="fav-private"><div class="fav-private-card">' +
+      '<div class="fav-private-k">' + esc(t("travelPrivateTag")) + "</div>" +
+      '<h2 class="fav-private-title">' + esc(t("travelPrivateTitle")) + "</h2>" +
+      '<p class="fav-private-body">' + esc(t("travelPrivateBody")) + "</p>" +
+      '<div class="fav-works fav-works-grid">' + d.unlocated.map((ref) => favWorkItemHTML(ref, true)).join("") + "</div>" +
+      "</div></section>"
+    : "";
+  return (
+    '<div class="fav-page" id="fav-page">' +
+    '<header class="topbar">' + brandBtn() +
+    '<div class="topbar-right">' +
+    '<button class="ap-back fav-back" data-go="#/">← ' + esc(t("backTimeline")) + "</button>" +
+    langBtn() +
+    "</div></header>" +
+    '<main class="fav-main">' +
+    '<section class="fav-hero">' +
+    '<div class="fav-eyebrow">' + esc(t("travelEyebrow")) + "</div>" +
+    '<h1 class="fav-title">' + esc(t("travelTitle")) + "</h1>" +
+    '<p class="fav-sub">' + esc(t("travelSub")) + "</p>" +
+    '<div class="fav-stats">' + esc(empty ? t("travelStoredNote") : stats) + "</div>" +
+    "</section>" +
+    '<section class="fav-map-sec">' +
+    '<div class="fav-map-frame">' +
+    '<div class="fav-map" id="fav-map" role="img" aria-label="' + esc(t("travelMapAria")) + '"></div>' +
+    (empty ? "" : '<div class="fav-map-legend">' + pinMiniHTML() + "<span>" + esc(t("travelLegend")) + "</span></div>") +
+    (empty ? favEmptyHTML() : "") +
+    "</div>" +
+    '<div class="fav-map-foot"><span>' + esc(t("travelMapHint")) + "</span><span>" + esc(t("travelStoredNote")) + "</span></div>" +
+    "</section>" +
+    groups +
+    privateBlock +
+    "</main>" +
+    '<footer class="fav-foot"><p>' + esc(t("travelMapCredit")) + "</p><p>" + esc(t("credits")) + "</p></footer>" +
+    "</div>"
+  );
+}
+
+function destroyFavMap() {
+  if (favMap) {
+    try { favMap.remove(); } catch (e) {}
+  }
+  favMap = null;
+  favCluster = null;
+  favMarkers = {};
+}
+
+function initFavMap(opts) {
+  const el = document.getElementById("fav-map");
+  if (!el) return;
+  if (favMap) {
+    try { favMap.remove(); } catch (e) {}
+    favMap = null;
+  }
+  favCluster = null;
+  favMarkers = {};
+  if (typeof window === "undefined" || !window.L) {
+    el.classList.add("fav-map-fallback");
+    el.innerHTML = '<div class="fav-map-msg">' + esc(t("travelMapFail")) + "</div>";
+    return;
+  }
+  const Leaf = window.L;
+  const d = favoritesData();
+  let map;
+  try {
+    map = Leaf.map(el, {
+      center: [24, 4],
+      zoom: 2,
+      minZoom: 2,
+      maxZoom: 11,
+      zoomControl: true,
+      scrollWheelZoom: false,
+      worldCopyJump: true,
+      attributionControl: true
+    });
+  } catch (e) {
+    el.classList.add("fav-map-fallback");
+    el.innerHTML = '<div class="fav-map-msg">' + esc(t("travelMapFail")) + "</div>";
+    return;
+  }
+  favMap = map;
+  Leaf.tileLayer(WATERCOLOR_TILES, {
+    minZoom: 2,
+    maxZoom: 12,
+    maxNativeZoom: 8,
+    opacity: 0.97,
+    attribution:
+      'Map tiles by <a href="https://stamen.com" target="_blank" rel="noopener">Stamen Design</a>, CC BY 4.0' +
+      ' · Data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors, CC BY-SA'
+  }).addTo(map);
+
+  if (opts && opts.keepView) {
+    map.setView(opts.keepView.center, opts.keepView.zoom, { animate: false });
+  } else if (d.placeList.length === 1) {
+    const only = d.placeList[0].place;
+    map.setView([only.lat, only.lng], 6, { animate: false });
+  } else if (d.placeList.length > 1) {
+    const bounds = Leaf.latLngBounds(d.placeList.map((it) => [it.place.lat, it.place.lng]));
+    map.fitBounds(bounds, { padding: [46, 46], maxZoom: 6, animate: false });
+  }
+
+  let cluster;
+  if (typeof Leaf.markerClusterGroup === "function") {
+    cluster = Leaf.markerClusterGroup({
+      showCoverageOnHover: false,
+      zoomToBoundsOnClick: true,
+      spiderfyOnMaxZoom: true,
+      maxClusterRadius: 46,
+      animate: !prefersReduced(),
+      iconCreateFunction: function (c) {
+        let total = 0;
+        c.getAllChildMarkers().forEach((m) => {
+          total += (m.options && m.options.favCount) || 1;
+        });
+        return Leaf.divIcon({
+          className: "fav-cluster",
+          html: '<div class="fav-cluster-inner"><span>' + total + "</span></div>",
+          iconSize: [46, 46],
+          iconAnchor: [23, 23]
+        });
+      }
+    });
+  } else {
+    cluster = Leaf.layerGroup();
+  }
+  favCluster = cluster;
+  d.placeList.forEach((it) => {
+    const p = it.place;
+    const marker = Leaf.marker([p.lat, p.lng], {
+      icon: favPinIcon(Leaf, it.works.length),
+      favCount: it.works.length,
+      title: L(p.name),
+      riseOnHover: true
+    });
+    marker.bindTooltip(L(p.name), { direction: "top", offset: [0, -46], className: "fav-tip", opacity: 0.96 });
+    marker.bindPopup(favPopupHTML(p, it.works), { maxWidth: 300, minWidth: 232, className: "fav-popup", autoPanPadding: [26, 26] });
+    cluster.addLayer(marker);
+    favMarkers[p.id] = marker;
+  });
+  if (typeof cluster.addTo === "function") cluster.addTo(map);
+  setTimeout(function () {
+    if (favMap === map) {
+      try { map.invalidateSize(); } catch (e) {}
+    }
+  }, 80);
+}
+
+function renderFavoritesInto(opts) {
+  const keepScroll = opts && opts.keepScroll ? window.scrollY || 0 : 0;
+  let keepView = null;
+  if (opts && opts.keepView && favMap) {
+    try {
+      const c = favMap.getCenter();
+      keepView = { center: [c.lat, c.lng], zoom: favMap.getZoom() };
+    } catch (e) {}
+  }
+  destroyFavMap();
+  const app = document.getElementById("app");
+  if (!app) return;
+  app.innerHTML = renderFavoritesPage();
+  initFavMap({ keepView: keepView });
+  if (keepScroll) window.scrollTo({ top: keepScroll, behavior: "instant" });
+  syncFavButtons();
+}
+
+function focusPlaceOnMap(placeId) {
+  const el = document.getElementById("fav-map");
+  const frame = el && el.closest ? el.closest(".fav-map-frame") : el;
+  const marker = favMarkers[placeId];
+  if (frame) frame.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "center" });
+  if (!favMap || !marker) return;
+  const show = function () {
+    if (!favMap || !marker || !favMap.hasLayer(marker)) return;
+    favMap.setView(marker.getLatLng(), Math.max(favMap.getZoom(), 7), { animate: !prefersReduced() });
+    marker.openPopup();
+  };
+  if (favCluster && typeof favCluster.zoomToShowLayer === "function") {
+    favCluster.zoomToShowLayer(marker, function () { setTimeout(show, 40); });
+  } else {
+    setTimeout(show, 220);
+  }
+}
+
+/* ---------------------------------------------------------------------
    Rendering into #app
    --------------------------------------------------------------------- */
 function renderCorridorInto() {
   document.getElementById("app").innerHTML = renderCorridor();
   syncTimeline();
   bindCorridorTimeline();
+  syncFavButtons();
 }
 function renderArtistInto() {
   const a = ARTISTS[ARTIST_INDEX[state.artistId]];
   document.getElementById("app").innerHTML = renderArtist(a);
   bindArtistPage();
+  syncFavButtons();
 }
 
 function updateTitle() {
@@ -547,6 +1027,8 @@ function updateTitle() {
   if (state.view === "artist") {
     const a = ARTISTS[ARTIST_INDEX[state.artistId]];
     if (a) s = L(a.name) + " — zooollery";
+  } else if (state.view === "favorites") {
+    s = zh ? "zooollery — 如果我在旅行" : "zooollery — If I Were Travelling";
   }
   document.title = s;
 }
@@ -558,6 +1040,9 @@ function parseHash(hash) {
   const raw = String(hash == null ? (typeof location !== "undefined" ? location.hash : "") : hash).replace(/^#/, "");
   const parts = raw.split("?");
   const seg = String(parts[0] || "").split("/").filter(Boolean);
+  if (seg[0] === "favorites") {
+    return { view: "favorites", artistId: null };
+  }
   if (seg[0] === "artist" && seg[1] && ARTIST_INDEX[seg[1]] !== undefined) {
     return { view: "artist", artistId: seg[1] };
   }
@@ -571,12 +1056,29 @@ function parseHash(hash) {
 function route() {
   if (state.lb) closeLightbox();
   const r = parseHash();
+  if (r.view === "favorites") {
+    if (typeof artistObserver !== "undefined" && artistObserver) {
+      artistObserver.disconnect();
+      artistObserver = null;
+    }
+    state.view = "favorites";
+    state.artistId = null;
+    renderFavoritesInto();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    updateTitle();
+    return;
+  }
+  destroyFavMap();
   if (r.view === "artist") {
     state.view = "artist";
     state.artistId = r.artistId;
     renderArtistInto();
     window.scrollTo({ top: 0, behavior: "instant" });
   } else {
+    if (typeof artistObserver !== "undefined" && artistObserver) {
+      artistObserver.disconnect();
+      artistObserver = null;
+    }
     state.view = "corridor";
     state.artistId = null;
     if (r.artistId) state.artistIdx = ARTIST_INDEX[r.artistId];
@@ -614,6 +1116,10 @@ function toggleLang() {
     const y = window.scrollY || 0;
     renderArtistInto();
     window.scrollTo({ top: y, behavior: "instant" });
+  } else if (state.view === "favorites") {
+    const y = window.scrollY || 0;
+    renderFavoritesInto({ keepView: true });
+    window.scrollTo({ top: y, behavior: "instant" });
   }
   updateTitle();
 }
@@ -622,13 +1128,23 @@ function toggleLang() {
    Events
    --------------------------------------------------------------------- */
 const CLICK_SELECTOR =
-  "[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle],[data-dl-books]," +
+  "[data-fav],[data-map-place],[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle],[data-dl-books]," +
   "[data-lb-close],[data-lb-prev],[data-lb-next],[data-scroll],[data-artist-prev],[data-artist-next]";
 
 function onDocClick(e) {
   const tgt = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
   if (!tgt) return;
 
+  if (tgt.hasAttribute("data-fav")) {
+    e.preventDefault();
+    toggleFav(tgt.getAttribute("data-fav"));
+    return;
+  }
+  if (tgt.hasAttribute("data-map-place")) {
+    e.preventDefault();
+    focusPlaceOnMap(tgt.getAttribute("data-map-place"));
+    return;
+  }
   if (tgt.hasAttribute("data-lb-close")) { closeLightbox(); return; }
   if (tgt.hasAttribute("data-lb-prev")) { stepLightbox(-1); return; }
   if (tgt.hasAttribute("data-lb-next")) { stepLightbox(1); return; }
@@ -699,12 +1215,19 @@ function init() {
     const saved = localStorage.getItem(LS_LANG);
     if (saved === "zh" || saved === "en") state.lang = saved;
   } catch (e) {}
+  state.favs = loadFavs();
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   window.addEventListener("hashchange", route);
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeyDown);
   window.addEventListener("scroll", onCorridorScroll, { passive: true });
   window.addEventListener("resize", onCorridorScroll);
+  window.addEventListener("storage", function (e) {
+    if (e.key !== LS_FAVS) return;
+    state.favs = loadFavs();
+    if (state.view === "favorites") renderFavoritesInto({ keepView: true, keepScroll: true });
+    else syncFavButtons();
+  });
   route();
 }
 

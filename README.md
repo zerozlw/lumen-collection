@@ -11,6 +11,8 @@ A private collection catalogue — a gallery of works, and the lives, places and
 - **底部时间轴 Timeline** — 固定在页面底部的年代轴，点圆点或在轴上拖动即可跳到对应艺术家；滚动页面时高亮会跟着当前艺术家走
 - **艺术家页 Artist page** — 生平纪事（Chronicle）、创作阶段（Phases）、代表作（Masterworks）、馆藏展馆（Museums）、延伸书单（Reading list）、收藏者手记（Collector's note）
 - **灯箱 Lightbox** — 点击放大、滚轮缩放（1×–4×）、拖拽平移、←/→ 翻作品、Esc 关闭
+- **收藏 Favourites** — 每件作品卡片右上角与灯箱内都有一颗心，点一下即可收藏；收藏只保存在当前设备（`localStorage`，键名 `zooollery-favs`），顶部入口显示收藏数，并会跨标签页同步
+- **如果我在旅行 If I Were Travelling** (`#/favorites`) — 按城市与展馆整理收藏的作品：每座城市下面列出对应画廊/博物馆的名称、地址、官网，以及在这里能看到哪几件收藏；手绘水彩地图为每个有收藏的展馆打上带数量的图钉（聚合簇 + 弹出作品清单），点「在地图上看」可定位到对应图钉；未能定位到具体展馆的收藏（私人收藏等）会在页面底部单独列出
 - **推荐书单** — 每本书带 Google Books / 豆瓣搜索外链；页面内可一键下载 Markdown 书单，或直接看仓库里的 [`reading-list.md`](reading-list.md)
 
 ## Structure
@@ -18,15 +20,17 @@ A private collection catalogue — a gallery of works, and the lives, places and
 ```
 index.html       entry
 styles.css       all styles (warm-paper editorial catalogue)
-data.js          UI copy + all artist content (bilingual)
+data.js          UI copy + all artist content + PLACES / WORK_PLACES (bilingual)
 plates.js        original flat-colour SVG plates for Hockney works
 artist.js        artist page renderer + reading-list builder
-app.js           state, hash router, gallery corridor, lightbox, events
+app.js           state, hash router, gallery corridor, lightbox, favourites page, events
 assets/img/      52 images (46 works + 6 portraits)
+assets/fonts/    self-hosted Array / Bespoke Serif / Sora woff2 files
+assets/vendor/   Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 (vendored locally)
 reading-list.md  static reading list (中 + EN)
 ```
 
-No build step, no framework, no dependencies. Classic `<script>` tags, so it also works by opening `index.html` from disk (`file://`).
+No build step or framework. Classic `<script>` tags and vendored Leaflet, so it also works by opening `index.html` from disk (`file://`); the watercolour tiles and Google Fonts load from the network when available, and the map shows a friendly fallback message when offline.
 
 ## Updating content
 
@@ -34,12 +38,15 @@ All content lives in `data.js`. Each artist object has `name`, `era`, `timeline[
 
 **Adding a new artist** — append one artist object to `ARTISTS` in `data.js` (same shape as the existing ones). That's all: artists are sorted by `birthYear` automatically and numbered `01`, `02`, … from the sorted order, the gallery corridor loops over whatever is in `ARTISTS`, and the timeline's span is derived from the earliest and latest `birthYear`. Optionally add a short label for the timeline in `SHORT_NAMES` at the top of `app.js` (otherwise the artist's `name` is used). Keep 「第一辑」/「六位」-style phrasings out of new copy — the reading-list header already counts artists and years dynamically.
 
-To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`, `year`, `medium`, optional `museum` / `link` / `note`, then reference its id in a phase's `works[]`. The corridor and the artist page both list every entry in `works[]`.
+To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`, `year`, `medium`, optional `museum` / `link` / `note`, then reference its id in a phase's `works[]`. Finally add the work's id to `WORK_PLACES` in `data.js` (an array of venue ids from `PLACES`, or `[]` if it cannot be pinned to a visitable venue). The corridor and the artist page both list every entry in `works[]`; 「如果我在旅行」 maps the favourites through `WORK_PLACES` → `PLACES`.
+
+**Adding a venue** — append `{ id, name, city, cityKey, address, lat, lng, link? }` to `PLACES` in `data.js` (`name` / `city` / `address` are `{ zh, en }`; `cityKey` groups venues under one city heading; `link` is optional). Run `node scripts/validate.mjs` to check coordinates, bilingual fields and work mappings.
 
 ## Credits & licences
 
 - Artist & artwork texts are written for this site; dates and collection facts follow Wikipedia / museum records.
 - Images are from Wikimedia Commons / Wikipedia and remain the property of their respective holders. Photographs carrying CC BY-SA licences include *La plage de Dinard* by Pymouss and *Olé!* by Wilfredor (CC BY-SA 4.0). Public-domain works (Michelangelo, Bernini, Turner, Monet, Gagnon) are reproduced for non-commercial study.
 - David Hockney's paintings are still in copyright, so no originals are reproduced; the site shows original flat-colour SVG studies (`plates.js`) that only echo each work's palette and composition.
+- Map: **Leaflet 1.9.4** (BSD-2-Clause) and **Leaflet.markercluster 1.5.3** (MIT), vendored in `assets/vendor/`. Watercolour tiles are the **Stamen Watercolor** style by [Stamen Design](https://stamen.com), CC BY 4.0, served via the `freetiler/watercolor` jsDelivr mirror; map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, CC BY-SA.
 - Fonts: logo in **Array**, all headings & titles in **Bespoke Serif**, body copy, buttons & notes in **Sora** (all via [Fontshare](https://www.fontshare.com/), ITF Free Font License; woff2 self-hosted in `assets/fonts/`); Chinese fallbacks Noto Serif SC (headings) & Noto Sans SC (body) via Google Fonts, OFL.
 - A personal, non-commercial collection.

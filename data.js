@@ -46,7 +46,35 @@ const UI = {
   },
   profile: { zh: "画像", en: "Portrait" },
   onTimeline: { zh: "在时间轴上", en: "On the timeline" },
-  beside: { zh: "相邻的艺术家", en: "Nearby on the timeline" }
+  beside: { zh: "相邻的艺术家", en: "Nearby on the timeline" },
+  travelTitle: { zh: "如果我在旅行", en: "If I Were Travelling" },
+  travelEyebrow: { zh: "我的私人旅行地图", en: "A private travel map" },
+  travelSub: { zh: "把收藏过心动的作品放在地图上——哪座城市、哪一间美术馆、哪条街。下一次出发，就从这里开始。", en: "Every collected work, pinned to its city, museum and street. The next journey starts here." },
+  travelStats: { zh: "{n} 件作品 · {c} 座城市 · {p} 间展馆", en: "{n} works · {c} cities · {p} museums" },
+  favNav: { zh: "如果我在旅行", en: "If I Were Travelling" },
+  favNavAria: { zh: "如果我在旅行 · {n} 件收藏", en: "If I Were Travelling · {n} collected" },
+  favAdd: { zh: "收藏", en: "Collect" },
+  favSaved: { zh: "已收藏", en: "Collected" },
+  favAddAria: { zh: "收藏《{t}》", en: "Collect “{t}”" },
+  favSavedAria: { zh: "取消收藏《{t}》", en: "Remove “{t}” from collection" },
+  favRemove: { zh: "移除", en: "Remove" },
+  favRemoveAria: { zh: "从收藏中移除《{t}》", en: "Remove “{t}” from collection" },
+  travelMapHint: { zh: "点击水彩地图上的图钉，看看这座城市的收藏", en: "Tap a pin on the watercolour map to see what you have collected there" },
+  travelLegend: { zh: "图钉上的数字，是这里能看到的收藏件数", en: "The number on a pin = collected works you can see there" },
+  travelWorksHere: { zh: "在这里可以看到", en: "You can see here" },
+  travelMapJump: { zh: "在地图上定位", en: "Find on map" },
+  travelAddress: { zh: "地址", en: "Address" },
+  travelCityWorks: { zh: "{n} 件收藏", en: "{n} collected" },
+  travelEmptyTitle: { zh: "地图还在等第一枚图钉", en: "The map is waiting for its first pin" },
+  travelEmptyBody: { zh: "在作品回廊里点一下作品右上角的小心形，收藏你想亲眼看到的那一件。它会带着所在的城市、美术馆和街道，落在这张水彩地图上。", en: "Tap the little heart on a work in the gallery to collect the one you want to see in person. It will land on this watercolour map with its city, museum and street." },
+  travelEmptyCta: { zh: "去作品回廊挑选", en: "Browse the gallery" },
+  travelPrivateTitle: { zh: "没有落在公开地图上的收藏", en: "Not on any public map" },
+  travelPrivateBody: { zh: "有些作品属于私人收藏，或馆藏地尚未公开——先在这里替你收着。", en: "Some works are in private hands, or their whereabouts are not publicly known — kept here for now." },
+  travelPrivateTag: { zh: "馆藏地未公开 / 私人收藏", en: "Private collection / location not public" },
+  travelMapFail: { zh: "水彩地图没有加载出来（可能离线）。你的收藏仍按城市列在下方。", en: "The watercolour map could not load (perhaps offline). Your collection is still listed below by city." },
+  travelMapAria: { zh: "收藏作品所在展馆的水彩地图", en: "Watercolour map of museums holding collected works" },
+  travelMapCredit: { zh: "水彩底图 Stamen Design（CC BY 4.0）· 地图数据 © OpenStreetMap 贡献者（CC BY-SA）· Leaflet · MarkerCluster", en: "Watercolour tiles Stamen Design (CC BY 4.0) · Map data © OpenStreetMap contributors (CC BY-SA) · Leaflet · MarkerCluster" },
+  travelStoredNote: { zh: "收藏只保存在这台设备上（浏览器本地），不会上传。", en: "Favourites are saved only in this browser on this device — nothing is uploaded." }
 };
 
 const ARTISTS = [
@@ -512,7 +540,7 @@ const ARTISTS = [
         note: { zh: "雪不是白的：蓝、紫、灰、赭都在雪里。他让寒冷有了颜色。", en: "Snow is not white: blue, violet, grey and ochre all live in it. He gave cold a colour." } },
       { id: "ga-birch", img: "assets/img/ga-birch.webp", title: { zh: "三月白桦林", en: "March in the Birch Woods" }, year: "c. 1910s", medium: { zh: "布面油画", en: "Oil on canvas" },
         note: { zh: "白桦的枝条像一夜之间写满的诗行。", en: "The birches look like lines of poetry written overnight." } },
-      { id: "ga-train", img: "assets/img/ga-train.jpg", title: { zh: "冬日列车", en: "Train in Winter" }, year: "c. 1913–1914", medium: { zh: "布面油画", en: "Oil on canvas" },
+      { id: "ga-train", img: "assets/img/ga-train.jpg", title: { zh: "冬日列车", en: "Train in Winter" }, year: "c. 1913–1914", medium: { zh: "布面油画", en: "Oil on canvas" }, museum: { zh: "私人收藏", en: "Private collection" },
         note: { zh: "一列蒸汽火车从雪原里穿过——现代与荒寒在同一个画框里。", en: "A steam train cuts through the snowfield — the modern and the wild in one frame." } },
       { id: "ga-icebridge", img: "assets/img/ga-icebridge.jpg", title: { zh: "魁北克冰桥", en: "Ice Bridge, Quebec" }, year: "1920", medium: { zh: "布面油画", en: "Oil on canvas" },
         note: { zh: "圣劳伦斯河封冻，人们竟在冰上搭起桥来。那是旧日魁北克最惊险的冬天仪式。", en: "The St Lawrence froze and people built a bridge across the ice — the most daring winter ritual of old Quebec." } },
@@ -647,6 +675,318 @@ const ARTISTS = [
   }
 ];
 
+/* =====================================================================
+   Travel map venues — where a collected work can actually be seen.
+   One entry per museum / church / square, with coordinates for the
+   watercolour map on the «如果我在旅行» page.
+   ===================================================================== */
+const PLACES = [
+  {
+    id: "vatican-museums",
+    name: { zh: "梵蒂冈博物馆 · 西斯廷礼拜堂", en: "Vatican Museums · Sistine Chapel" },
+    city: { zh: "梵蒂冈城", en: "Vatican City" },
+    cityKey: "vatican-city",
+    address: { zh: "Viale Vaticano，00165 梵蒂冈城", en: "Viale Vaticano, 00165 Vatican City" },
+    lat: 41.9064, lng: 12.4544,
+    link: "https://www.museivaticani.va/content/museivaticani/en.html"
+  },
+  {
+    id: "st-peters",
+    name: { zh: "圣彼得大教堂", en: "St Peter’s Basilica" },
+    city: { zh: "梵蒂冈城", en: "Vatican City" },
+    cityKey: "vatican-city",
+    address: { zh: "圣彼得广场，00120 梵蒂冈城", en: "Piazza San Pietro, 00120 Vatican City" },
+    lat: 41.90222, lng: 12.45333,
+    link: "https://www.vatican.va/various/basiliche/san_pietro/index_en.htm"
+  },
+  {
+    id: "accademia",
+    name: { zh: "佛罗伦萨学院美术馆", en: "Galleria dell’Accademia" },
+    city: { zh: "佛罗伦萨", en: "Florence" },
+    cityKey: "florence",
+    address: { zh: "Via Ricasoli 58/60，50129 佛罗伦萨", en: "Via Ricasoli 58/60, 50129 Florence, Italy" },
+    lat: 43.7769, lng: 11.2589,
+    link: "https://www.galleriaaccademiafirenze.it/en/"
+  },
+  {
+    id: "uffizi",
+    name: { zh: "乌菲齐美术馆", en: "Uffizi Galleries" },
+    city: { zh: "佛罗伦萨", en: "Florence" },
+    cityKey: "florence",
+    address: { zh: "Piazzale degli Uffizi 6，50122 佛罗伦萨", en: "Piazzale degli Uffizi 6, 50122 Florence, Italy" },
+    lat: 43.7683, lng: 11.2553,
+    link: "https://www.uffizi.it/en/the-uffizi"
+  },
+  {
+    id: "bargello",
+    name: { zh: "巴杰罗美术馆", en: "Museo Nazionale del Bargello" },
+    city: { zh: "佛罗伦萨", en: "Florence" },
+    cityKey: "florence",
+    address: { zh: "Via del Proconsolo 4，50122 佛罗伦萨", en: "Via del Proconsolo 4, 50122 Florence, Italy" },
+    lat: 43.77037, lng: 11.25835,
+    link: "https://www.bargellonazionalefirenze.it/"
+  },
+  {
+    id: "san-pietro-vincoli",
+    name: { zh: "圣伯多禄锁链堂", en: "San Pietro in Vincoli" },
+    city: { zh: "罗马", en: "Rome" },
+    cityKey: "rome",
+    address: { zh: "Piazza di San Pietro in Vincoli 4/A，00184 罗马", en: "Piazza di San Pietro in Vincoli 4/A, 00184 Rome, Italy" },
+    lat: 41.89389, lng: 12.49306
+  },
+  {
+    id: "sforzesco",
+    name: { zh: "斯福尔扎城堡", en: "Castello Sforzesco" },
+    city: { zh: "米兰", en: "Milan" },
+    cityKey: "milan",
+    address: { zh: "Piazza Castello，20121 米兰", en: "Piazza Castello, 20121 Milan, Italy" },
+    lat: 45.47, lng: 9.178611,
+    link: "https://www.milanocastello.it/en"
+  },
+  {
+    id: "borghese",
+    name: { zh: "博尔盖塞美术馆", en: "Galleria Borghese" },
+    city: { zh: "罗马", en: "Rome" },
+    cityKey: "rome",
+    address: { zh: "Piazzale Scipione Borghese 5，00197 罗马", en: "Piazzale Scipione Borghese 5, 00197 Rome, Italy" },
+    lat: 41.9142, lng: 12.4922,
+    link: "https://galleriaborghese.beniculturali.it/en/"
+  },
+  {
+    id: "santa-maria-vittoria",
+    name: { zh: "胜利圣母堂", en: "Santa Maria della Vittoria" },
+    city: { zh: "罗马", en: "Rome" },
+    cityKey: "rome",
+    address: { zh: "Via XX Settembre 17，00187 罗马", en: "Via XX Settembre 17, 00187 Rome, Italy" },
+    lat: 41.9047, lng: 12.4944
+  },
+  {
+    id: "piazza-navona",
+    name: { zh: "纳沃纳广场", en: "Piazza Navona" },
+    city: { zh: "罗马", en: "Rome" },
+    cityKey: "rome",
+    address: { zh: "Piazza Navona，00186 罗马", en: "Piazza Navona, 00186 Rome, Italy" },
+    lat: 41.8992, lng: 12.473
+  },
+  {
+    id: "san-francesco-ripa",
+    name: { zh: "里帕的圣方济各堂", en: "San Francesco a Ripa" },
+    city: { zh: "罗马", en: "Rome" },
+    cityKey: "rome",
+    address: { zh: "Piazza di San Francesco a Ripa 88，00153 罗马", en: "Piazza di San Francesco a Ripa 88, 00153 Rome, Italy" },
+    lat: 41.885166, lng: 12.473147
+  },
+  {
+    id: "louvre",
+    name: { zh: "卢浮宫", en: "Musée du Louvre" },
+    city: { zh: "巴黎", en: "Paris" },
+    cityKey: "paris",
+    address: { zh: "Rue de Rivoli，75001 巴黎", en: "Rue de Rivoli, 75001 Paris, France" },
+    lat: 48.8611, lng: 2.3358,
+    link: "https://www.louvre.fr/en"
+  },
+  {
+    id: "tate-britain",
+    name: { zh: "泰特不列颠", en: "Tate Britain" },
+    city: { zh: "伦敦", en: "London" },
+    cityKey: "london",
+    address: { zh: "Millbank，伦敦 SW1P 4RG", en: "Millbank, London SW1P 4RG, United Kingdom" },
+    lat: 51.4911, lng: -0.1275,
+    link: "https://www.tate.org.uk/visit/tate-britain"
+  },
+  {
+    id: "national-gallery",
+    name: { zh: "英国国家美术馆", en: "The National Gallery" },
+    city: { zh: "伦敦", en: "London" },
+    cityKey: "london",
+    address: { zh: "特拉法加广场，伦敦 WC2N 5DN", en: "Trafalgar Square, London WC2N 5DN, United Kingdom" },
+    lat: 51.5089, lng: -0.1283,
+    link: "https://www.nationalgallery.org.uk/"
+  },
+  {
+    id: "mfa-boston",
+    name: { zh: "波士顿美术馆", en: "Museum of Fine Arts, Boston" },
+    city: { zh: "波士顿", en: "Boston" },
+    cityKey: "boston",
+    address: { zh: "465 Huntington Avenue，波士顿 MA 02115", en: "465 Huntington Avenue, Boston, MA 02115, USA" },
+    lat: 42.3394, lng: -71.0942,
+    link: "https://www.mfa.org/"
+  },
+  {
+    id: "cleveland",
+    name: { zh: "克利夫兰艺术博物馆", en: "Cleveland Museum of Art" },
+    city: { zh: "克利夫兰", en: "Cleveland" },
+    cityKey: "cleveland",
+    address: { zh: "11150 East Boulevard，克利夫兰 OH 44106", en: "11150 East Boulevard, Cleveland, OH 44106, USA" },
+    lat: 41.50889, lng: -81.61167,
+    link: "https://www.clevelandart.org/"
+  },
+  {
+    id: "orsay",
+    name: { zh: "奥赛博物馆", en: "Musée d’Orsay" },
+    city: { zh: "巴黎", en: "Paris" },
+    cityKey: "paris",
+    address: { zh: "Esplanade Valéry Giscard d’Estaing，75007 巴黎", en: "Esplanade Valéry Giscard d’Estaing, 75007 Paris, France" },
+    lat: 48.859972, lng: 2.326527,
+    link: "https://www.musee-orsay.fr/en"
+  },
+  {
+    id: "marmottan",
+    name: { zh: "玛摩丹莫奈美术馆", en: "Musée Marmottan Monet" },
+    city: { zh: "巴黎", en: "Paris" },
+    cityKey: "paris",
+    address: { zh: "2 Rue Louis Boilly，75016 巴黎", en: "2 Rue Louis Boilly, 75016 Paris, France" },
+    lat: 48.8595, lng: 2.2677,
+    link: "https://www.marmottan.fr/"
+  },
+  {
+    id: "orangerie",
+    name: { zh: "橘园美术馆", en: "Musée de l’Orangerie" },
+    city: { zh: "巴黎", en: "Paris" },
+    cityKey: "paris",
+    address: { zh: "Jardin des Tuileries，75001 巴黎", en: "Jardin des Tuileries, 75001 Paris, France" },
+    lat: 48.8638, lng: 2.3227,
+    link: "https://www.musee-orangerie.fr/en"
+  },
+  {
+    id: "artic",
+    name: { zh: "芝加哥艺术博物馆", en: "Art Institute of Chicago" },
+    city: { zh: "芝加哥", en: "Chicago" },
+    cityKey: "chicago",
+    address: { zh: "111 South Michigan Avenue，芝加哥 IL 60603", en: "111 South Michigan Avenue, Chicago, IL 60603, USA" },
+    lat: 41.879444, lng: -87.623889,
+    link: "https://www.artic.edu/"
+  },
+  {
+    id: "nga-washington",
+    name: { zh: "美国国家美术馆", en: "National Gallery of Art" },
+    city: { zh: "华盛顿", en: "Washington, DC" },
+    cityKey: "washington-dc",
+    address: { zh: "Constitution Avenue NW，华盛顿 DC 20565", en: "Constitution Avenue NW, Washington, DC 20565, USA" },
+    lat: 38.8914, lng: -77.02,
+    link: "https://www.nga.gov/"
+  },
+  {
+    id: "kunsthaus",
+    name: { zh: "苏黎世美术馆", en: "Kunsthaus Zürich" },
+    city: { zh: "苏黎世", en: "Zürich" },
+    cityKey: "zurich",
+    address: { zh: "Heimplatz 1，8001 苏黎世", en: "Heimplatz 1, 8001 Zürich, Switzerland" },
+    lat: 47.3701, lng: 8.5481,
+    link: "https://www.kunsthaus.ch/en/"
+  },
+  {
+    id: "mbam",
+    name: { zh: "蒙特利尔美术博物馆", en: "Montreal Museum of Fine Arts" },
+    city: { zh: "蒙特利尔", en: "Montréal" },
+    cityKey: "montreal",
+    address: { zh: "1380 Rue Sherbrooke O，蒙特利尔 QC H3G 1J5", en: "1380 Rue Sherbrooke O, Montréal, QC H3G 1J5, Canada" },
+    lat: 45.4987, lng: -73.5801,
+    link: "https://www.mbam.qc.ca/en/"
+  },
+  {
+    id: "national-gallery-canada",
+    name: { zh: "加拿大国家美术馆", en: "National Gallery of Canada" },
+    city: { zh: "渥太华", en: "Ottawa" },
+    cityKey: "ottawa",
+    address: { zh: "380 Sussex Drive，渥太华 ON K1N 9N4", en: "380 Sussex Drive, Ottawa, ON K1N 9N4, Canada" },
+    lat: 45.429535, lng: -75.698906,
+    link: "https://www.gallery.ca/"
+  },
+  {
+    id: "mnbaq",
+    name: { zh: "魁北克国立美术博物馆", en: "Musée national des beaux-arts du Québec" },
+    city: { zh: "魁北克市", en: "Québec City" },
+    cityKey: "quebec-city",
+    address: { zh: "179 Grande Allée O，魁北克市 QC G1R 2H1", en: "179 Grande Allée O, Québec City, QC G1R 2H1, Canada" },
+    lat: 46.8005, lng: -71.2247,
+    link: "https://www.mnbaq.org/"
+  },
+  {
+    id: "lacma",
+    name: { zh: "洛杉矶郡立艺术博物馆", en: "LACMA" },
+    city: { zh: "洛杉矶", en: "Los Angeles" },
+    cityKey: "los-angeles",
+    address: { zh: "5905 Wilshire Boulevard，洛杉矶 CA 90036", en: "5905 Wilshire Boulevard, Los Angeles, CA 90036, USA" },
+    lat: 34.0633, lng: -118.3592,
+    link: "https://www.lacma.org/"
+  },
+  {
+    id: "nga-australia",
+    name: { zh: "澳大利亚国家美术馆", en: "National Gallery of Australia" },
+    city: { zh: "堪培拉", en: "Canberra" },
+    cityKey: "canberra",
+    address: { zh: "Parkes Place East，堪培拉 ACT 2600", en: "Parkes Place East, Parkes ACT 2600, Australia" },
+    lat: -35.3003, lng: 149.1364,
+    link: "https://nga.gov.au/"
+  }
+];
+
+/* Every work maps to the place(s) where it can be seen. An empty list is
+   deliberate: the work is in private hands or its location is not public. */
+const WORK_PLACES = {
+  /* Michelangelo */
+  "mi-bacchus": ["bargello"],
+  "mi-pieta": ["st-peters"],
+  "mi-david": ["accademia"],
+  "mi-doni": ["uffizi"],
+  "mi-adam": ["vatican-museums"],
+  "mi-moses": ["san-pietro-vincoli"],
+  "mi-judgment": ["vatican-museums"],
+  "mi-rondanini": ["sforzesco"],
+  /* Bernini */
+  "be-aeneas": ["borghese"],
+  "be-proserpina": ["borghese"],
+  "be-apollo": ["borghese"],
+  "be-david": ["borghese"],
+  "be-baldachin": ["st-peters"],
+  "be-teresa": ["santa-maria-vittoria"],
+  "be-fiumi": ["piazza-navona"],
+  "be-louis": ["louvre"],
+  "be-ludovica": ["san-francesco-ripa"],
+  /* Turner */
+  "tu-fishermen": ["tate-britain"],
+  "tu-hannibal": ["tate-britain"],
+  "tu-burning": ["cleveland"],
+  "tu-temeraire": ["national-gallery"],
+  "tu-slave": ["mfa-boston"],
+  "tu-snowstorm": ["tate-britain"],
+  "tu-rigi": ["tate-britain"],
+  "tu-light": ["tate-britain"],
+  "tu-rainsteam": ["national-gallery"],
+  "tu-norham": ["tate-britain"],
+  /* Monet */
+  "mo-magpie": ["orsay"],
+  "mo-impression": ["marmottan"],
+  "mo-poppies": ["orsay"],
+  "mo-parasol": ["nga-washington"],
+  "mo-gare": ["artic"],
+  "mo-haystacks": ["artic"],
+  "mo-rouen": ["orsay", "marmottan"],
+  "mo-lilies": ["orangerie", "orsay"],
+  "mo-garden": ["orsay"],
+  "mo-parliament": ["nga-washington", "kunsthaus"],
+  /* Gagnon */
+  "ga-ole": [],
+  "ga-dinard": ["mbam"],
+  "ga-winter": ["national-gallery-canada"],
+  "ga-birch": [],
+  "ga-train": [],
+  "ga-icebridge": [],
+  "ga-homestead": ["national-gallery-canada"],
+  "ga-carriole": ["mnbaq"],
+  "ga-iceharvest": [],
+  /* Hockney */
+  "ho-splash": ["tate-britain"],
+  "ho-clarks": ["tate-britain"],
+  "ho-portrait": [],
+  "ho-drive": ["lacma"],
+  "ho-canyon": ["nga-australia"],
+  "ho-garrowby": ["mfa-boston"],
+  "ho-trees": ["tate-britain"],
+  "ho-spring": []
+};
+
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { UI, ARTISTS };
+  module.exports = { UI, ARTISTS, PLACES, WORK_PLACES };
 }

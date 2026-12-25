@@ -124,21 +124,7 @@ function renderArtist(a) {
   const works =
     '<section class="ap-sec" id="sec-works">' + apSecHead("III", "secWorks", "secWorksSub") +
     '<div class="works">' +
-    a.works
-      .map((w, i) => {
-        const media = w.plate
-          ? plateSVG(w.plate, L(w.title))
-          : '<img src="' + esc(w.img) + '" alt="' + esc(L(w.title)) + '" loading="lazy" decoding="async">';
-        const line = w.year + (w.museum ? " · " + L(w.museum) : "");
-        return (
-          '<button class="work-tile" data-work="' + w.id + '" aria-label="' + esc(L(w.title) + " — " + t("lookCloser")) + '">' +
-          '<span class="wt-media">' + media + "</span>" +
-          '<span class="wt-meta"><span class="wt-no">' + pad2(i + 1) + "</span>" +
-          '<span class="wt-title">' + esc(L(w.title)) + "</span>" +
-          '<span class="wt-year">' + esc(line) + "</span></span></button>"
-        );
-      })
-      .join("") +
+    a.works.map((w, i) => workCardHTML(w, i)).join("") +
     "</div></section>";
 
   /* ---------- IV · museums ---------- */
@@ -215,7 +201,7 @@ function renderArtist(a) {
     '<header class="topbar">' +
     '<button class="ap-back" data-go="#/?artist=' + a.id + '">← ' + esc(t("backTimeline")) + "</button>" +
     '<span class="topbar-note">' + esc(a.no) + " / " + pad2(total) + "</span>" +
-    '<div class="topbar-right">' + langBtn() + "</div>" +
+    '<div class="topbar-right">' + favNavBtn() + langBtn() + "</div>" +
     "</header>" +
     hero + nav + chron + phases + works + museums + books + note + end + foot +
     "</div>"
