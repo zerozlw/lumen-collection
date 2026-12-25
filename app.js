@@ -43,7 +43,8 @@ const SHORT_NAMES = {
   turner: { zh: "透纳", en: "Turner" },
   monet: { zh: "莫奈", en: "Monet" },
   gagnon: { zh: "加尼翁", en: "Gagnon" },
-  hockney: { zh: "霍克尼", en: "Hockney" }
+  hockney: { zh: "霍克尼", en: "Hockney" },
+  kaufmann: { zh: "考夫曼", en: "Kaufmann" }
 };
 
 const ARTIST_INDEX = {};

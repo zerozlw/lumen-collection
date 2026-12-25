@@ -705,6 +705,109 @@ const ARTISTS = [
       zh: "霍克尼让我意识到，明亮本身就是一种勇气。他七八十岁了，还在用 iPad 画春天、在诺曼底画四季——好像时间只是换了一种光。收藏他，其实是收藏一种“明天还可以更鲜亮”的信心。",
       en: "Hockney makes me feel that brightness is itself a kind of courage. In his eighties he was still drawing spring on an iPad, painting Normandy through the seasons — as if time were only another kind of light. Collecting him means collecting the faith that tomorrow can be brighter."
     }
+  },
+
+  /* =================================================================
+     07 · RUPRECHT VON KAUFMANN
+     ================================================================= */
+  {
+    id: "kaufmann",
+    no: "07",
+    birthYear: 1974,
+    color: "#2f6a78",
+    name: { zh: "鲁普雷希特·冯·考夫曼", en: "Ruprecht von Kaufmann" },
+    full: { zh: "鲁普雷希特·冯·考夫曼", en: "Ruprecht von Kaufmann" },
+    years: "1974 —",
+    era: { zh: "当代", en: "Contemporary" },
+    place: { zh: "德国 · 慕尼黑 / 柏林", en: "Munich & Berlin, Germany" },
+    epithet: { zh: "在油毡上刻出梦境", en: "Carving dreams into linoleum" },
+    quote: {
+      text: { zh: "绘画能做到什么？", en: "What can painting achieve?" },
+      by: { zh: "他反复回到的那个问题", en: "The question he keeps returning to" }
+    },
+    intro: {
+      zh: "生于慕尼黑，在洛杉矶学会讲故事，在柏林把油画颜料刻进彩色亚麻油毡。他不用照片、不请模特，只凭想象起笔：风里被吹歪的人影、夜路上的狗、车站与酒吧、童话里的森林。2021 至 2023 年，他以《Hundert》回望一百年前的魏玛，把奥托·迪克斯的锋利带到今天。",
+      en: "Born in Munich, taught to tell stories in Los Angeles, and in Berlin carving oil paint into coloured linoleum. He works from imagination — no photographs, no models: figures bent by the wind, a dog on a night road, stations and bars, fairy-tale woods. In Hundert (2021–23) he looked back a century to Weimar, carrying Otto Dix’s edge into the present."
+    },
+    portrait: "assets/img/p-kaufmann.svg",
+    portraitNote: { zh: "原创插画肖像，以油毡绘画的蓝与黄致意", en: "Original illustrated portrait, in the blues and yellows of his linoleum paintings" },
+    cover: "hu-flamingo",
+    wall: ["hu-flamingo", "hu-herbst", "hu-wal", "hu-eltern", "hu-fabel", "hu-entertainer"],
+    timeline: [
+      { y: "1974", t: { zh: "生于慕尼黑", en: "Born in Munich" }, d: { zh: "童年在巴伐利亚度过，后来随家人移居美国。", en: "Childhood in Bavaria, then the family moved to the United States." } },
+      { y: "1997", t: { zh: "毕业于艺术中心设计学院", en: "Art Center College of Design" }, d: { zh: "在帕萨迪纳学习绘画与插画，以优异成绩毕业。漫画、小说与电影是更早的老师。", en: "Studied painting and illustration in Pasadena and graduated with distinction. Comics, novels and films were his first teachers." } },
+      { y: "2003", t: { zh: "定居柏林", en: "Settles in Berlin" }, d: { zh: "在洛杉矶与纽约生活数年后搬到柏林，并一直工作、生活至今。", en: "After years in Los Angeles and New York he moves to Berlin, where he lives and works." } },
+      { y: "2007", t: { zh: "康拉德·阿登纳基金会大奖", en: "Konrad-Adenauer-Stiftung award" }, d: { zh: "获评委会大奖，并在基金会举办大型个展，开始被更广泛地看见。", en: "Wins the foundation’s main grant and a large solo show, bringing wider attention." } },
+      { y: "2012", t: { zh: "莱比锡美术学院教授", en: "Professorship in Leipzig" }, d: { zh: "2012 至 2014 年在莱比锡视觉艺术学院教授人体与素描，此前也曾在柏林艺术大学与汉堡应用科技大学任教。", en: "Teaches anatomy and drawing at the Academy of Fine Arts Leipzig from 2012 to 2014, after teaching in Berlin and Hamburg." } },
+      { y: "2014", t: { zh: "《寓言》与《奥德赛》", en: "Fabel & Odyssee" }, d: { zh: "八米长的《寓言》在柏林乔治·科尔贝博物馆展出；同年开始以油毡与拼贴展开《漫长的归途》。", en: "The eight-metre Fabel at the Georg Kolbe Museum in Berlin; the same year he begins the long-way-home cycle." } },
+      { y: "2018", t: { zh: "《天空的撤离》与《我的父母》", en: "Die Evakuierung des Himmels" }, d: { zh: "在埃尔福特美术馆举办大型个展；家庭组画《我的父母（当他们像我如今这般年纪）》在同一时期完成。", en: "A major solo show at Kunsthalle Erfurt; the family cycle Meine Eltern is painted around the same time." } },
+      { y: "2021", t: { zh: "《Hundert》开始", en: "Hundert begins" }, d: { zh: "以“一百”为题，回望百年前的魏玛共和国与奥托·迪克斯：三十余幅大画，把历史与今天的街景叠在一起。", en: "Under the title Hundert (One Hundred), he looks back at the Weimar Republic and Otto Dix: more than thirty large paintings folding history into today’s streets." } },
+      { y: "2023", t: { zh: "《Hundert》斯图加特个展", en: "Hundert in Stuttgart" }, d: { zh: "系列在斯图加特托马斯·富克斯画廊完整亮相；《火烈鸟革命》《宣言》等作成为这段时期的面孔。", en: "The series is shown at Galerie Thomas Fuchs, Stuttgart; Die Flamingo Revolution and Manifest become its faces." } },
+      { y: "2024", t: { zh: "《白鲸》与《荒原》", en: "Der weiße Wal & Wasteland" }, d: { zh: "《白鲸》在上海蓝骑士艺术展出；个展《Wasteland》在贝恩斯海姆博物馆举行。", en: "Der weiße Wal shows at Bluerider ART Shanghai; the solo show Wasteland opens at Museum Bensheim." } },
+      { y: "2025", t: { zh: "《HERBST》与《Hundert》画册", en: "HERBST & the Hundert monograph" }, d: { zh: "9 月起《HERBST》在柏林卢措广场之家（HaL）展出至 2026 年初；12 月 HIRMER 出版社推出《Hundert》大型画册。", en: "HERBST opens at Haus am Lützowplatz, Berlin in September and runs into early 2026; in December HIRMER publishes the Hundert monograph." } }
+    ],
+    phases: [
+      {
+        no: "I", name: { zh: "把颜料刻进油毡", en: "Carving the Surface" }, years: "2013–2016",
+        text: { zh: "他放弃画布，改在彩色亚麻油毡上作画：油彩还未干，就被油毡刀、电钻、打磨机和锯子刻出划痕。形象从涂抹与刻痕里长出来，像记忆自己浮出表面。", en: "He leaves canvas for coloured linoleum: while the oil paint is wet, linoleum knives, drills, grinders and saws cut into it. Figures grow out of smears and incisions, as if memory were surfacing on its own." },
+        works: ["hu-fabel", "hu-ogygia"]
+      },
+      {
+        no: "II", name: { zh: "夜晚、街道与人群", en: "Nights, Streets, Crowds" }, years: "2017–2022",
+        text: { zh: "酒吧、舞台、浴室、夜里的城市。人群靠得很近，却各自陷在自己的光里；他画的不是社交，而是现代生活里那种拥挤的孤独。", en: "Bars, stages, bathrooms, the city at night. Figures stand close yet each is caught in their own light; he paints not sociability but the crowded loneliness of modern life." },
+        works: ["hu-entertainer", "hu-fake"]
+      },
+      {
+        no: "III", name: { zh: "废墟上的家庭", en: "Family in the Ruins" }, years: "2018–2020",
+        text: { zh: "《我的父母》与《椅子之间》把镜头对准最亲近的人：父母、旧家具、墙纸上的小鱼。家既温暖又正在坍塌，这是他对“遗产”最私人的一笔。", en: "Meine Eltern and Zwischen den Stühlen turn to those closest: parents, old furniture, small fish on the wallpaper. Home is warm and collapsing at once — his most personal account of inheritance." },
+        works: ["hu-eltern"]
+      },
+      {
+        no: "IV", name: { zh: "一百年之后：Hundert", en: "A Hundred Years On: Hundert" }, years: "2021–2025",
+        text: { zh: "疫情、战争与街头的回声，让他想到一百年前的魏玛。三十多幅大画没有复刻奥托·迪克斯，而是把同一股尖锐带回此刻：历史没有过去，它只是换了衣服。", en: "Pandemic, war and the echo of the streets reminded him of Weimar a century ago. More than thirty large canvases do not copy Otto Dix; they bring the same edge to the present: history has not passed, it has only changed clothes." },
+        works: ["hu-manifest", "hu-flamingo", "hu-wal", "hu-herbst"]
+      }
+    ],
+    works: [
+      { id: "hu-flamingo", plate: "rvkFlamingo", title: { zh: "火烈鸟革命", en: "Die Flamingo Revolution" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
+        note: { zh: "暮色里一个提粉色袋子的老人、一只蓝灰色的狗、一个穿荧光绿外套奔跑的人。Hundert 系列中最早被认出的面孔之一：荒诞、温柔，又有点不安。", en: "At dusk an old man with a pink bag, a blue-grey dog, a runner in a lime jacket. One of the first faces of Hundert: absurd, tender and faintly unsettling." } },
+      { id: "hu-manifest", plate: "rvkManifest", title: { zh: "宣言", en: "Manifest" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
+        note: { zh: "一张侧脸的近景：青蓝色的皮肤、金绿色的头发、亮得发光的眼睛。像一张一百年前的海报，也像今天的社交媒体头像。", en: "A close profile: turquoise skin, olive-gold hair, an eye lit like a lamp. It looks like a poster from a century ago, and like today’s profile picture." } },
+      { id: "hu-herbst", plate: "rvkHerbst", title: { zh: "秋日傍晚", en: "Herbstabend" }, year: "2025", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "Haus am Lützowplatz · 柏林（HERBST，2025–26）", en: "Haus am Lützowplatz · Berlin (HERBST, 2025–26)" },
+        note: { zh: "从高处俯看一座庭院：斜窗、垃圾桶、黄色货车、几组低声说话的人。巨大的尺幅让日常变得像舞台布景。", en: "A courtyard seen from above: slanting windows, bins, a yellow van, groups of people murmuring. Its huge scale turns the everyday into stage scenery." } },
+      { id: "hu-wal", plate: "rvkWal", title: { zh: "白鲸", en: "Der weiße Wal" }, year: "2024", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "蓝骑士艺术 · 上海（2024）", en: "Bluerider ART · Shanghai (2024)" },
+        note: { zh: "绿松石色海面上，一条白鲸托起小船；水下，一个穿芥末黄裤子的人死死抓住船沿。梅尔维尔的巨大沉默，被他画成一场温柔的搏斗。", en: "On a turquoise sea a white whale lifts a small boat; underwater a figure in mustard trousers clings to its edge. Melville’s vast silence becomes a tender struggle." } },
+      { id: "hu-eltern", plate: "rvkEltern", title: { zh: "我的父母（当他们像我如今这般年纪）", en: "Meine Eltern (als sie so alt waren wie ich jetzt)" }, year: "2018", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+        note: { zh: "母亲涂着蓝嘴唇，父亲穿着巴伐利亚皮裤，两人坐在黄色沙发上。白色的刮痕横贯画面，像时间从照片上擦过。", en: "Mother with blue lips, father in Bavarian leather breeches, both on a yellow sofa. White scrapes run across the picture like time dragged over a photograph." } },
+      { id: "hu-ogygia", plate: "rvkOgygia", title: { zh: "逃离奥吉吉亚", en: "Die Flucht von Ogygia" }, year: "2014", medium: { zh: "亚麻油毡上的油画、丙烯与聚酯薄膜拼贴", en: "Oil, acrylic and Mylar collage on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+        note: { zh: "奥吉吉亚是荷马笔下卡吕普索困住奥德修斯的岛。金黄的田地、幽灵般的白船、右侧伸来的巨大手臂——归途从来不是一条直线。", en: "Ogygia is the island where Calypso kept Odysseus. A yellow field, a ghostly white boat, a giant arm reaching in from the right — the way home is never a straight line." } },
+      { id: "hu-fabel", plate: "rvkFabel", title: { zh: "寓言", en: "Fabel" }, year: "2014", medium: { zh: "布面油画与丙烯 · 四联", en: "Oil and acrylic on canvas, four panels" }, museum: { zh: "乔治·科尔贝博物馆 · 柏林（2014）", en: "Georg Kolbe Museum · Berlin (2014)" },
+        note: { zh: "八米宽的环形剧场：马、粉象、条纹球、白色拱廊、从天上缓缓降下的人。他把寓言画成一座谁都可以走进去的游乐园。", en: "An eight-metre ring of theatre: a horse, pink elephants, a striped ball, white arcades, a figure descending from the sky. He paints a fable as an amusement park anyone can walk into." } },
+      { id: "hu-entertainer", plate: "rvkEntertainer", title: { zh: "表演者", en: "Der Entertainer" }, year: "2017", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+        note: { zh: "一个穿浅薄荷色西装的男人瘫在芥末黄扶手椅上，头顶升起一根白色的烟。表演结束之后的那几秒，才是最真实的表演。", en: "A man in a pale mint suit slumps in a mustard armchair, a white column of smoke rising above his head. The few seconds after the show are the truest performance." } },
+      { id: "hu-fake", plate: "rvkFake", title: { zh: "塑料假树", en: "Fake Plastic Trees" }, year: "2021", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（In the Street）", en: "Private collection (In the Street)" },
+        note: { zh: "青绿色瓷砖浴室：浴缸里躺着一个女人，前景一个男人蹲着，眼前蒙着一团白光。漂浮的灯泡像宗教画里的光晕——一个明亮却失神的现代场景。", en: "A teal-tiled bathroom: a woman lies in the tub while a man crouches in the foreground, a white glare blotting his eyes. Floating bulbs stand in for haloes — a bright, distracted modern scene." } }
+    ],
+    museums: [
+      { name: { zh: "卢措广场之家（HaL）", en: "Haus am Lützowplatz (HaL)" }, city: { zh: "柏林", en: "Berlin" }, text: { zh: "《HERBST》个展举办地（2025 年 9 月 – 2026 年 1 月），把秋日庭院与家庭记忆铺满展厅。", en: "Home of HERBST (Sep 2025 – Jan 2026), filling the rooms with autumn courtyards and family memory." }, link: "https://www.hal-berlin.de/" },
+      { name: { zh: "埃尔福特美术馆", en: "Kunsthalle Erfurt" }, city: { zh: "埃尔福特", en: "Erfurt" }, text: { zh: "2018 年大型个展《天空的撤离》（Die Evakuierung des Himmels）。", en: "Venue of the 2018 solo show Die Evakuierung des Himmels." }, link: "https://www.kunsthalle-erfurt.de/" },
+      { name: { zh: "布赫海姆博物馆", en: "Buchheim Museum" }, city: { zh: "贝尔恩里德", en: "Bernried" }, text: { zh: "《椅子之间》（Zwischen den Stühlen）个展（2025 年 11 月 – 2026 年 3 月）。", en: "Venue of Zwischen den Stühlen (Nov 2025 – Mar 2026)." }, link: "https://www.buchheimmuseum.de/" },
+      { name: { zh: "斯图加特美术馆", en: "Kunstmuseum Stuttgart" }, city: { zh: "斯图加特", en: "Stuttgart" }, text: { zh: "收藏其作品；《Hundert》系列曾于托马斯·富克斯画廊在斯图加特首展。", en: "Holds his work; Hundert was first shown in Stuttgart at Galerie Thomas Fuchs." }, link: "https://www.kunstmuseum-stuttgart.de/" },
+      { name: { zh: "乔治·科尔贝博物馆", en: "Georg Kolbe Museum" }, city: { zh: "柏林", en: "Berlin" }, text: { zh: "2014 年八米长《寓言》的展出地。", en: "Where the eight-metre Fabel was shown in 2014." }, link: "https://www.georg-kolbe-museum.de/" },
+      { name: { zh: "德国联邦当代艺术收藏", en: "Sammlung zeitgenössischer Kunst der Bundesrepublik Deutschland" }, city: { zh: "波恩", en: "Bonn" }, text: { zh: "其作品被联邦收藏，并见于联邦银行、联邦议院等公共收藏；另有斯图加特美术馆、维琴察科波拉基金会、马德里 Colección Solo 等。", en: "In the federal collection and public holdings incl. the Bundesbank and Bundestag; also Kunstmuseum Stuttgart, Fondazione Coppola Vicenza and Colección Solo, Madrid." }, link: "https://www.bundeskunsthalle.de/" }
+    ],
+    books: [
+      { title: { zh: "Hundert", en: "Hundert" }, author: "Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）", year: "2025", publisher: "HIRMER Verlag", note: { zh: "《百年》系列画册：224 页、约 100 幅插图，收录 2021–2023 年的三十余幅大画。以“一百”为题回望魏玛与奥托·迪克斯，ISBN 978-3-7774-4749-0。", en: "The Hundert monograph: 224 pages, c. 100 illustrations, covering the thirty-plus large paintings of 2021–23. Titled after the century since Weimar, with Otto Dix as its sharp companion. ISBN 978-3-7774-4749-0." } },
+      { title: { zh: "Der letzte Akt（最后一幕）", en: "Der letzte Akt" }, author: "展览图录", year: "2025", publisher: "Museum im Kleihues-Bau, Kornwestheim", note: { zh: "2025 年科恩韦斯特海姆个展图录：在展览空间里重新编排人物、动物与舞台。", en: "Catalogue for the 2025 Kornwestheim solo show — figures, animals and stages rearranged for the museum." } },
+      { title: { zh: "Wasteland（荒原）", en: "Wasteland" }, author: "展览图录", year: "2024", publisher: "Museum Bensheim", note: { zh: "2024 年贝恩斯海姆个展图录：废墟、荒地与仍然生长的人。", en: "Catalogue for the 2024 Museum Bensheim show: ruins, waste ground and people still growing." } },
+      { title: { zh: "Leben zwischen den Stühlen（椅子之间的生活）", en: "Leben zwischen den Stühlen" }, author: "Ruprecht von Kaufmann", note: { zh: "围绕《椅子之间》与家庭系列的作品集，收入 2010 年代画作与创作手记。", en: "A monograph around Zwischen den Stühlen and the family cycles, with 2010s paintings and working notes." } },
+      { title: { zh: "Inside the Outside", en: "Inside the Outside" }, author: "Ruprecht von Kaufmann", note: { zh: "“两个人之间的相遇”计划：肖像、难民与陌生人的面孔，文字与画并置。", en: "The Encounter Between Two People project: portraits of refugees and strangers, images set beside text." } },
+      { title: { zh: "Bilderbuch（画册）", en: "Bilderbuch" }, author: "Ruprecht von Kaufmann", note: { zh: "跨越十年的 260 余幅小尺幅画作，像一本真正能翻的睡前故事书。", en: "More than 260 small-format paintings from a decade, laid out like a real bedside storybook." } }
+    ],
+    note: {
+      zh: "考夫曼让我重新相信“画”这件事：不用照片、不用模特，只凭想象，甚至把颜料从油毡上刻掉。那些歪斜的人影、夜路上的狗、一百年前的魏玛，都在说同一件事——绘画不是复制世界，而是追问它还能是什么。",
+      en: "Kaufmann made me believe in painting again: no photographs, no models, only imagination — and even carving the paint back out of the linoleum. The leaning figures, the dog on the night road, Weimar a century ago all say one thing: painting is not copying the world, but asking what else it might be."
+    }
   }
 ];
 
@@ -1017,7 +1120,17 @@ const WORK_PLACES = {
   "ho-canyon": ["nga-australia"],
   "ho-garrowby": ["mfa-boston"],
   "ho-trees": ["tate-britain"],
-  "ho-spring": []
+  "ho-spring": [],
+  /* Kaufmann */
+  "hu-flamingo": [],
+  "hu-manifest": [],
+  "hu-herbst": [],
+  "hu-wal": [],
+  "hu-eltern": [],
+  "hu-ogygia": [],
+  "hu-fabel": [],
+  "hu-entertainer": [],
+  "hu-fake": []
 };
 
 if (typeof module !== "undefined" && module.exports) {

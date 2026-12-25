@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 800" role="img" aria-label="Illustrated portrait of Ruprecht von Kaufmann">
+  <rect width="640" height="800" fill="#584a7c"/>
+  <path d="M0 0 H640 V300 Q440 340 240 300 Q110 280 0 312 Z" fill="#463a6a"/>
+  <path d="M0 470 Q140 430 260 470 L300 800 H0 Z" fill="#7a3028"/>
+  <path d="M0 560 Q160 530 304 572 L320 800 H0 Z" fill="#8a3a2c"/>
+  <path d="M420 0 H640 V260 Q540 244 470 190 Q420 150 420 0 Z" fill="#a89f44" opacity=".25"/>
+  <path d="M0 86 Q200 62 420 92 Q540 108 640 84 L640 148 Q470 172 300 146 Q140 122 0 150 Z" fill="#3f3460" opacity=".7"/>
+  <path d="M20 438 Q180 404 330 428" fill="none" stroke="#6a2a24" stroke-width="26" stroke-linecap="round" opacity=".55"/>
+  <path d="M36 640 Q200 600 360 634" fill="none" stroke="#6a2a24" stroke-width="34" stroke-linecap="round" opacity=".45"/>
+  <!-- shoulders and jacket -->
+  <path d="M112 800 Q108 626 218 556 Q292 512 322 472 L438 480 Q466 548 540 610 Q596 662 604 800 Z" fill="#1d4f5c"/>
+  <path d="M128 800 Q122 640 224 574 Q284 538 310 498 L338 520 Q314 584 250 642 Q196 706 190 800 Z" fill="#2f6a78"/>
+  <path d="M438 548 Q506 612 544 700 Q562 750 566 800 L458 800 Q456 708 410 644 Q374 594 360 544 Z" fill="#17424e"/>
+  <path d="M304 488 L354 528 L334 640 L292 598 Z" fill="#cfd8cc"/>
+  <path d="M354 528 L400 492 L426 566 L366 636 Z" fill="#b9c6bf"/>
+  <path d="M328 574 L346 592 L330 742 L310 724 Z" fill="#c4b95c"/>
+  <path d="M376 598 L398 608 L388 760 L364 752 Z" fill="#8a8240"/>
+  <!-- neck -->
+  <path d="M292 396 Q318 446 344 470 Q372 498 386 462 L396 404 Z" fill="#5a78b8"/>
+  <path d="M286 412 Q318 452 348 466" fill="none" stroke="#2f9fb8" stroke-width="10" opacity=".7"/>
+  <!-- hair swept back -->
+  <path d="M216 240 Q214 116 332 92 Q462 78 508 176 Q536 238 504 310 Q488 250 434 234 Q392 222 348 232 Q286 246 252 296 Q232 320 216 240 Z" fill="#a89f44"/>
+  <path d="M242 206 Q268 126 354 112 Q444 102 482 166 Q446 138 392 144 Q320 154 280 206 Q256 236 244 268 Z" fill="#c4b95c"/>
+  <path d="M398 126 Q462 134 494 196 Q512 238 500 286 Q484 236 448 212 Q416 190 372 186 Z" fill="#8a8240"/>
+  <path d="M220 286 Q214 214 252 158 Q224 230 232 292 Z" fill="#6e6a32"/>
+  <!-- face in three-quarter view -->
+  <path d="M250 252 Q286 202 358 214 L410 258 Q438 314 418 380 Q398 440 348 470 Q300 490 270 454 Q240 418 238 360 Q234 304 250 252 Z" fill="#2fa6bd"/>
+  <path d="M264 264 Q296 224 354 238 L392 274 Q406 322 388 368 L342 394 Q300 386 278 350 Q260 312 264 264 Z" fill="#58c3d0"/>
+  <path d="M262 302 Q288 284 322 296 L324 316 Q288 314 266 332 Z" fill="#1c7d99"/>
+  <ellipse cx="274" cy="420" rx="24" ry="18" fill="#1c7d99"/>
+  <path d="M300 256 Q336 236 374 258" fill="none" stroke="#1d6f8c" stroke-width="10" stroke-linecap="round"/>
+  <ellipse cx="324" cy="306" rx="24" ry="20" fill="#0d9ea8"/>
+  <circle cx="326" cy="306" r="14" fill="#18d2c8"/>
+  <circle cx="320" cy="300" r="5" fill="#e8f8f4"/>
+  <ellipse cx="388" cy="308" rx="18" ry="16" fill="#0d9ea8"/>
+  <circle cx="390" cy="308" r="10" fill="#18d2c8"/>
+  <path d="M358 294 Q386 282 420 302" fill="none" stroke="#1d6f8c" stroke-width="9" stroke-linecap="round"/>
+  <path d="M336 360 Q352 374 372 368" fill="none" stroke="#1c7d99" stroke-width="8" stroke-linecap="round"/>
+  <path d="M322 400 Q348 418 382 398" fill="none" stroke="#1c7d99" stroke-width="10" stroke-linecap="round"/>
+  <path d="M330 428 Q350 440 372 428" fill="none" stroke="#a85a5a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="300" cy="366" rx="18" ry="10" fill="#0f93a6" opacity=".7"/>
+  <!-- ear with gold hoop -->
+  <path d="M404 302 Q438 284 454 320 Q462 362 436 384 Q412 392 398 364 Z" fill="#d68a82"/>
+  <path d="M418 310 Q440 310 442 338 Q440 362 422 370" fill="none" stroke="#a85a5a" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="430" cy="392" r="18" fill="none" stroke="#d8c34a" stroke-width="7"/>
+  <!-- paint streaks and scratches -->
+  <path d="M54 188 Q128 166 192 190" fill="none" stroke="#8a7ab0" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+  <path d="M72 300 Q150 284 222 306" fill="none" stroke="#c9b93a" stroke-width="10" stroke-linecap="round" opacity=".55"/>
+  <path d="M84 486 Q160 456 236 482 Q284 498 310 540" fill="none" stroke="#6fc4cf" stroke-width="10" stroke-linecap="round" opacity=".6"/>
+  <path d="M438 520 Q494 566 516 640 Q530 696 524 764" fill="none" stroke="#d8c34a" stroke-width="8" stroke-linecap="round" opacity=".5"/>
+  <path d="M120 706 Q188 680 252 704" fill="none" stroke="#c94a3a" stroke-width="12" stroke-linecap="round" opacity=".65"/>
+  <path d="M362 700 Q424 674 486 704" fill="none" stroke="#e6dcd2" stroke-width="8" stroke-linecap="round" opacity=".4"/>
+  <circle cx="478" cy="454" r="10" fill="#d8c34a" opacity=".8"/>
+  <circle cx="166" cy="398" r="8" fill="#c94a3a" opacity=".8"/>
+  <circle cx="514" cy="228" r="7" fill="#cfd8cc" opacity=".8"/>
+  <circle cx="178" cy="602" r="9" fill="#2f6a78"/>
+  <path d="M6 0 H640 V800 H6 Z" fill="none" stroke="#2b2340" stroke-width="12" opacity=".35"/>
+</svg>

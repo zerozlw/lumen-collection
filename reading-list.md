@@ -1,6 +1,6 @@
 # zooollery — 推荐书单
 
-> 6 位艺术家 · 462 年 · 私人收藏的延伸书桌
+> 7 位艺术家 · 499 年 · 私人收藏的延伸书桌
 
 ## 01 · 米开朗琪罗 Michelangelo（1475 — 1564）
 
@@ -230,6 +230,57 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20The%20Biography
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=David%20Hockney%3A%20The%20Biography
 
+## 07 · 鲁普雷希特·冯·考夫曼 Ruprecht von Kaufmann（1974 —）
+
+全名 / Full name: 鲁普雷希特·冯·考夫曼
+生卒 / Dates: 1974 — · 德国 · 慕尼黑 / 柏林
+收藏理由 / 在油毡上刻出梦境
+
+### 1. Hundert
+
+- 作者: Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）
+- 出版: HIRMER Verlag, 2025
+- 简介: 《百年》系列画册：224 页、约 100 幅插图，收录 2021–2023 年的三十余幅大画。以“一百”为题回望魏玛与奥托·迪克斯，ISBN 978-3-7774-4749-0。
+- Google Books: https://www.google.com/search?tbm=bks&q=Hundert
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Hundert
+
+### 2. Der letzte Akt（最后一幕）
+
+- 作者: 展览图录
+- 出版: Museum im Kleihues-Bau, Kornwestheim, 2025
+- 简介: 2025 年科恩韦斯特海姆个展图录：在展览空间里重新编排人物、动物与舞台。
+- Google Books: https://www.google.com/search?tbm=bks&q=Der%20letzte%20Akt
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Der%20letzte%20Akt
+
+### 3. Wasteland（荒原）
+
+- 作者: 展览图录
+- 出版: Museum Bensheim, 2024
+- 简介: 2024 年贝恩斯海姆个展图录：废墟、荒地与仍然生长的人。
+- Google Books: https://www.google.com/search?tbm=bks&q=Wasteland
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Wasteland
+
+### 4. Leben zwischen den Stühlen（椅子之间的生活）
+
+- 作者: Ruprecht von Kaufmann
+- 简介: 围绕《椅子之间》与家庭系列的作品集，收入 2010 年代画作与创作手记。
+- Google Books: https://www.google.com/search?tbm=bks&q=Leben%20zwischen%20den%20St%C3%BChlen
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Leben%20zwischen%20den%20St%C3%BChlen
+
+### 5. Inside the Outside
+
+- 作者: Ruprecht von Kaufmann
+- 简介: “两个人之间的相遇”计划：肖像、难民与陌生人的面孔，文字与画并置。
+- Google Books: https://www.google.com/search?tbm=bks&q=Inside%20the%20Outside
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Inside%20the%20Outside
+
+### 6. Bilderbuch（画册）
+
+- 作者: Ruprecht von Kaufmann
+- 简介: 跨越十年的 260 余幅小尺幅画作，像一本真正能翻的睡前故事书。
+- Google Books: https://www.google.com/search?tbm=bks&q=Bilderbuch
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Bilderbuch
+
 ---
 外链为搜索页；书目以原版书名为准，中译名仅供参考。图像来源 Wikimedia Commons / Wikipedia；霍克尼作品为原创色彩示意，不复制原作。本站为个人非商业收藏。
 
@@ -237,7 +288,7 @@
 
 # zooollery — Recommended Reading
 
-> 6 artists · 462 years · the reading desk beside a private collection
+> 7 artists · 499 years · the reading desk beside a private collection
 
 ## 01 · Michelangelo 米开朗琪罗（1475 — 1564）
 
@@ -466,6 +517,57 @@ Why collected / Bright colours, a truer light
 - Note: A two-volume life that brings the ever-curious Yorkshire boy alive.
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20The%20Biography
 - Douban: https://search.douban.com/book/subject_search?search_text=David%20Hockney%3A%20The%20Biography
+
+## 07 · Ruprecht von Kaufmann 鲁普雷希特·冯·考夫曼（1974 —）
+
+Full name / 全名: Ruprecht von Kaufmann
+Dates / 生卒: 1974 — · Munich & Berlin, Germany
+Why collected / Carving dreams into linoleum
+
+### 1. Hundert
+
+- Author: Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）
+- Published: HIRMER Verlag, 2025
+- Note: The Hundert monograph: 224 pages, c. 100 illustrations, covering the thirty-plus large paintings of 2021–23. Titled after the century since Weimar, with Otto Dix as its sharp companion. ISBN 978-3-7774-4749-0.
+- Google Books: https://www.google.com/search?tbm=bks&q=Hundert
+- Douban: https://search.douban.com/book/subject_search?search_text=Hundert
+
+### 2. Der letzte Akt
+
+- Author: 展览图录
+- Published: Museum im Kleihues-Bau, Kornwestheim, 2025
+- Note: Catalogue for the 2025 Kornwestheim solo show — figures, animals and stages rearranged for the museum.
+- Google Books: https://www.google.com/search?tbm=bks&q=Der%20letzte%20Akt
+- Douban: https://search.douban.com/book/subject_search?search_text=Der%20letzte%20Akt
+
+### 3. Wasteland
+
+- Author: 展览图录
+- Published: Museum Bensheim, 2024
+- Note: Catalogue for the 2024 Museum Bensheim show: ruins, waste ground and people still growing.
+- Google Books: https://www.google.com/search?tbm=bks&q=Wasteland
+- Douban: https://search.douban.com/book/subject_search?search_text=Wasteland
+
+### 4. Leben zwischen den Stühlen
+
+- Author: Ruprecht von Kaufmann
+- Note: A monograph around Zwischen den Stühlen and the family cycles, with 2010s paintings and working notes.
+- Google Books: https://www.google.com/search?tbm=bks&q=Leben%20zwischen%20den%20St%C3%BChlen
+- Douban: https://search.douban.com/book/subject_search?search_text=Leben%20zwischen%20den%20St%C3%BChlen
+
+### 5. Inside the Outside
+
+- Author: Ruprecht von Kaufmann
+- Note: The Encounter Between Two People project: portraits of refugees and strangers, images set beside text.
+- Google Books: https://www.google.com/search?tbm=bks&q=Inside%20the%20Outside
+- Douban: https://search.douban.com/book/subject_search?search_text=Inside%20the%20Outside
+
+### 6. Bilderbuch
+
+- Author: Ruprecht von Kaufmann
+- Note: More than 260 small-format paintings from a decade, laid out like a real bedside storybook.
+- Google Books: https://www.google.com/search?tbm=bks&q=Bilderbuch
+- Douban: https://search.douban.com/book/subject_search?search_text=Bilderbuch
 
 ---
 Links are searches; titles follow the original editions. Images via Wikimedia Commons / Wikipedia; Hockney works are original colour studies, not copies. A personal, non-commercial collection.

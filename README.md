@@ -1,6 +1,6 @@
 # zooollery
 
-一份私人艺术收藏图录：六位艺术家——米开朗琪罗、贝尼尼、透纳、莫奈、加尼翁、霍克尼。
+一份私人艺术收藏图录：七位艺术家——米开朗琪罗、贝尼尼、透纳、莫奈、加尼翁、霍克尼、鲁普雷希特·冯·考夫曼。
 A private collection catalogue — a gallery of works, and the lives, places and books behind them. Bilingual (中文 / English).
 
 **Live:** https://zerozlw.github.io/lumen-collection/
@@ -24,10 +24,10 @@ A private collection catalogue — a gallery of works, and the lives, places and
 index.html       entry
 styles.css       all styles (warm-paper editorial catalogue)
 data.js          UI copy + all artist content + PLACES / WORK_PLACES (bilingual)
-plates.js        original flat-colour SVG plates for Hockney works
+plates.js        original flat-colour SVG plates for Hockney and Kaufmann works
 artist.js        artist page renderer + reading-list builder
 app.js           state, hash router, gallery corridor, lightbox, local email accounts, favourites page, events
-assets/img/      52 images (46 works + 6 portraits)
+assets/img/      53 images (46 works + 7 portraits)
 assets/fonts/    self-hosted Array / Bespoke Serif / Sora woff2 files
 assets/vendor/   Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 (vendored locally)
 reading-list.md  static reading list (中 + EN)
@@ -49,7 +49,7 @@ To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`,
 
 - Artist & artwork texts are written for this site; dates and collection facts follow Wikipedia / museum records.
 - Images are from Wikimedia Commons / Wikipedia and remain the property of their respective holders. Photographs carrying CC BY-SA licences include *La plage de Dinard* by Pymouss and *Olé!* by Wilfredor (CC BY-SA 4.0). Public-domain works (Michelangelo, Bernini, Turner, Monet, Gagnon) are reproduced for non-commercial study.
-- David Hockney's paintings are still in copyright, so no originals are reproduced; the site shows original flat-colour SVG studies (`plates.js`) that only echo each work's palette and composition.
+- David Hockney's and Ruprecht von Kaufmann's paintings are still in copyright, so no originals are reproduced; the site shows original flat-colour SVG studies (`plates.js`) that only echo each work's palette and composition. Kaufmann's portrait (`assets/img/p-kaufmann.svg`) is likewise an original illustration, not a photograph or copy of a painting.
 - Map: **Leaflet 1.9.4** (BSD-2-Clause) and **Leaflet.markercluster 1.5.3** (MIT), vendored in `assets/vendor/`. Watercolour tiles are the **Stamen Watercolor** style by [Stamen Design](https://stamen.com), CC BY 4.0, served via the `freetiler/watercolor` jsDelivr mirror; map data © [OpenStreetMap](https://www.openstreetmap.org/copyright) contributors, CC BY-SA.
 - Fonts: logo in **Array**, all headings & titles in **Bespoke Serif**, body copy, buttons & notes in **Sora** (all via [Fontshare](https://www.fontshare.com/), ITF Free Font License; woff2 self-hosted in `assets/fonts/`); Chinese fallbacks Noto Serif SC (headings) & Noto Sans SC (body) via Google Fonts, OFL.
 - A personal, non-commercial collection.
