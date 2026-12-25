@@ -201,7 +201,7 @@ function renderArtist(a) {
     '<header class="topbar">' +
     '<button class="ap-back" data-go="#/?artist=' + a.id + '">← ' + esc(t("backTimeline")) + "</button>" +
     '<span class="topbar-note">' + esc(a.no) + " / " + pad2(total) + "</span>" +
-    '<div class="topbar-right">' + favNavBtn() + langBtn() + "</div>" +
+    '<div class="topbar-right">' + favNavBtn() + accountBtn() + langBtn() + "</div>" +
     "</header>" +
     hero + nav + chron + phases + works + museums + books + note + end + foot +
     "</div>"

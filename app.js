@@ -9,11 +9,16 @@ const state = {
   artistIdx: 0,
   artistId: null,
   lb: null, // { artistIdx, workIdx } when the lightbox is open
-  favs: [] // work ids, persisted in localStorage
+  account: null, // { email, name, joinedAt, lastLoginAt, logins } — local device account
+  favs: [] // work ids, persisted in localStorage (scoped to the signed-in email)
 };
 
 const LS_LANG = "lumen-lang";
-const LS_FAVS = "zooollery-favs";
+const LS_FAVS = "zooollery-favs"; // legacy anonymous favourites (migrated on first sign-in)
+const LS_FAV_PREFIX = "zooollery-favs:";
+const LS_ACCOUNT = "zooollery-account";
+const LS_ACCOUNTS = "zooollery-accounts";
+const LS_LAST_EMAIL = "zooollery-last-email";
 
 /* Artists are kept in chronological order; chapter numbers are derived so
    adding a new artist only means adding one object to ARTISTS in data.js. */
@@ -138,6 +143,358 @@ function favNavBtn() {
     '<span class="fav-nav-count" data-fav-count>' + (n ? n : "") + "</span></button>"
   );
 }
+function userSVG(cls) {
+  return (
+    '<svg class="auth-btn-ico' + (cls ? " " + cls : "") + '" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
+    '<circle cx="12" cy="8.2" r="3.5"/><path d="M5 20c.8-3.4 3.5-5.3 7-5.3s6.2 1.9 7 5.3"/></svg>'
+  );
+}
+function accountBtn() {
+  const a = state.account;
+  if (!a) {
+    return (
+      '<button class="auth-btn" data-auth-open aria-label="' + esc(t("authLoginAria")) + '" title="' + esc(t("authLogin")) + '">' +
+      userSVG() + '<span class="auth-btn-txt">' + esc(t("authLogin")) + "</span></button>"
+    );
+  }
+  const nm = displayNameOf(a);
+  return (
+    '<button class="auth-btn on" data-account-open aria-label="' + esc(tf("authAccountAria", { email: a.email })) + '" title="' + esc(nm + " · " + a.email) + '">' +
+    '<span class="auth-avatar">' + esc(initialsOf(nm)) + "</span>" +
+    '<span class="auth-btn-txt">' + esc(nm) + "</span></button>"
+  );
+}
+
+/* ---------------------------------------------------------------------
+   Email sign-in — local-device profile; favourites are scoped per email.
+   On a static site there is no server-side verification: the email and
+   profile are kept in this browser only, never uploaded.
+   --------------------------------------------------------------------- */
+let pendingFavId = null;
+let authMode = "login";
+let authReturnFocus = null;
+
+function normalizeEmail(v) {
+  return String(v == null ? "" : v).trim().toLowerCase();
+}
+function isEmail(v) {
+  const s = normalizeEmail(v);
+  if (!s || s.length > 254) return false;
+  if (/[\s\u0000-\u001f]/.test(s)) return false;
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(s);
+}
+function cleanProfile(p) {
+  if (!p || typeof p !== "object") return null;
+  const email = normalizeEmail(p.email);
+  if (!isEmail(email)) return null;
+  return {
+    email: email,
+    name: typeof p.name === "string" ? p.name.trim().slice(0, 40) : "",
+    joinedAt: typeof p.joinedAt === "string" ? p.joinedAt : "",
+    lastLoginAt: typeof p.lastLoginAt === "string" ? p.lastLoginAt : "",
+    logins: typeof p.logins === "number" && isFinite(p.logins) && p.logins > 0 ? Math.floor(p.logins) : 1
+  };
+}
+function displayNameOf(profile) {
+  if (!profile) return "";
+  if (profile.name) return profile.name;
+  const local = normalizeEmail(profile.email).split("@")[0] || "";
+  const words = local.split(/[._-]+/).filter(Boolean).map(function (w) {
+    return w.charAt(0).toUpperCase() + w.slice(1);
+  });
+  return words.join(" ") || local || profile.email || "";
+}
+function initialsOf(name) {
+  const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
+  if (!parts.length) return "·";
+  if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+  return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+}
+function accountFavKey(email) {
+  return LS_FAV_PREFIX + normalizeEmail(email);
+}
+function fmtDate(iso) {
+  const d = iso ? new Date(iso) : null;
+  if (!d || isNaN(d.getTime())) return "—";
+  return d.getFullYear() + "." + pad2(d.getMonth() + 1) + "." + pad2(d.getDate());
+}
+function loadAccount() {
+  try {
+    if (typeof localStorage === "undefined") return null;
+    const raw = localStorage.getItem(LS_ACCOUNT);
+    return raw ? cleanProfile(JSON.parse(raw)) : null;
+  } catch (e) {
+    return null;
+  }
+}
+function loadAccounts() {
+  try {
+    if (typeof localStorage === "undefined") return {};
+    const raw = localStorage.getItem(LS_ACCOUNTS);
+    const obj = raw ? JSON.parse(raw) : {};
+    const out = {};
+    if (obj && typeof obj === "object" && !Array.isArray(obj)) {
+      Object.keys(obj).forEach(function (k) {
+        const p = cleanProfile(obj[k]);
+        if (p) out[p.email] = p;
+      });
+    }
+    return out;
+  } catch (e) {
+    return {};
+  }
+}
+function storageReady() {
+  try {
+    if (typeof localStorage === "undefined") return false;
+    const k = "__zooollery_try__";
+    localStorage.setItem(k, "1");
+    localStorage.removeItem(k);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+function loginAccount(emailRaw, nameRaw) {
+  const email = normalizeEmail(emailRaw);
+  if (!isEmail(email)) return { ok: false, error: "email" };
+  if (!storageReady()) return { ok: false, error: "storage" };
+  const accounts = loadAccounts();
+  const prev = accounts[email] || null;
+  const now = new Date().toISOString();
+  const typedName = typeof nameRaw === "string" ? nameRaw.trim().slice(0, 40) : "";
+  const profile = {
+    email: email,
+    name: typedName || (prev && prev.name) || displayNameOf({ email: email }),
+    joinedAt: (prev && prev.joinedAt) || now,
+    lastLoginAt: now,
+    logins: ((prev && prev.logins) || 0) + 1
+  };
+  try {
+    accounts[email] = profile;
+    localStorage.setItem(LS_ACCOUNTS, JSON.stringify(accounts));
+    localStorage.setItem(LS_ACCOUNT, JSON.stringify(profile));
+    localStorage.setItem(LS_LAST_EMAIL, email);
+  } catch (e) {
+    return { ok: false, error: "storage" };
+  }
+  state.account = profile;
+  const key = accountFavKey(email);
+  let hasFavKey = false;
+  try { hasFavKey = localStorage.getItem(key) !== null; } catch (e) {}
+  if (!hasFavKey) {
+    /* Claim pre-login (legacy anonymous) favourites for the first account. */
+    const legacy = readFavsKey(LS_FAVS);
+    if (legacy.length) {
+      try {
+        localStorage.setItem(key, JSON.stringify(legacy));
+        localStorage.removeItem(LS_FAVS);
+      } catch (e) {}
+    }
+  }
+  state.favs = readFavsKey(key);
+  return { ok: true, profile: profile };
+}
+function logoutAccount() {
+  state.account = null;
+  state.favs = [];
+  try {
+    if (typeof localStorage !== "undefined") localStorage.removeItem(LS_ACCOUNT);
+  } catch (e) {}
+}
+
+function authModalHTML(mode) {
+  const acct = state.account;
+  if (mode === "account" && acct) {
+    const fd = favoritesData();
+    const statsLine = tf("travelStats", { n: fd.entries.length, c: fd.cities.length, p: fd.placeList.length });
+    return (
+      '<div class="auth-backdrop" data-auth-backdrop></div>' +
+      '<div class="auth-modal auth-account" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
+      '<button class="auth-close" data-auth-close aria-label="' + esc(t("close")) + '">×</button>' +
+      '<div class="auth-eyebrow">' + esc(t("authEyebrow")) + "</div>" +
+      '<div class="auth-account-head">' +
+      '<span class="auth-avatar auth-avatar-lg">' + esc(initialsOf(displayNameOf(acct))) + "</span>" +
+      '<div class="auth-account-id"><h2 class="auth-account-name" id="auth-modal-title">' + esc(displayNameOf(acct)) + "</h2>" +
+      '<p class="auth-account-email">' + esc(acct.email) + "</p></div></div>" +
+      '<dl class="auth-info">' +
+      "<dt>" + esc(t("authInfoCollected")) + "</dt><dd>" + esc(statsLine) + "</dd>" +
+      "<dt>" + esc(t("authInfoSince")) + "</dt><dd>" + esc(fmtDate(acct.joinedAt)) + "</dd>" +
+      "<dt>" + esc(t("authInfoLast")) + "</dt><dd>" + esc(fmtDate(acct.lastLoginAt)) + "</dd>" +
+      "<dt>" + esc(t("authInfoStore")) + "</dt><dd>" + esc(t("authInfoStoreVal")) + "</dd>" +
+      "</dl>" +
+      '<div class="auth-actions">' +
+      '<button class="btn-primary auth-map-btn" data-auth-map>' + esc(t("authOpenMap")) + ' <span class="arr">→</span></button>' +
+      '<button class="auth-logout" data-auth-logout>' + esc(t("authLogout")) + "</button>" +
+      "</div>" +
+      '<p class="auth-note">' + esc(t("authLogoutNote")) + "</p>" +
+      "</div>"
+    );
+  }
+  const pendingRef = pendingFavId && WORK_INDEX[pendingFavId];
+  let emailVal = "";
+  try {
+    if (typeof localStorage !== "undefined") {
+      const last = localStorage.getItem(LS_LAST_EMAIL);
+      if (isEmail(last)) emailVal = normalizeEmail(last);
+    }
+  } catch (e) {}
+  return (
+    '<div class="auth-backdrop" data-auth-backdrop></div>' +
+    '<div class="auth-modal auth-login" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
+    '<button class="auth-close" data-auth-close aria-label="' + esc(t("close")) + '">×</button>' +
+    '<div class="auth-eyebrow">' + esc(t("authEyebrow")) + "</div>" +
+    '<h2 class="auth-title" id="auth-modal-title">' + esc(t("authTitle")) + "</h2>" +
+    '<p class="auth-sub">' + esc(t("authSub")) + "</p>" +
+    (pendingRef
+      ? '<div class="auth-pending">' + heartSVG() + "<span>" + esc(tf("authPending", { t: loc(pendingRef.work.title) })) + "</span></div>"
+      : "") +
+    '<form class="auth-form" data-auth-form novalidate>' +
+    '<label class="auth-label" for="auth-email">' + esc(t("authEmailLabel")) + "</label>" +
+    '<input class="auth-input" id="auth-email" data-auth-email data-auth-field="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="' + esc(t("authEmailPh")) + '" value="' + esc(emailVal) + '">' +
+    '<p class="auth-err" data-auth-err="email" role="alert"></p>' +
+    '<label class="auth-label" for="auth-name">' + esc(t("authNameLabel")) + '<span class="auth-opt">' + esc(t("authNameOpt")) + "</span></label>" +
+    '<input class="auth-input" id="auth-name" data-auth-name name="name" type="text" autocomplete="nickname" maxlength="40" placeholder="' + esc(t("authNamePh")) + '">' +
+    '<p class="auth-err" data-auth-err="general" role="alert"></p>' +
+    '<button class="btn-primary auth-submit" type="submit"><span>' + esc(t("authSubmit")) + '</span><span class="arr">→</span></button>' +
+    "</form>" +
+    '<p class="auth-note">' + esc(t("authNote")) + "</p>" +
+    "</div>"
+  );
+}
+
+function renderAuthModal() {
+  const old = document.getElementById("auth-root");
+  if (old) old.remove();
+  const holder = document.createElement("div");
+  holder.id = "auth-root";
+  holder.className = "auth-root";
+  holder.innerHTML = authModalHTML(authMode);
+  document.body.appendChild(holder);
+  Array.prototype.forEach.call(holder.querySelectorAll(".auth-input"), function (input) {
+    input.addEventListener("input", function () {
+      input.classList.remove("bad");
+      const field = input.getAttribute("data-auth-field");
+      const err = holder.querySelector('[data-auth-err="' + field + '"]');
+      if (err) err.textContent = "";
+      const gen = holder.querySelector('[data-auth-err="general"]');
+      if (gen) gen.textContent = "";
+    });
+  });
+  const first = holder.querySelector(authMode === "login" ? "[data-auth-email]" : "[data-auth-close]");
+  if (first) first.focus({ preventScroll: true });
+}
+function setAuthBackgroundInert(on) {
+  const app = document.getElementById("app");
+  const lbRoot = document.getElementById("lb-root");
+  if (app) app.inert = on ? true : !!state.lb;
+  if (lbRoot) lbRoot.inert = !!on;
+}
+function openAuthModal(opts) {
+  pendingFavId = opts && opts.pendingFavId ? opts.pendingFavId : null;
+  authMode = "login";
+  authReturnFocus = document.activeElement;
+  renderAuthModal();
+  document.body.classList.add("auth-open");
+  setAuthBackgroundInert(true);
+  const input = document.querySelector("[data-auth-email]");
+  if (input) input.focus({ preventScroll: true });
+}
+function openAccountModal() {
+  if (!state.account) {
+    openAuthModal();
+    return;
+  }
+  pendingFavId = null;
+  authMode = "account";
+  authReturnFocus = document.activeElement;
+  renderAuthModal();
+  document.body.classList.add("auth-open");
+  setAuthBackgroundInert(true);
+}
+function closeAuthModal(restoreFocus) {
+  const old = document.getElementById("auth-root");
+  if (old) old.remove();
+  authMode = "login";
+  document.body.classList.remove("auth-open");
+  setAuthBackgroundInert(false);
+  pendingFavId = null;
+  if (restoreFocus !== false && authReturnFocus && authReturnFocus.focus && document.contains(authReturnFocus)) {
+    try { authReturnFocus.focus({ preventScroll: true }); } catch (e) {}
+  }
+  authReturnFocus = null;
+}
+function refreshAccountUI() {
+  const y = typeof window !== "undefined" ? window.scrollY || 0 : 0;
+  if (state.view === "favorites") {
+    renderFavoritesInto({ keepScroll: y > 0 });
+  } else if (state.view === "artist") {
+    renderArtistInto();
+    window.scrollTo({ top: y, behavior: "instant" });
+  } else {
+    renderCorridorInto();
+    window.scrollTo({ top: y, behavior: "instant" });
+    syncCorridorFromScroll();
+  }
+  syncFavButtons();
+}
+function submitAuthForm(form) {
+  const emailEl = form.querySelector("[data-auth-email]");
+  const nameEl = form.querySelector("[data-auth-name]");
+  const errEmail = form.querySelector('[data-auth-err="email"]');
+  const errGen = form.querySelector('[data-auth-err="general"]');
+  if (errEmail) errEmail.textContent = "";
+  if (errGen) errGen.textContent = "";
+  const norm = normalizeEmail(emailEl ? emailEl.value : "");
+  if (!norm) {
+    if (errEmail) errEmail.textContent = t("authErrEmailRequired");
+    if (emailEl) { emailEl.classList.add("bad"); emailEl.focus(); }
+    return;
+  }
+  if (!isEmail(norm)) {
+    if (errEmail) errEmail.textContent = t("authErrEmailInvalid");
+    if (emailEl) { emailEl.classList.add("bad"); emailEl.focus(); }
+    return;
+  }
+  const res = loginAccount(norm, nameEl ? nameEl.value : "");
+  if (!res.ok) {
+    if (errGen) errGen.textContent = t(res.error === "storage" ? "authErrStorage" : "authErrEmailInvalid");
+    return;
+  }
+  const addId = pendingFavId;
+  pendingFavId = null;
+  closeAuthModal(false);
+  if (addId && WORK_INDEX[addId] && state.favs.indexOf(addId) === -1) {
+    state.favs.push(addId);
+    saveFavs();
+  }
+  refreshAccountUI();
+}
+function handleAccountLogout() {
+  logoutAccount();
+  pendingFavId = null;
+  closeAuthModal(false);
+  refreshAccountUI();
+}
+function goFavoritesFromAccount() {
+  closeAuthModal(false);
+  if (state.view !== "favorites") go("#/favorites");
+}
+function trapAuthFocus(e, root) {
+  const nodes = Array.prototype.slice.call(
+    root.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])')
+  ).filter(function (el) { return !el.disabled; });
+  if (!nodes.length) return;
+  const first = nodes[0];
+  const last = nodes[nodes.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault();
+    last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault();
+    first.focus();
+  }
+}
 
 /* ---------------------------------------------------------------------
    Favourites (localStorage) — collected works & their places
@@ -145,10 +502,10 @@ function favNavBtn() {
 const PLACE_INDEX = {};
 PLACES.forEach((p) => { PLACE_INDEX[p.id] = p; });
 
-function loadFavs() {
+function readFavsKey(key) {
   try {
     if (typeof localStorage === "undefined") return [];
-    const raw = localStorage.getItem(LS_FAVS);
+    const raw = localStorage.getItem(key);
     const arr = raw ? JSON.parse(raw) : [];
     if (!Array.isArray(arr)) return [];
     const clean = [];
@@ -160,9 +517,15 @@ function loadFavs() {
     return [];
   }
 }
+function loadFavs() {
+  return readFavsKey(state.account ? accountFavKey(state.account.email) : LS_FAVS);
+}
 function saveFavs() {
+  if (!state.account) return;
   try {
-    if (typeof localStorage !== "undefined") localStorage.setItem(LS_FAVS, JSON.stringify(state.favs));
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(accountFavKey(state.account.email), JSON.stringify(state.favs));
+    }
   } catch (e) {}
 }
 function isFav(id) {
@@ -222,6 +585,10 @@ function syncFavButtons() {
 }
 function toggleFav(id) {
   if (!WORK_INDEX[id]) return false;
+  if (!state.account) {
+    openAuthModal({ pendingFavId: id });
+    return null;
+  }
   const i = state.favs.indexOf(id);
   const added = i === -1;
   if (added) state.favs.push(id);
@@ -295,7 +662,7 @@ function renderCorridor() {
   return (
     '<div class="corridor" id="corridor" style="--tint:' + a0.color + ";--tint-soft:" + hexToRgba(a0.color, 0.13) + '">' +
     '<header class="topbar">' + brandBtn() +
-    '<div class="topbar-right">' + dlBooksBtn() + favNavBtn() + langBtn() + "</div></header>" +
+    '<div class="topbar-right">' + dlBooksBtn() + favNavBtn() + accountBtn() + langBtn() + "</div></header>" +
     '<main class="corridor-main">' +
     ARTISTS.map((a, i) => corridorSectionHTML(a, i)).join("") +
     "</main>" +
@@ -764,7 +1131,31 @@ function pinMiniHTML() {
   );
 }
 
+function favOwnerHTML() {
+  const a = state.account;
+  if (!a) return "";
+  return (
+    '<div class="fav-owner">' +
+    '<span class="fav-owner-k">' + esc(t("travelOwner")) + "</span>" +
+    '<span class="fav-owner-name">' + esc(displayNameOf(a)) + "</span>" +
+    '<span class="fav-owner-sep" aria-hidden="true">·</span>' +
+    '<span class="fav-owner-mail">' + esc(a.email) + "</span>" +
+    "</div>"
+  );
+}
+
 function favEmptyHTML() {
+  if (!state.account) {
+    return (
+      '<div class="fav-empty fav-gate">' +
+      heartSVG("fav-empty-ico") +
+      '<h2 class="fav-empty-title">' + esc(t("travelGateTitle")) + "</h2>" +
+      '<p class="fav-empty-body">' + esc(t("travelGateBody")) + "</p>" +
+      '<button class="btn-outline fav-gate-btn" data-auth-open>' + esc(t("authLoginCta")) + ' <span>→</span></button>' +
+      '<button class="fav-gate-browse" data-go="#/">' + esc(t("travelEmptyCta")) + " →</button>" +
+      "</div>"
+    );
+  }
   return (
     '<div class="fav-empty">' +
     heartSVG("fav-empty-ico") +
@@ -818,6 +1209,8 @@ function favPinIcon(Leaf, count) {
 }
 
 function renderFavoritesPage() {
+  const acct = state.account;
+  const logged = !!acct;
   const d = favoritesData();
   const empty = d.entries.length === 0;
   const stats = tf("travelStats", { n: d.entries.length, c: d.cities.length, p: d.placeList.length });
@@ -830,19 +1223,28 @@ function renderFavoritesPage() {
       '<div class="fav-works fav-works-grid">' + d.unlocated.map((ref) => favWorkItemHTML(ref, true)).join("") + "</div>" +
       "</div></section>"
     : "";
+  const eyebrow = logged ? tf("travelEyebrowUser", { name: displayNameOf(acct) }) : t("travelEyebrow");
+  const statsLine = logged
+    ? (empty ? tf("travelStoredAccount", { email: acct.email }) : stats)
+    : t("travelGateStat");
+  const owner = favOwnerHTML();
+  const footHint = logged ? t("travelMapHint") : t("travelGateHint");
+  const footNote = logged ? tf("travelStoredAccount", { email: acct.email }) : t("travelStoredNote");
   return (
     '<div class="fav-page" id="fav-page">' +
     '<header class="topbar">' + brandBtn() +
     '<div class="topbar-right">' +
     '<button class="ap-back fav-back" data-go="#/">← ' + esc(t("backTimeline")) + "</button>" +
+    accountBtn() +
     langBtn() +
     "</div></header>" +
     '<main class="fav-main">' +
     '<section class="fav-hero">' +
-    '<div class="fav-eyebrow">' + esc(t("travelEyebrow")) + "</div>" +
+    '<div class="fav-eyebrow">' + esc(eyebrow) + "</div>" +
     '<h1 class="fav-title">' + esc(t("travelTitle")) + "</h1>" +
     '<p class="fav-sub">' + esc(t("travelSub")) + "</p>" +
-    '<div class="fav-stats">' + esc(empty ? t("travelStoredNote") : stats) + "</div>" +
+    owner +
+    '<div class="fav-stats">' + esc(statsLine) + "</div>" +
     "</section>" +
     '<section class="fav-map-sec">' +
     '<div class="fav-map-frame">' +
@@ -850,7 +1252,7 @@ function renderFavoritesPage() {
     (empty ? "" : '<div class="fav-map-legend">' + pinMiniHTML() + "<span>" + esc(t("travelLegend")) + "</span></div>") +
     (empty ? favEmptyHTML() : "") +
     "</div>" +
-    '<div class="fav-map-foot"><span>' + esc(t("travelMapHint")) + "</span><span>" + esc(t("travelStoredNote")) + "</span></div>" +
+    '<div class="fav-map-foot"><span>' + esc(footHint) + "</span><span>" + esc(footNote) + "</span></div>" +
     "</section>" +
     groups +
     privateBlock +
@@ -1139,12 +1541,42 @@ function toggleLang() {
    --------------------------------------------------------------------- */
 const CLICK_SELECTOR =
   "[data-fav],[data-map-place],[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle],[data-dl-books]," +
-  "[data-lb-close],[data-lb-prev],[data-lb-next],[data-scroll],[data-artist-prev],[data-artist-next]";
+  "[data-lb-close],[data-lb-prev],[data-lb-next],[data-scroll],[data-artist-prev],[data-artist-next]," +
+  "[data-auth-open],[data-account-open],[data-auth-close],[data-auth-logout],[data-auth-map]";
 
 function onDocClick(e) {
+  if (e.target && e.target.hasAttribute && e.target.hasAttribute("data-auth-backdrop")) {
+    closeAuthModal();
+    return;
+  }
   const tgt = e.target && e.target.closest ? e.target.closest(CLICK_SELECTOR) : null;
   if (!tgt) return;
 
+  if (tgt.hasAttribute("data-auth-open")) {
+    e.preventDefault();
+    openAuthModal();
+    return;
+  }
+  if (tgt.hasAttribute("data-account-open")) {
+    e.preventDefault();
+    openAccountModal();
+    return;
+  }
+  if (tgt.hasAttribute("data-auth-close")) {
+    e.preventDefault();
+    closeAuthModal();
+    return;
+  }
+  if (tgt.hasAttribute("data-auth-logout")) {
+    e.preventDefault();
+    handleAccountLogout();
+    return;
+  }
+  if (tgt.hasAttribute("data-auth-map")) {
+    e.preventDefault();
+    goFavoritesFromAccount();
+    return;
+  }
   if (tgt.hasAttribute("data-fav")) {
     e.preventDefault();
     toggleFav(tgt.getAttribute("data-fav"));
@@ -1194,7 +1626,21 @@ function onDocClick(e) {
   }
 }
 
+function onDocSubmit(e) {
+  const form = e.target;
+  if (form && form.hasAttribute && form.hasAttribute("data-auth-form")) {
+    e.preventDefault();
+    submitAuthForm(form);
+  }
+}
+
 function onKeyDown(e) {
+  const authRoot = typeof document !== "undefined" ? document.getElementById("auth-root") : null;
+  if (authRoot) {
+    if (e.key === "Escape") { e.preventDefault(); closeAuthModal(); return; }
+    if (e.key === "Tab") { trapAuthFocus(e, authRoot); }
+    return;
+  }
   if (e.altKey || e.ctrlKey || e.metaKey) return;
   const tag = e.target && e.target.tagName ? e.target.tagName.toUpperCase() : "";
   if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
@@ -1225,15 +1671,24 @@ function init() {
     const saved = localStorage.getItem(LS_LANG);
     if (saved === "zh" || saved === "en") state.lang = saved;
   } catch (e) {}
-  state.favs = loadFavs();
+  state.account = loadAccount();
+  state.favs = state.account ? loadFavs() : [];
   document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
   window.addEventListener("hashchange", route);
   document.addEventListener("click", onDocClick);
   document.addEventListener("keydown", onKeyDown);
+  document.addEventListener("submit", onDocSubmit);
   window.addEventListener("scroll", onCorridorScroll, { passive: true });
   window.addEventListener("resize", onCorridorScroll);
   window.addEventListener("storage", function (e) {
-    if (e.key !== LS_FAVS) return;
+    if (e.key === LS_ACCOUNT || e.key === null) {
+      state.account = loadAccount();
+      state.favs = state.account ? loadFavs() : [];
+      refreshAccountUI();
+      return;
+    }
+    const activeKey = state.account ? accountFavKey(state.account.email) : LS_FAVS;
+    if (e.key !== activeKey) return;
     state.favs = loadFavs();
     if (state.view === "favorites") renderFavoritesInto({ keepView: true, keepScroll: true });
     else syncFavButtons();

@@ -11,8 +11,11 @@ A private collection catalogue — a gallery of works, and the lives, places and
 - **底部时间轴 Timeline** — 固定在页面底部的年代轴，点圆点或在轴上拖动即可跳到对应艺术家；滚动页面时高亮会跟着当前艺术家走
 - **艺术家页 Artist page** — 生平纪事（Chronicle）、创作阶段（Phases）、代表作（Masterworks）、馆藏展馆（Museums）、延伸书单（Reading list）、收藏者手记（Collector's note）
 - **灯箱 Lightbox** — 点击放大、滚轮缩放（1×–4×）、拖拽平移、←/→ 翻作品、Esc 关闭
-- **收藏 Favourites** — 每件作品卡片右上角与灯箱内都有一颗心，点一下即可收藏；收藏只保存在当前设备（`localStorage`，键名 `zooollery-favs`），顶部入口显示收藏数，并会跨标签页同步
-- **如果我在旅行 If I Were Travelling** (`#/favorites`) — 按城市与展馆整理收藏的作品：每座城市下面列出对应画廊/博物馆的名称、地址、官网，以及在这里能看到哪几件收藏；手绘水彩地图为每个有收藏的展馆打上带数量的图钉（聚合簇 + 弹出作品清单），点「在地图上看」可定位到对应图钉；未能定位到具体展馆的收藏（私人收藏等）会在页面底部单独列出
+- **邮箱登录 Email sign-in** — 收藏前必须先登录：点击任意心形按钮或顶部「邮箱登录」会打开弹窗，填写邮箱和可选的称呼即可；登录后记录个人资料（邮箱、称呼、首次登录时间、最近登录时间、登录次数），收藏按邮箱隔离保存。**这是纯静态站：不做真实邮箱验证、没有后端，资料与收藏只存在本机浏览器（`localStorage`），不上传、不跨设备同步**
+  - 存储键：当前登录 `zooollery-account`、本地账号注册表 `zooollery-accounts`、上次邮箱 `zooollery-last-email`、按邮箱的收藏 `zooollery-favs:<email>`；旧的匿名收藏键 `zooollery-favs` 会在首次登录时自动迁移到该账号并删除，之后新建的账号不会继承
+  - 登出后顶部与收藏页回到未登录状态，收藏仍保留在原邮箱名下，再次用同一邮箱登录即可恢复
+- **收藏 Favourites** — 每件作品卡片右上角与灯箱内都有一颗心，点一下即可收藏；未登录时点击会先弹出邮箱登录并在登录成功后自动完成这次收藏；顶部入口显示收藏数，并会跨标签页同步
+- **如果我在旅行 If I Were Travelling** (`#/favorites`) — 未登录时地图上显示登录引导（不展示他人/本机收藏）；登录后显示「{称呼} 的私人旅行地图」与地图主人邮箱，按城市与展馆整理该邮箱收藏的作品：每座城市下面列出对应画廊/博物馆的名称、地址、官网，以及在这里能看到哪几件收藏；手绘水彩地图为每个有收藏的展馆打上带数量的图钉（聚合簇 + 弹出作品清单），点「在地图上看」可定位到对应图钉；未能定位到具体展馆的收藏（私人收藏等）会在页面底部单独列出
 - **推荐书单** — 每本书带 Google Books / 豆瓣搜索外链；页面内可一键下载 Markdown 书单，或直接看仓库里的 [`reading-list.md`](reading-list.md)
 
 ## Structure
@@ -23,7 +26,7 @@ styles.css       all styles (warm-paper editorial catalogue)
 data.js          UI copy + all artist content + PLACES / WORK_PLACES (bilingual)
 plates.js        original flat-colour SVG plates for Hockney works
 artist.js        artist page renderer + reading-list builder
-app.js           state, hash router, gallery corridor, lightbox, favourites page, events
+app.js           state, hash router, gallery corridor, lightbox, local email accounts, favourites page, events
 assets/img/      52 images (46 works + 6 portraits)
 assets/fonts/    self-hosted Array / Bespoke Serif / Sora woff2 files
 assets/vendor/   Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 (vendored locally)
