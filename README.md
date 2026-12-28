@@ -27,7 +27,7 @@ data.js          UI copy + all artist content + PLACES / WORK_PLACES (bilingual)
 plates.js        original flat-colour SVG plates (fallback, currently unused)
 artist.js        artist page renderer + reading-list builder
 app.js           state, hash router, gallery corridor, lightbox, local email accounts, favourites page, events
-assets/img/      70 images (63 works + 7 portraits)
+assets/img/      138 images (131 works + 7 portraits)
 assets/fonts/    self-hosted Array / Bespoke Serif / Sora woff2 files
 assets/vendor/   Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 (vendored locally)
 reading-list.md  static reading list (中 + EN)
