@@ -7,9 +7,9 @@ A private collection catalogue — a gallery of works, and the lives, places and
 
 ## What's inside
 
-- **作品回廊 Gallery（首页）** — 一进来就是作品本身：按艺术家分段的整面作品墙，自由滚动浏览所有作品；点任意一件打开灯箱细看，点艺术家名或「进入艺术家馆」进入该艺术家的完整页面
+- **作品回廊 Gallery（首页）** — 每位艺术家先展示肖像、生平简介与三件代表作（选自 `wall` 的前三件，也可用 `featured` 数组单独指定）；点任意一件打开灯箱细看，点「进入艺术家馆」或底部按钮进入该艺术家 room 查看全部作品，也可直接点顶部时间轴切换
 - **底部时间轴 Timeline** — 固定在页面底部的年代轴，点圆点或在轴上拖动即可跳到对应艺术家；滚动页面时高亮会跟着当前艺术家走
-- **艺术家页 Artist page** — 生平纪事（Chronicle）、创作阶段（Phases）、代表作（Masterworks）、馆藏展馆（Museums）、延伸书单（Reading list）、收藏者手记（Collector's note）
+- **艺术家页 Artist page（room）** — 顶部吸顶的 room 切换条可直接在七位艺术家之间跳转（全部姓名标签 + 前后箭头 + 键盘 ←/→），不必回首页；页面含生平纪事（Chronicle）、创作阶段（Phases）、代表作（Masterworks，最多 20 件）、馆藏展馆（Museums）、延伸书单（Reading list）、收藏者手记（Collector's note）
 - **灯箱 Lightbox** — 点击放大、滚轮缩放（1×–4×）、拖拽平移、←/→ 翻作品、Esc 关闭
 - **邮箱登录 Email sign-in** — 收藏前必须先登录：点击任意心形按钮或顶部「邮箱登录」会打开弹窗，填写邮箱和可选的称呼即可；登录后记录个人资料（邮箱、称呼、首次登录时间、最近登录时间、登录次数），收藏按邮箱隔离保存。**这是纯静态站：不做真实邮箱验证、没有后端，资料与收藏只存在本机浏览器（`localStorage`），不上传、不跨设备同步**
   - 存储键：当前登录 `zooollery-account`、本地账号注册表 `zooollery-accounts`、上次邮箱 `zooollery-last-email`、按邮箱的收藏 `zooollery-favs:<email>`；旧的匿名收藏键 `zooollery-favs` 会在首次登录时自动迁移到该账号并删除，之后新建的账号不会继承
@@ -41,7 +41,7 @@ All content lives in `data.js`. Each artist object has `name`, `era`, `timeline[
 
 **Adding a new artist** — append one artist object to `ARTISTS` in `data.js` (same shape as the existing ones). That's all: artists are sorted by `birthYear` automatically and numbered `01`, `02`, … from the sorted order, the gallery corridor loops over whatever is in `ARTISTS`, and the timeline's span is derived from the earliest and latest `birthYear`. Optionally add a short label for the timeline in `SHORT_NAMES` at the top of `app.js` (otherwise the artist's `name` is used). Keep 「第一辑」/「六位」-style phrasings out of new copy — the reading-list header already counts artists and years dynamically.
 
-To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`, `year`, `medium`, optional `museum` / `link` / `note`, then reference its id in a phase's `works[]`. Finally add the work's id to `WORK_PLACES` in `data.js` (an array of venue ids from `PLACES`, or `[]` if it cannot be pinned to a visitable venue). The corridor and the artist page both list every entry in `works[]`; 「如果我在旅行」 maps the favourites through `WORK_PLACES` → `PLACES`.
+To add a work: add an entry to `works[]` with `id`, `img` (or `plate`), `title`, `year`, `medium`, optional `museum` / `link` / `note`, then reference its id in a phase's `works[]`. The room's Masterworks section renders up to `WORKS_MAX` (20) entries from `works[]`; the homepage only shows three representative works per artist — by default the first three ids in `wall` (or an optional `featured` array of three work ids). Finally add the work's id to `WORK_PLACES` in `data.js` (an array of venue ids from `PLACES`, or `[]` if it cannot be pinned to a visitable venue); 「如果我在旅行」 maps the favourites through `WORK_PLACES` → `PLACES`.
 
 **Adding a venue** — append `{ id, name, city, cityKey, address, lat, lng, link? }` to `PLACES` in `data.js` (`name` / `city` / `address` are `{ zh, en }`; `cityKey` groups venues under one city heading; `link` is optional). Run `node scripts/validate.mjs` to check coordinates, bilingual fields and work mappings.
 

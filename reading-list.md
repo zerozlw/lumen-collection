@@ -282,7 +282,7 @@
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Bilderbuch
 
 ---
-外链为搜索页；书目以原版书名为准，中译名仅供参考。图像来源 Wikimedia Commons / Wikipedia；霍克尼作品为原创色彩示意，不复制原作。本站为个人非商业收藏。
+外链为搜索页；书目以原版书名为准，中译名仅供参考。图像来源 Wikimedia Commons / Wikipedia；霍克尼与考夫曼作品取自艺术家、美术馆与画廊公开资料，版权归各自权利人所有。本站为个人非商业收藏。
 
 ---
 
@@ -570,4 +570,4 @@ Why collected / Carving dreams into linoleum
 - Douban: https://search.douban.com/book/subject_search?search_text=Bilderbuch
 
 ---
-Links are searches; titles follow the original editions. Images via Wikimedia Commons / Wikipedia; Hockney works are original colour studies, not copies. A personal, non-commercial collection.
+Links are searches; titles follow the original editions. Images via Wikimedia Commons / Wikipedia; Hockney and Kaufmann works are reproduced from official artist, museum and gallery sources, copyright remains with their respective holders. A personal, non-commercial collection.

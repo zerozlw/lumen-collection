@@ -637,23 +637,53 @@ function corridorCardHTML(w, i) {
   return workCardHTML(w, i);
 }
 
+function featuredWorks(a) {
+  const ids = Array.isArray(a.featured) && a.featured.length
+    ? a.featured
+    : Array.isArray(a.wall) && a.wall.length ? a.wall : [];
+  const byId = {};
+  a.works.forEach((w) => { byId[w.id] = w; });
+  const picked = [];
+  ids.forEach((id) => {
+    const w = byId[id];
+    if (w && picked.indexOf(w) === -1) picked.push(w);
+  });
+  a.works.forEach((w) => {
+    if (picked.length < 3 && picked.indexOf(w) === -1) picked.push(w);
+  });
+  return picked.slice(0, 3);
+}
+
 function corridorSectionHTML(a, idx) {
   const total = ARTISTS.length;
-  const cards = a.works.map((w, i) => corridorCardHTML(w, i)).join("");
+  const feat = featuredWorks(a);
+  const cards = feat
+    .map((w) => corridorCardHTML(w, a.works.indexOf(w)))
+    .join("");
+  const viewAll = tf("homeViewAll", { name: loc(a.name), n: a.works.length });
   return (
     '<section class="g-sec" id="g-' + esc(a.id) + '" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
-    '<header class="g-head">' +
-    '<div class="g-head-main">' +
+    '<div class="g-intro">' +
+    '<figure class="g-portrait">' +
+    '<div class="g-arch"><img src="' + esc(a.portrait) + '" alt="' + esc(loc(a.name) + " — " + t("profile")) + '" loading="lazy" decoding="async"></div>' +
+    "<figcaption><b>" + esc(t("profile")) + " · " + esc(loc(a.name)) + "</b>" + esc(loc(a.portraitNote) || "") + "</figcaption>" +
+    "</figure>" +
+    '<div class="g-intro-text">' +
     '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(loc(a.era)) + " · " + esc(other(a.era)) + "</div>" +
     '<h2 class="g-name"><button class="g-name-btn" data-artist="' + a.id + '">' +
     '<span>' + esc(loc(a.name)) + '</span><span class="g-alt">' + esc(other(a.name)) + "</span></button></h2>" +
     '<div class="g-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(loc(a.place)) + "</div>" +
-    "</div>" +
-    '<div class="g-head-side">' +
     '<p class="g-epithet">' + esc(loc(a.epithet)) + "</p>" +
+    '<p class="g-bio">' + esc(loc(a.intro)) + "</p>" +
+    '<div class="g-cta-row">' +
     '<button class="btn-outline" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " <span>→</span></button>" +
-    "</div></header>" +
-    '<div class="g-wall">' + cards + "</div>" +
+    "</div></div></div>" +
+    '<div class="g-featured-head">' +
+    '<span class="g-featured-label">' + esc(t("featuredWorks")) + "</span>" +
+    '<span class="g-featured-sub">' + esc(t("featuredWorksSub")) + "</span>" +
+    "</div>" +
+    '<div class="g-featured">' + cards + "</div>" +
+    '<div class="g-more"><button class="btn-outline" data-artist="' + a.id + '">' + esc(viewAll) + " <span>→</span></button></div>" +
     "</section>"
   );
 }
@@ -1655,6 +1685,12 @@ function onKeyDown(e) {
   if (state.view === "corridor") {
     if (e.key === "ArrowRight") { e.preventDefault(); corridorSelect(state.artistIdx + 1); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); corridorSelect(state.artistIdx - 1); }
+  } else if (state.view === "artist") {
+    const cur = ARTIST_INDEX[state.artistId];
+    if (cur === undefined) return;
+    const n = ARTISTS.length;
+    if (e.key === "ArrowRight") { e.preventDefault(); go("#/artist/" + ARTISTS[(cur + 1) % n].id); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go("#/artist/" + ARTISTS[(cur - 1 + n) % n].id); }
   }
 }
 

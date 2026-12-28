@@ -68,7 +68,19 @@ function renderArtist(a) {
     "</figure>" +
     "</section>";
 
-  /* ---------- sticky nav ---------- */
+  /* ---------- room switcher + sticky nav ---------- */
+  const roomChips = ARTISTS.map(
+    (x) =>
+      '<button class="ap-room-chip' + (x.id === a.id ? " on" : "") + '" data-artist="' + x.id + '"' +
+      (x.id === a.id ? ' aria-current="true"' : "") + ">" +
+      '<span class="rn">' + esc(x.no) + '</span><span class="nm">' + esc(loc(x.name)) + "</span></button>"
+  ).join("");
+  const rooms =
+    '<div class="ap-rooms" role="navigation" aria-label="' + esc(t("roomSwitch")) + '">' +
+    '<button class="ap-room-arrow" data-artist-prev="' + prev.id + '" aria-label="' + esc(t("roomSwitchPrev")) + '" title="' + esc(t("roomSwitchPrev")) + '">←</button>' +
+    '<div class="ap-room-list">' + roomChips + "</div>" +
+    '<button class="ap-room-arrow" data-artist-next="' + next.id + '" aria-label="' + esc(t("roomSwitchNext")) + '" title="' + esc(t("roomSwitchNext")) + '">→</button>' +
+    "</div>";
   const nav =
     '<nav class="ap-nav" aria-label="Sections"><div class="ap-nav-inner">' +
     AP_SECTIONS.map(
@@ -76,6 +88,7 @@ function renderArtist(a) {
         '<button class="ap-nav-btn" data-scroll="sec-' + s.id + '"><span class="rn">' + s.rn + "</span>" + esc(t(s.ui)) + "</button>"
     ).join("") +
     "</div></nav>";
+  const sticky = '<div class="ap-sticky">' + rooms + nav + "</div>";
 
   /* ---------- I · chronicle ---------- */
   const chron =
@@ -124,7 +137,7 @@ function renderArtist(a) {
   const works =
     '<section class="ap-sec" id="sec-works">' + apSecHead("III", "secWorks", "secWorksSub") +
     '<div class="works">' +
-    a.works.map((w, i) => workCardHTML(w, i)).join("") +
+    a.works.slice(0, WORKS_MAX).map((w, i) => workCardHTML(w, i)).join("") +
     "</div></section>";
 
   /* ---------- IV · museums ---------- */
@@ -203,7 +216,7 @@ function renderArtist(a) {
     '<span class="topbar-note">' + esc(a.no) + " / " + pad2(total) + "</span>" +
     '<div class="topbar-right">' + favNavBtn() + accountBtn() + langBtn() + "</div>" +
     "</header>" +
-    hero + nav + chron + phases + works + museums + books + note + end + foot +
+    hero + sticky + chron + phases + works + museums + books + note + end + foot +
     "</div>"
   );
 }
@@ -250,8 +263,8 @@ function buildReadingList(lang) {
   lines.push("---");
   lines.push(
     isZh
-      ? "外链为搜索页；书目以原版书名为准，中译名仅供参考。图像来源 Wikimedia Commons / Wikipedia；霍克尼作品为原创色彩示意，不复制原作。本站为个人非商业收藏。"
-      : "Links are searches; titles follow the original editions. Images via Wikimedia Commons / Wikipedia; Hockney works are original colour studies, not copies. A personal, non-commercial collection."
+      ? "外链为搜索页；书目以原版书名为准，中译名仅供参考。图像来源 Wikimedia Commons / Wikipedia；霍克尼与考夫曼作品取自艺术家、美术馆与画廊公开资料，版权归各自权利人所有。本站为个人非商业收藏。"
+      : "Links are searches; titles follow the original editions. Images via Wikimedia Commons / Wikipedia; Hockney and Kaufmann works are reproduced from official artist, museum and gallery sources, copyright remains with their respective holders. A personal, non-commercial collection."
   );
   lines.push("");
   return lines.join("\n");
@@ -266,6 +279,14 @@ function bindArtistPage() {
   if (artistObserver) {
     artistObserver.disconnect();
     artistObserver = null;
+  }
+  const activeChip = document.querySelector(".ap-room-chip.on");
+  const roomList = activeChip && activeChip.closest ? activeChip.closest(".ap-room-list") : null;
+  if (activeChip && roomList) {
+    const cr = activeChip.getBoundingClientRect();
+    const lr = roomList.getBoundingClientRect();
+    if (cr.right > lr.right - 8) roomList.scrollLeft += cr.right - lr.right + 8;
+    else if (cr.left < lr.left + 8) roomList.scrollLeft -= lr.left - cr.left + 8;
   }
   const btns = Array.prototype.slice.call(document.querySelectorAll(".ap-nav-btn"));
   const secs = btns.map((b) => document.getElementById(b.getAttribute("data-scroll"))).filter(Boolean);

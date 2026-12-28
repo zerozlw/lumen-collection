@@ -4,6 +4,8 @@
    including Hockney and Kaufmann; copyright remains with the respective holders).
    ===================================================================== */
 
+const WORKS_MAX = 20; // Masterworks capacity per artist (room shows the full set, up to 20)
+
 const UI = {
   readingList: { zh: "书单", en: "Reading List" },
   downloadList: { zh: "下载完整书单（Markdown）", en: "Download the full reading list" },
@@ -11,6 +13,12 @@ const UI = {
   timelineTitle: { zh: "时间轴", en: "Timeline" },
   enterArtist: { zh: "进入艺术家馆", en: "Enter the artist’s rooms" },
   enterArtistSub: { zh: "生平 · 阶段 · 代表作 · 馆藏 · 书单", en: "Life · Phases · Masterworks · Museums · Books" },
+  homeViewAll: { zh: "进入 {name} 的 room · 查看全部 {n} 件作品", en: "Enter {name}’s room · all {n} works" },
+  featuredWorks: { zh: "三件代表作", en: "Three representative works" },
+  featuredWorksSub: { zh: "先看这三件，再进 room 慢慢逛", en: "Three to begin with — then wander the room" },
+  roomSwitch: { zh: "切换艺术家 room", en: "Switch room" },
+  roomSwitchPrev: { zh: "上一位艺术家", en: "Previous artist" },
+  roomSwitchNext: { zh: "下一位艺术家", en: "Next artist" },
   lookCloser: { zh: "细看", en: "A closer look" },
   prevWork: { zh: "上一件", en: "Previous" },
   nextWork: { zh: "下一件", en: "Next" },
@@ -41,8 +49,8 @@ const UI = {
   bookDouban: { zh: "豆瓣", en: "Douban" },
   booksFoot: { zh: "外链为搜索页；书目以原版书名为准，中译名仅供参考。", en: "Links are searches; titles follow the original editions, Chinese titles are for reference only." },
   credits: {
-    zh: "图像：Wikimedia Commons / Wikipedia（公有领域；部分为 CC BY-SA 4.0，摄影者 Pymouss、Wilfredor）· 霍克尼作品为原创色彩示意，不复制原作 · 本站为个人非商业收藏",
-    en: "Images: Wikimedia Commons / Wikipedia (public domain; some CC BY-SA 4.0 by Pymouss and Wilfredor) · Hockney works are original colour studies, not copies · A personal, non-commercial collection"
+    zh: "图像：Wikimedia Commons / Wikipedia（公有领域；部分为 CC BY-SA 4.0，摄影者 Pymouss、Wilfredor）· 霍克尼与考夫曼作品取自艺术家、美术馆与画廊公开资料，版权归各自权利人所有 · 本站为个人非商业收藏",
+    en: "Images: Wikimedia Commons / Wikipedia (public domain; some CC BY-SA 4.0 by Pymouss and Wilfredor) · Hockney and Kaufmann works reproduced from official artist, museum and gallery sources; copyright remains with their respective holders · A personal, non-commercial collection"
   },
   profile: { zh: "画像", en: "Portrait" },
   onTimeline: { zh: "在时间轴上", en: "On the timeline" },
