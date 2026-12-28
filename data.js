@@ -729,8 +729,8 @@ const ARTISTS = [
       zh: "生于慕尼黑，在洛杉矶学会讲故事，在柏林把油画颜料刻进彩色亚麻油毡。他不用照片、不请模特，只凭想象起笔：风里被吹歪的人影、夜路上的狗、车站与酒吧、童话里的森林。2021 至 2023 年，他以《Hundert》回望一百年前的魏玛，把奥托·迪克斯的锋利带到今天。",
       en: "Born in Munich, taught to tell stories in Los Angeles, and in Berlin carving oil paint into coloured linoleum. He works from imagination — no photographs, no models: figures bent by the wind, a dog on a night road, stations and bars, fairy-tale woods. In Hundert (2021–23) he looked back a century to Weimar, carrying Otto Dix’s edge into the present."
     },
-    portrait: "assets/img/p-kaufmann.svg",
-    portraitNote: { zh: "原创插画肖像，以油毡绘画的蓝与黄致意", en: "Original illustrated portrait, in the blues and yellows of his linoleum paintings" },
+    portrait: "assets/img/p-kaufmann.jpg",
+    portraitNote: { zh: "Kristin Hjellegjerde Gallery 提供", en: "Courtesy of Kristin Hjellegjerde Gallery" },
     cover: "hu-flamingo",
     wall: ["hu-flamingo", "hu-herbst", "hu-wal", "hu-eltern", "hu-fabel", "hu-entertainer"],
     timeline: [
