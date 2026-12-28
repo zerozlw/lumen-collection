@@ -1049,6 +1049,7 @@ let favCluster = null;
 let favMarkers = {};
 let favDetailPlace = null;
 let favDrawerOpen = false;
+let favCityInfo = {};
 
 function favoritesData() {
   const entries = state.favs.map((id) => WORK_INDEX[id]).filter(Boolean);
@@ -1173,8 +1174,68 @@ function favCardHTML(it) {
   );
 }
 
+function favCityRowThumbHTML(ref) {
+  const w = ref.work;
+  const media = w.plate
+    ? plateSVG(w.plate, loc(w.title), "fav-card-plate")
+    : '<img src="' + esc(w.img) + '" alt="" loading="lazy" decoding="async">';
+  return '<span class="fav-city-row-thumb">' + media + "</span>";
+}
+
+function favCityCardHTML(c) {
+  const n = c.places.length;
+  const rows = c.places
+    .map((it) => {
+      const p = it.place;
+      const works = it.works;
+      const first = works[0].work;
+      const thumbs = works.slice(0, 2).map(favCityRowThumbHTML).join("");
+      const caption = works.length > 1
+        ? tf("travelCardCaptionN", { t: loc(first.title), n: works.length })
+        : tf("travelCardCaption1", { t: loc(first.title) });
+      return (
+        '<li class="fav-city-row">' +
+        '<button class="fav-city-row-open" data-fav-card-open="' + esc(p.id) + '" aria-label="' + esc(loc(p.name) + " · " + tf("travelCityWorks", { n: works.length })) + '">' +
+        '<span class="fav-city-row-thumbs">' + thumbs + "</span>" +
+        '<span class="fav-city-row-text">' +
+        '<span class="fav-city-row-name">' + esc(loc(p.name)) + "</span>" +
+        '<span class="fav-city-row-meta">' + esc(caption) + "</span>" +
+        "</span>" +
+        '<span class="fav-city-row-go" aria-hidden="true">↗</span>' +
+        "</button></li>"
+      );
+    })
+    .join("");
+  return (
+    '<article class="fav-card is-multi" data-fav-city-card="' + esc(c.key) + '">' +
+    '<div class="fav-card-multi-head">' +
+    '<span class="fav-card-multi-city">' + esc(loc(c.city)) + "</span>" +
+    '<span class="fav-card-multi-count">' + esc(tf("travelCityPlaces", { n: n })) + "</span>" +
+    "</div>" +
+    '<ul class="fav-card-multi-list">' + rows + "</ul>" +
+    "</article>"
+  );
+}
+
 function favDetailHTML(it) {
   const p = it.place;
+  const cityKey = p.cityKey || p.city.en;
+  const d = favoritesData();
+  const city = d.cities.filter((c) => c.key === cityKey)[0];
+  const siblings = city ? city.places : [it];
+  const tabs = siblings.length > 1
+    ? '<div class="fav-detail-tabs" role="tablist" aria-label="' + esc(t("travelSameCityAria")) + '">' +
+      siblings
+        .map((sib) => {
+          const on = sib.place.id === p.id;
+          return (
+            '<button class="fav-detail-tab' + (on ? " is-on" : "") + '" role="tab" aria-selected="' + (on ? "true" : "false") +
+            '" data-fav-detail-switch="' + esc(sib.place.id) + '">' + esc(loc(sib.place.name)) + "</button>"
+          );
+        })
+        .join("") +
+      "</div>"
+    : "";
   return (
     '<div class="fav-detail-card" data-place-card="' + esc(p.id) + '">' +
     '<span class="fav-sheet-grab" aria-hidden="true"></span>' +
@@ -1182,6 +1243,7 @@ function favDetailHTML(it) {
     '<div class="fav-detail-city">' + esc(loc(p.city)) + " · " + esc(tf("travelCityWorks", { n: it.works.length })) + "</div>" +
     '<h2 class="fav-detail-name">' + esc(loc(p.name)) + "</h2>" +
     '<p class="fav-detail-addr">' + esc(loc(p.address)) + "</p>" +
+    tabs +
     '<div class="fav-works fav-detail-works">' + it.works.map((ref) => favWorkItemHTML(ref, true)).join("") + "</div>" +
     '<div class="fav-detail-foot">' +
     (p.link ? '<a class="fav-detail-link" href="' + esc(p.link) + '" target="_blank" rel="noopener">' + esc(t("museumSite")) + " ↗</a>" : "<span></span>") +
@@ -1307,7 +1369,7 @@ function renderFavoritesPage() {
   }
   const stats = tf("travelStats", { n: d.entries.length, c: d.cities.length, p: d.placeList.length });
   const groups = d.cities.map((c, i) => favCityHTML(c, i)).join("");
-  const cards = d.placeList.map((it) => favCardHTML(it)).join("");
+  const cards = d.cities.map((c) => (c.places.length > 1 ? favCityCardHTML(c) : favCardHTML(c.places[0]))).join("");
   const privateBlock = d.unlocated.length
     ? '<section class="fav-private"><div class="fav-private-card">' +
       '<div class="fav-private-k">' + esc(t("travelPrivateTag")) + "</div>" +
@@ -1371,6 +1433,81 @@ function destroyFavMap() {
   favMap = null;
   favCluster = null;
   favMarkers = {};
+  favCityInfo = {};
+}
+
+function buildFavCityInfo(d) {
+  const info = {};
+  d.cities.forEach((c) => {
+    let lat = 0;
+    let lng = 0;
+    c.places.forEach((it) => {
+      lat += it.place.lat;
+      lng += it.place.lng;
+    });
+    info[c.key] = {
+      lat: lat / c.places.length,
+      lng: lng / c.places.length,
+      pids: c.places.map((it) => it.place.id)
+    };
+  });
+  return info;
+}
+
+function favLatLng(lat, lng) {
+  try {
+    if (typeof window !== "undefined" && window.L && typeof window.L.latLng === "function") {
+      return window.L.latLng(lat, lng);
+    }
+  } catch (e) {}
+  return { lat: lat, lng: lng };
+}
+
+function favMarkerPoint(marker) {
+  const mapEl = document.getElementById("fav-map");
+  const el = favMarkerEl(marker);
+  if (mapEl && el && typeof el.getBoundingClientRect === "function" && typeof mapEl.getBoundingClientRect === "function") {
+    try {
+      const r = el.getBoundingClientRect();
+      const mr = mapEl.getBoundingClientRect();
+      if ((r.width || r.height) && (mr.width || mr.height)) {
+        return { x: r.left - mr.left + r.width / 2, y: r.bottom - mr.top - 2 };
+      }
+    } catch (e) {}
+  }
+  return favMap.latLngToContainerPoint(marker.getLatLng());
+}
+
+function favCityAnchor(cityKey) {
+  const info = favCityInfo[cityKey];
+  if (!info) return null;
+  for (let i = 0; i < info.pids.length; i++) {
+    const marker = favMarkers[info.pids[i]];
+    if (!marker) continue;
+    if (!favCluster || typeof favCluster.getVisibleParent !== "function") {
+      return marker;
+    }
+    let parent;
+    try {
+      parent = favCluster.getVisibleParent(marker);
+    } catch (e) {
+      return marker;
+    }
+    if (!parent || parent === marker) return marker;
+    if (typeof parent.getAllChildMarkers === "function") {
+      const kids = parent.getAllChildMarkers();
+      let allSame = kids.length > 0;
+      for (let j = 0; j < kids.length; j++) {
+        const ck = kids[j].options && kids[j].options.favCityKey;
+        if (ck !== cityKey) {
+          allSame = false;
+          break;
+        }
+      }
+      if (allSame) return parent;
+    }
+  }
+  return null;
 }
 
 function favIsNarrow() {
@@ -1418,33 +1555,49 @@ function positionFavCards() {
     return;
   }
   const size = favMap.getSize();
+  const placed = [];
   Array.prototype.forEach.call(nodes, (el) => {
-    const pid = el.getAttribute("data-fav-card");
-    const marker = favMarkers[pid];
-    if (!marker) {
-      el.classList.add("off");
-      return;
-    }
-    let visible = true;
-    if (favCluster && typeof favCluster.getVisibleParent === "function") {
-      try {
-        const parent = favCluster.getVisibleParent(marker);
-        visible = !parent || parent === marker;
-      } catch (e) {
-        visible = true;
+    const cityKey = el.getAttribute("data-fav-city-card");
+    let marker = null;
+    let anchor = null;
+    let pt = null;
+    if (cityKey) {
+      anchor = favCityAnchor(cityKey);
+      if (anchor) {
+        try { pt = favMarkerPoint(anchor); } catch (e) { pt = null; }
       }
+    } else {
+      const pid = el.getAttribute("data-fav-card");
+      marker = favMarkers[pid];
+      if (!marker) {
+        el.classList.add("off");
+        return;
+      }
+      let visible = true;
+      if (favCluster && typeof favCluster.getVisibleParent === "function") {
+        try {
+          const parent = favCluster.getVisibleParent(marker);
+          visible = !parent || parent === marker;
+        } catch (e) {
+          visible = true;
+        }
+      }
+      if (!visible) {
+        el.classList.add("off");
+        return;
+      }
+      pt = favMarkerPoint(marker);
     }
-    if (!visible) {
+    if (!pt) {
       el.classList.add("off");
       return;
     }
-    const pt = favMap.latLngToContainerPoint(marker.getLatLng());
     if (pt.x < -60 || pt.y < -60 || pt.x > size.x + 60 || pt.y > size.y + 60) {
       el.classList.add("off");
       return;
     }
     el.classList.remove("off");
-    const cw = el.offsetWidth || 214;
+    const cw = el.offsetWidth || (cityKey ? 244 : 214);
     const chh = el.offsetHeight || 112;
     const sideRight = pt.x < size.x * 0.56;
     el.classList.toggle("side-right", sideRight);
@@ -1453,8 +1606,56 @@ function positionFavCards() {
     left = Math.max(10, Math.min(size.x - cw - 10, left));
     let top = pt.y - 48;
     top = Math.max(78, Math.min(size.y - chh - 12, top));
-    el.style.left = left + "px";
-    el.style.top = top + "px";
+    placed.push({ el: el, left: left, top: top, w: cw, h: chh });
+  });
+  // nudge overlapping cards apart so close pins (e.g. neighbouring cities) stay readable
+  function hits(o, left, top, w, h) {
+    for (let k = 0; k < placed.length; k++) {
+      const b = placed[k];
+      if (b === o) continue;
+      if (left < b.left + b.w + 8 && left + w + 8 > b.left && top < b.top + b.h + 8 && top + h + 8 > b.top) return true;
+    }
+    return false;
+  }
+  for (let pass = 0; pass < 4; pass++) {
+    let moved = false;
+    for (let i = 0; i < placed.length; i++) {
+      const a = placed[i];
+      if (!hits(a, a.left, a.top, a.w, a.h)) continue;
+      const clampTop = (v) => Math.max(78, Math.min(size.y - a.h - 12, v));
+      const clampLeft = (v) => Math.max(10, Math.min(size.x - a.w - 10, v));
+      const cands = [
+        { left: a.left, top: clampTop(a.top + a.h + 10) },
+        { left: a.left, top: clampTop(a.top - a.h - 10) },
+        { left: clampLeft(a.left + a.w + 10), top: a.top },
+        { left: clampLeft(a.left - a.w - 10), top: a.top }
+      ];
+      for (let c = 0; c < cands.length; c++) {
+        const cand = cands[c];
+        if (cand.left === a.left && cand.top === a.top) continue;
+        // test against every other card
+        let bad = false;
+        for (let k = 0; k < placed.length; k++) {
+          const b = placed[k];
+          if (b === a) continue;
+          if (cand.left < b.left + b.w + 8 && cand.left + a.w + 8 > b.left && cand.top < b.top + b.h + 8 && cand.top + a.h + 8 > b.top) {
+            bad = true;
+            break;
+          }
+        }
+        if (!bad) {
+          a.left = cand.left;
+          a.top = cand.top;
+          moved = true;
+          break;
+        }
+      }
+    }
+    if (!moved) break;
+  }
+  placed.forEach((p) => {
+    p.el.style.left = p.left + "px";
+    p.el.style.top = p.top + "px";
   });
   positionFavDetail();
   syncFavPinActive();
@@ -1490,7 +1691,7 @@ function positionFavDetail() {
     return;
   }
   const size = favMap.getSize();
-  const pt = favMap.latLngToContainerPoint(favMarkers[favDetailPlace].getLatLng());
+  const pt = favMarkerPoint(favMarkers[favDetailPlace]);
   const cw = card.offsetWidth || 308;
   const ch = card.offsetHeight || 300;
   const sideLeft = pt.x >= size.x * 0.56;
@@ -1519,6 +1720,26 @@ function openFavDetail(placeId) {
     }
   }
   positionFavCards();
+}
+
+function switchFavDetail(placeId) {
+  if (!PLACE_INDEX[placeId] || placeId === favDetailPlace) return;
+  const marker = favMarkers[placeId];
+  let clustered = false;
+  if (marker && favCluster && typeof favCluster.getVisibleParent === "function") {
+    try {
+      const parent = favCluster.getVisibleParent(marker);
+      clustered = !!(parent && parent !== marker);
+    } catch (e) {}
+  }
+  openFavDetail(placeId);
+  if (clustered && marker && favCluster && typeof favCluster.zoomToShowLayer === "function") {
+    favCluster.zoomToShowLayer(marker, function () {
+      setTimeout(function () {
+        if (favDetailPlace === placeId) positionFavCards();
+      }, 80);
+    });
+  }
 }
 
 function closeFavDetail() {
@@ -1567,6 +1788,7 @@ function initFavMap(opts) {
     return;
   }
   const d = favoritesData();
+  favCityInfo = buildFavCityInfo(d);
   const narrow = favIsNarrow();
   let map;
   try {
@@ -1620,6 +1842,7 @@ function initFavMap(opts) {
       showCoverageOnHover: false,
       zoomToBoundsOnClick: true,
       spiderfyOnMaxZoom: true,
+      spiderfyDistanceMultiplier: 1.5,
       maxClusterRadius: 46,
       animate: !prefersReduced(),
       iconCreateFunction: function (c) {
@@ -1644,6 +1867,7 @@ function initFavMap(opts) {
     const marker = Leaf.marker([p.lat, p.lng], {
       icon: favPinIcon(Leaf, it.works.length),
       favCount: it.works.length,
+      favCityKey: p.cityKey || p.city.en,
       title: loc(p.name),
       riseOnHover: true
     });
@@ -1830,7 +2054,7 @@ function toggleLang() {
    Events
    --------------------------------------------------------------------- */
 const CLICK_SELECTOR =
-  "[data-fav],[data-fav-drawer],[data-fav-drawer-close],[data-fav-scrim],[data-fav-detail-close],[data-fav-card-open]," +
+  "[data-fav],[data-fav-drawer],[data-fav-drawer-close],[data-fav-scrim],[data-fav-detail-close],[data-fav-detail-switch],[data-fav-card-open]," +
   "[data-map-place],[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle],[data-dl-books]," +
   "[data-lb-close],[data-lb-prev],[data-lb-next],[data-scroll],[data-artist-prev],[data-artist-next]," +
   "[data-auth-open],[data-account-open],[data-auth-close],[data-auth-logout],[data-auth-map]";
@@ -1887,6 +2111,11 @@ function onDocClick(e) {
   if (tgt.hasAttribute("data-fav-detail-close")) {
     e.preventDefault();
     closeFavDetail();
+    return;
+  }
+  if (tgt.hasAttribute("data-fav-detail-switch")) {
+    e.preventDefault();
+    switchFavDetail(tgt.getAttribute("data-fav-detail-switch"));
     return;
   }
   if (tgt.hasAttribute("data-fav-card-open")) {

@@ -80,6 +80,8 @@ const UI = {
   travelCardCaptionN: { zh: "《{t}》等 {n} 件", en: "“{t}” and {n} works" },
   travelRemoveFirst: { zh: "移除首件", en: "Remove first" },
   travelDetailHint: { zh: "点作品可看大图", en: "Tap a work to view it large" },
+  travelCityPlaces: { zh: "{n} 处地标", en: "{n} landmarks" },
+  travelSameCityAria: { zh: "同城地标", en: "Landmarks in this city" },
   travelEmptyTitle: { zh: "地图还在等第一枚图钉", en: "The map is waiting for its first pin" },
   travelEmptyBody: { zh: "在作品回廊里点一下作品右上角的小心形，收藏你想亲眼看到的那一件。它会带着所在的城市、美术馆和街道，落在这张水彩地图上。", en: "Tap the little heart on a work in the gallery to collect the one you want to see in person. It will land on this watercolour map with its city, museum and street." },
   travelEmptyCta: { zh: "去作品回廊挑选", en: "Browse the gallery" },
