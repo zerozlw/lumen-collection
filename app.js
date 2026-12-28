@@ -1478,34 +1478,48 @@ function favMarkerPoint(marker) {
   return favMap.latLngToContainerPoint(marker.getLatLng());
 }
 
+function favCityVisible(cityKey) {
+  const info = favCityInfo[cityKey];
+  if (!info) return false;
+  let inLocalMixedCluster = false;
+  for (let i = 0; i < info.pids.length; i++) {
+    const marker = favMarkers[info.pids[i]];
+    if (!marker) continue;
+    if (!favCluster || typeof favCluster.getVisibleParent !== "function") return true;
+    let parent;
+    try {
+      parent = favCluster.getVisibleParent(marker);
+    } catch (e) {
+      return true;
+    }
+    if (!parent || parent === marker) return true;
+    if (typeof parent.getAllChildMarkers === "function") {
+      const kids = parent.getAllChildMarkers();
+      let allSame = kids.length > 0;
+      let allNear = kids.length > 0;
+      const first = kids[0] && typeof kids[0].getLatLng === "function" ? kids[0].getLatLng() : null;
+      for (let j = 0; j < kids.length; j++) {
+        const ck = kids[j].options && kids[j].options.favCityKey;
+        if (ck !== cityKey) allSame = false;
+        if (first && typeof kids[j].getLatLng === "function") {
+          const ll = kids[j].getLatLng();
+          if (Math.abs(ll.lat - first.lat) > 1.2 || Math.abs(ll.lng - first.lng) > 1.6) allNear = false;
+        }
+      }
+      if (allSame) return true;
+      // a cluster can mix neighbouring cities (e.g. Rome + Vatican City) — keep their cards
+      if (allNear) inLocalMixedCluster = true;
+    }
+  }
+  return inLocalMixedCluster;
+}
+
 function favCityAnchor(cityKey) {
   const info = favCityInfo[cityKey];
   if (!info) return null;
   for (let i = 0; i < info.pids.length; i++) {
     const marker = favMarkers[info.pids[i]];
-    if (!marker) continue;
-    if (!favCluster || typeof favCluster.getVisibleParent !== "function") {
-      return marker;
-    }
-    let parent;
-    try {
-      parent = favCluster.getVisibleParent(marker);
-    } catch (e) {
-      return marker;
-    }
-    if (!parent || parent === marker) return marker;
-    if (typeof parent.getAllChildMarkers === "function") {
-      const kids = parent.getAllChildMarkers();
-      let allSame = kids.length > 0;
-      for (let j = 0; j < kids.length; j++) {
-        const ck = kids[j].options && kids[j].options.favCityKey;
-        if (ck !== cityKey) {
-          allSame = false;
-          break;
-        }
-      }
-      if (allSame) return parent;
-    }
+    if (marker) return marker;
   }
   return null;
 }
@@ -1556,19 +1570,27 @@ function positionFavCards() {
   }
   const size = favMap.getSize();
   const placed = [];
+  const margin = 10;
+  const topSafe = 78;
+  const bottomSafe = 12;
   Array.prototype.forEach.call(nodes, (el) => {
     const cityKey = el.getAttribute("data-fav-city-card");
-    let marker = null;
-    let anchor = null;
     let pt = null;
     if (cityKey) {
-      anchor = favCityAnchor(cityKey);
-      if (anchor) {
-        try { pt = favMarkerPoint(anchor); } catch (e) { pt = null; }
+      if (!favCityVisible(cityKey)) {
+        el.classList.add("off");
+        return;
+      }
+      const info = favCityInfo[cityKey];
+      try {
+        pt = favMap.latLngToContainerPoint(favLatLng(info.lat, info.lng));
+      } catch (e) {
+        const anchor = favCityAnchor(cityKey);
+        try { pt = anchor ? favMarkerPoint(anchor) : null; } catch (e2) { pt = null; }
       }
     } else {
       const pid = el.getAttribute("data-fav-card");
-      marker = favMarkers[pid];
+      const marker = favMarkers[pid];
       if (!marker) {
         el.classList.add("off");
         return;
@@ -1597,65 +1619,53 @@ function positionFavCards() {
       return;
     }
     el.classList.remove("off");
-    const cw = el.offsetWidth || (cityKey ? 244 : 214);
-    const chh = el.offsetHeight || 112;
-    const sideRight = pt.x < size.x * 0.56;
-    el.classList.toggle("side-right", sideRight);
-    el.classList.toggle("side-left", !sideRight);
-    let left = sideRight ? pt.x + 27 : pt.x - 27 - cw;
-    left = Math.max(10, Math.min(size.x - cw - 10, left));
-    let top = pt.y - 48;
-    top = Math.max(78, Math.min(size.y - chh - 12, top));
-    placed.push({ el: el, left: left, top: top, w: cw, h: chh });
+    placed.push({
+      el: el,
+      pt: pt,
+      w: el.offsetWidth || (cityKey ? 244 : 214),
+      h: el.offsetHeight || 112
+    });
   });
-  // nudge overlapping cards apart so close pins (e.g. neighbouring cities) stay readable
-  function hits(o, left, top, w, h) {
-    for (let k = 0; k < placed.length; k++) {
-      const b = placed[k];
-      if (b === o) continue;
-      if (left < b.left + b.w + 8 && left + w + 8 > b.left && top < b.top + b.h + 8 && top + h + 8 > b.top) return true;
-    }
-    return false;
-  }
-  for (let pass = 0; pass < 4; pass++) {
-    let moved = false;
-    for (let i = 0; i < placed.length; i++) {
-      const a = placed[i];
-      if (!hits(a, a.left, a.top, a.w, a.h)) continue;
-      const clampTop = (v) => Math.max(78, Math.min(size.y - a.h - 12, v));
-      const clampLeft = (v) => Math.max(10, Math.min(size.x - a.w - 10, v));
-      const cands = [
-        { left: a.left, top: clampTop(a.top + a.h + 10) },
-        { left: a.left, top: clampTop(a.top - a.h - 10) },
-        { left: clampLeft(a.left + a.w + 10), top: a.top },
-        { left: clampLeft(a.left - a.w - 10), top: a.top }
-      ];
-      for (let c = 0; c < cands.length; c++) {
-        const cand = cands[c];
-        if (cand.left === a.left && cand.top === a.top) continue;
-        // test against every other card
-        let bad = false;
-        for (let k = 0; k < placed.length; k++) {
-          const b = placed[k];
-          if (b === a) continue;
-          if (cand.left < b.left + b.w + 8 && cand.left + a.w + 8 > b.left && cand.top < b.top + b.h + 8 && cand.top + a.h + 8 > b.top) {
-            bad = true;
-            break;
-          }
-        }
-        if (!bad) {
-          a.left = cand.left;
-          a.top = cand.top;
-          moved = true;
-          break;
-        }
+  // pick, for each card, the candidate spot closest to its pin that overlaps other cards least
+  const pinGap = 26;
+  placed.forEach((a) => {
+    const clampL = (v) => Math.max(margin, Math.min(size.x - a.w - margin, v));
+    const clampT = (v) => Math.max(topSafe, Math.min(size.y - a.h - bottomSafe, v));
+    const cands = [
+      { side: "right", left: clampL(a.pt.x + pinGap), top: clampT(a.pt.y - a.h / 2) },
+      { side: "left", left: clampL(a.pt.x - pinGap - a.w), top: clampT(a.pt.y - a.h / 2) },
+      { side: "right", left: clampL(a.pt.x + pinGap), top: clampT(a.pt.y - 46) },
+      { side: "left", left: clampL(a.pt.x - pinGap - a.w), top: clampT(a.pt.y - 46) },
+      { side: "above", left: clampL(a.pt.x - a.w / 2), top: clampT(a.pt.y - a.h - 18) },
+      { side: "below", left: clampL(a.pt.x - a.w / 2), top: clampT(a.pt.y + 18) }
+    ];
+    let best = cands[0];
+    let bestScore = Infinity;
+    for (let i = 0; i < cands.length; i++) {
+      const c = cands[i];
+      let overlap = 0;
+      for (let k = 0; k < placed.length; k++) {
+        const b = placed[k];
+        if (b === a || b.left === undefined) continue;
+        const ox = Math.min(c.left + a.w, b.left + b.w) - Math.max(c.left, b.left);
+        const oy = Math.min(c.top + a.h, b.top + b.h) - Math.max(c.top, b.top);
+        if (ox > 0 && oy > 0) overlap += ox * oy;
+      }
+      const dx = Math.max(c.left - a.pt.x, 0, a.pt.x - (c.left + a.w));
+      const dy = Math.max(c.top - a.pt.y, 0, a.pt.y - (c.top + a.h));
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const score = overlap * 1000 + dist + (c.side === "above" || c.side === "below" ? 10 : 0);
+      if (score < bestScore) {
+        bestScore = score;
+        best = c;
       }
     }
-    if (!moved) break;
-  }
-  placed.forEach((p) => {
-    p.el.style.left = p.left + "px";
-    p.el.style.top = p.top + "px";
+    a.left = best.left;
+    a.top = best.top;
+    a.el.classList.toggle("side-left", best.side === "left");
+    a.el.classList.toggle("side-right", best.side !== "left");
+    a.el.style.left = a.left + "px";
+    a.el.style.top = a.top + "px";
   });
   positionFavDetail();
   syncFavPinActive();
