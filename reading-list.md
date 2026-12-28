@@ -2,13 +2,13 @@
 
 > 7 位艺术家 · 499 年 · 私人收藏的延伸书桌
 
-## 01 · 米开朗琪罗 Michelangelo（1475 — 1564）
+## 01 · 米开朗琪罗（1475 — 1564）
 
-全名 / Full name: 米开朗琪罗·博纳罗蒂
-生卒 / Dates: 1475 — 1564 · 意大利 · 佛罗伦萨 / 罗马
-收藏理由 / 把囚禁在石头里的人解放出来
+全名: 米开朗琪罗·博纳罗蒂
+生卒: 1475 — 1564 · 意大利 · 佛罗伦萨 / 罗马
+收藏理由: 把囚禁在石头里的人解放出来
 
-### 1. 米开朗琪罗：史诗一生（Michelangelo: His Epic Life）
+### 1. 米开朗琪罗：史诗一生
 
 - 作者: Martin Gayford
 - 出版: Fig Tree / Penguin, 2013
@@ -16,7 +16,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Michelangelo%3A%20His%20Epic%20Life
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Michelangelo%3A%20His%20Epic%20Life
 
-### 2. 米开朗琪罗：艺术家、人与他的时代（Michelangelo: The Artist, the Man, and His Times）
+### 2. 米开朗琪罗：艺术家、人与他的时代
 
 - 作者: William E. Wallace
 - 出版: Cambridge University Press, 2010
@@ -24,7 +24,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Michelangelo%3A%20The%20Artist%2C%20the%20Man%2C%20and%20His%20Times
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Michelangelo%3A%20The%20Artist%2C%20the%20Man%2C%20and%20His%20Times
 
-### 3. 米开朗琪罗（Michelangelo）
+### 3. 米开朗琪罗
 
 - 作者: Gilles Néret
 - 出版: Taschen · Basic Art
@@ -32,7 +32,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Michelangelo
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Michelangelo
 
-### 4. 西斯廷礼拜堂：新的观看（The Sistine Chapel: A New Vision）
+### 4. 西斯廷礼拜堂：新的观看
 
 - 作者: Heinrich W. Pfeiffer
 - 出版: Abbeville Press, 2007
@@ -40,13 +40,13 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 
-## 02 · 贝尼尼 Bernini（1598 — 1680）
+## 02 · 贝尼尼（1598 — 1680）
 
-全名 / Full name: 吉安·洛伦佐·贝尼尼
-生卒 / Dates: 1598 — 1680 · 意大利 · 罗马
-收藏理由 / 让大理石变软的人
+全名: 吉安·洛伦佐·贝尼尼
+生卒: 1598 — 1680 · 意大利 · 罗马
+收藏理由: 让大理石变软的人
 
-### 1. 贝尼尼：他的生活与他的罗马（Bernini: His Life and His Rome）
+### 1. 贝尼尼：他的生活与他的罗马
 
 - 作者: Franco Mormando
 - 出版: University of Chicago Press, 2011
@@ -54,7 +54,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Bernini%3A%20His%20Life%20and%20His%20Rome
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Bernini%3A%20His%20Life%20and%20His%20Rome
 
-### 2. 贝尼尼：罗马巴洛克的雕塑家（Bernini: The Sculptor of the Roman Baroque）
+### 2. 贝尼尼：罗马巴洛克的雕塑家
 
 - 作者: Rudolf Wittkower
 - 出版: Phaidon, 1955
@@ -62,7 +62,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Bernini%3A%20The%20Sculptor%20of%20the%20Roman%20Baroque
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Bernini%3A%20The%20Sculptor%20of%20the%20Roman%20Baroque
 
-### 3. 贝尼尼：以泥塑形（Bernini: Sculpting in Clay）
+### 3. 贝尼尼：以泥塑形
 
 - 作者: C. D. Dickerson III, Anthony Sigel, Ian Wardropper
 - 出版: The Metropolitan Museum of Art / Yale, 2012
@@ -70,21 +70,21 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Bernini%3A%20Sculpting%20in%20Clay
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Bernini%3A%20Sculpting%20in%20Clay
 
-### 4. 贝尼尼传（The Life of Gian Lorenzo Bernini）
+### 4. 贝尼尼传
 
-- 作者: Domenico Bernini（英译 Franco Mormando）
+- 作者: 多梅尼科·贝尼尼（Franco Mormando 英译）
 - 出版: Penn State University Press, 2011
 - 简介: 儿子写父亲的传记，一份带着深情也带着距离的一手文献。
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Life%20of%20Gian%20Lorenzo%20Bernini
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=The%20Life%20of%20Gian%20Lorenzo%20Bernini
 
-## 03 · 透纳 Turner（1775 — 1851）
+## 03 · 透纳（1775 — 1851）
 
-全名 / Full name: 约瑟夫·马洛德·威廉·透纳
-生卒 / Dates: 1775 — 1851 · 英国 · 伦敦
-收藏理由 / 用光淹没世界
+全名: 约瑟夫·马洛德·威廉·透纳
+生卒: 1775 — 1851 · 英国 · 伦敦
+收藏理由: 用光淹没世界
 
-### 1. 透纳（Turner）
+### 1. 透纳
 
 - 作者: Michael Bockemühl
 - 出版: Taschen · Basic Art
@@ -92,7 +92,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Turner
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Turner
 
-### 2. 透纳：奇妙的心智（J. M. W. Turner: “A Wonderful Range of Mind”）
+### 2. 透纳：奇妙的心智
 
 - 作者: John Gage
 - 出版: Yale University Press, 1987
@@ -100,7 +100,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=J.%20M.%20W.%20Turner%3A%20%E2%80%9CA%20Wonderful%20Range%20of%20Mind%E2%80%9D
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=J.%20M.%20W.%20Turner%3A%20%E2%80%9CA%20Wonderful%20Range%20of%20Mind%E2%80%9D
 
-### 3. 透纳：非凡的一生与时代（Turner: The Extraordinary Life and Momentous Times of J. M. W. Turner）
+### 3. 透纳：非凡的一生与时代
 
 - 作者: Franny Moyle
 - 出版: Viking, 2016
@@ -108,7 +108,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Turner%3A%20The%20Extraordinary%20Life%20and%20Momentous%20Times%20of%20J.%20M.%20W.%20Turner
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Turner%3A%20The%20Extraordinary%20Life%20and%20Momentous%20Times%20of%20J.%20M.%20W.%20Turner
 
-### 4. 现代画家（Modern Painters）
+### 4. 现代画家
 
 - 作者: John Ruskin
 - 出版: 1843
@@ -116,13 +116,13 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Modern%20Painters
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Modern%20Painters
 
-## 04 · 莫奈 Monet（1840 — 1926）
+## 04 · 莫奈（1840 — 1926）
 
-全名 / Full name: 克洛德·莫奈
-生卒 / Dates: 1840 — 1926 · 法国 · 巴黎 / 吉维尼
-收藏理由 / 守着一池水，画了一辈子光
+全名: 克洛德·莫奈
+生卒: 1840 — 1926 · 法国 · 巴黎 / 吉维尼
+收藏理由: 守着一池水，画了一辈子光
 
-### 1. 莫奈：印象派的胜利（Monet: The Triumph of Impressionism）
+### 1. 莫奈：印象派的胜利
 
 - 作者: Daniel Wildenstein
 - 出版: Taschen
@@ -130,7 +130,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Monet%3A%20The%20Triumph%20of%20Impressionism
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Monet%3A%20The%20Triumph%20of%20Impressionism
 
-### 2. 莫奈（Monet）
+### 2. 莫奈
 
 - 作者: Christoph Heinrich
 - 出版: Taschen · Basic Art
@@ -138,15 +138,15 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Monet
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Monet
 
-### 3. 莫奈本人（Monet by Himself）
+### 3. 莫奈本人
 
-- 作者: Richard Kendall（编）
+- 作者: 理查德·肯德尔（编）
 - 出版: 1989
 - 简介: 他自己的书信与访谈——比任何传记都更直接。
 - Google Books: https://www.google.com/search?tbm=bks&q=Monet%20by%20Himself
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Monet%20by%20Himself
 
-### 4. 不为人知的莫奈：色粉画与素描（The Unknown Monet: Pastels and Drawings）
+### 4. 不为人知的莫奈：色粉画与素描
 
 - 作者: James A. Ganz & Richard Kendall
 - 出版: Clark Art Institute / Yale, 2007
@@ -154,13 +154,13 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Unknown%20Monet%3A%20Pastels%20and%20Drawings
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=The%20Unknown%20Monet%3A%20Pastels%20and%20Drawings
 
-## 05 · 克拉伦斯·加尼翁 Clarence Gagnon（1881 — 1942）
+## 05 · 克拉伦斯·加尼翁（1881 — 1942）
 
-全名 / Full name: 克拉伦斯·阿尔方斯·加尼翁
-生卒 / Dates: 1881 — 1942 · 加拿大 · 蒙特利尔 / 夏勒瓦
-收藏理由 / 把魁北克的冬天画成一首歌
+全名: 克拉伦斯·阿尔方斯·加尼翁
+生卒: 1881 — 1942 · 加拿大 · 蒙特利尔 / 夏勒瓦
+收藏理由: 把魁北克的冬天画成一首歌
 
-### 1. 克拉伦斯·加尼翁 1881–1942：梦一般的风景（Clarence Gagnon, 1881–1942: Dreaming the Landscape）
+### 1. 克拉伦斯·加尼翁 1881–1942：梦一般的风景
 
 - 作者: Hélène Sicotte & Michèle Grandbois
 - 出版: Musée national des beaux-arts du Québec, 2006
@@ -168,7 +168,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Clarence%20Gagnon%2C%201881%E2%80%931942%3A%20Dreaming%20the%20Landscape
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Clarence%20Gagnon%2C%201881%E2%80%931942%3A%20Dreaming%20the%20Landscape
 
-### 2. 玛丽亚·夏普德莱纳（Maria Chapdelaine，加尼翁插图版）
+### 2. 玛丽亚·夏普德莱纳（加尼翁插图版）
 
 - 作者: Louis Hémon
 - 出版: 1933
@@ -176,7 +176,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Maria%20Chapdelaine%20(illustrated%20by%20Clarence%20Gagnon)
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Maria%20Chapdelaine%20(illustrated%20by%20Clarence%20Gagnon)
 
-### 3. 加拿大印象派：重新发现的旅程（Impressionism in Canada: A Journey of Rediscovery）
+### 3. 加拿大印象派：重新发现的旅程
 
 - 作者: A. K. Prakash
 - 出版: Arnoldsche, 2015
@@ -184,7 +184,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Impressionism%20in%20Canada%3A%20A%20Journey%20of%20Rediscovery
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Impressionism%20in%20Canada%3A%20A%20Journey%20of%20Rediscovery
 
-### 4. 加拿大绘画简史（A Concise History of Canadian Painting）
+### 4. 加拿大绘画简史
 
 - 作者: Dennis Reid
 - 出版: Oxford University Press
@@ -192,13 +192,13 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=A%20Concise%20History%20of%20Canadian%20Painting
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=A%20Concise%20History%20of%20Canadian%20Painting
 
-## 06 · 大卫·霍克尼 David Hockney（1937 — 2026）
+## 06 · 大卫·霍克尼（1937 — 2026）
 
-全名 / Full name: 大卫·霍克尼
-生卒 / Dates: 1937 — 2026 · 英国 · 布拉德福德 / 约克郡
-收藏理由 / 活得鲜艳，画得诚实
+全名: 大卫·霍克尼
+生卒: 1937 — 2026 · 英国 · 布拉德福德 / 约克郡
+收藏理由: 活得鲜艳，画得诚实
 
-### 1. 大卫·霍克尼：更大的画面（David Hockney: A Bigger Picture）
+### 1. 大卫·霍克尼：更大的画面
 
 - 作者: Marco Livingstone 等
 - 出版: Royal Academy of Arts / Thames & Hudson, 2012
@@ -206,7 +206,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20A%20Bigger%20Picture
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=David%20Hockney%3A%20A%20Bigger%20Picture
 
-### 2. 春天不能被取消：霍克尼在诺曼底（Spring Cannot Be Cancelled: David Hockney in Normandy）
+### 2. 春天不能被取消：霍克尼在诺曼底
 
 - 作者: Martin Gayford & David Hockney
 - 出版: Thames & Hudson, 2021
@@ -214,7 +214,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Spring%20Cannot%20Be%20Cancelled%3A%20David%20Hockney%20in%20Normandy
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Spring%20Cannot%20Be%20Cancelled%3A%20David%20Hockney%20in%20Normandy
 
-### 3. 隐秘的知识：重新发现古代大师的失传技法（Secret Knowledge）
+### 3. 隐秘的知识：重新发现古代大师的失传技法
 
 - 作者: David Hockney
 - 出版: Thames & Hudson, 2001
@@ -222,7 +222,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Secret%20Knowledge%3A%20Rediscovering%20the%20Lost%20Techniques%20of%20the%20Old%20Masters
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Secret%20Knowledge%3A%20Rediscovering%20the%20Lost%20Techniques%20of%20the%20Old%20Masters
 
-### 4. 大卫·霍克尼传（David Hockney: The Biography）
+### 4. 大卫·霍克尼传
 
 - 作者: Christopher Simon Sykes
 - 出版: Century / Doubleday, 2011–2014
@@ -230,21 +230,21 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20The%20Biography
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=David%20Hockney%3A%20The%20Biography
 
-## 07 · 鲁普雷希特·冯·考夫曼 Ruprecht von Kaufmann（1974 —）
+## 07 · 鲁普雷希特·冯·考夫曼（1974 —）
 
-全名 / Full name: 鲁普雷希特·冯·考夫曼
-生卒 / Dates: 1974 — · 德国 · 慕尼黑 / 柏林
-收藏理由 / 在油毡上刻出梦境
+全名: 鲁普雷希特·冯·考夫曼
+生卒: 1974 — · 德国 · 慕尼黑 / 柏林
+收藏理由: 在油毡上刻出梦境
 
-### 1. Hundert
+### 1. 一百
 
-- 作者: Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）
+- 作者: Anna von Mandelsloh、Stefano Vastano、Marc Wellmann（编：Marc Wellmann）
 - 出版: HIRMER Verlag, 2025
 - 简介: 《百年》系列画册：224 页、约 100 幅插图，收录 2021–2023 年的三十余幅大画。以“一百”为题回望魏玛与奥托·迪克斯，ISBN 978-3-7774-4749-0。
 - Google Books: https://www.google.com/search?tbm=bks&q=Hundert
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Hundert
 
-### 2. Der letzte Akt（最后一幕）
+### 2. 最后一幕
 
 - 作者: 展览图录
 - 出版: Museum im Kleihues-Bau, Kornwestheim, 2025
@@ -252,7 +252,7 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Der%20letzte%20Akt
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Der%20letzte%20Akt
 
-### 3. Wasteland（荒原）
+### 3. 荒原
 
 - 作者: 展览图录
 - 出版: Museum Bensheim, 2024
@@ -260,21 +260,21 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=Wasteland
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Wasteland
 
-### 4. Leben zwischen den Stühlen（椅子之间的生活）
+### 4. 椅子之间的生活
 
 - 作者: Ruprecht von Kaufmann
 - 简介: 围绕《椅子之间》与家庭系列的作品集，收入 2010 年代画作与创作手记。
 - Google Books: https://www.google.com/search?tbm=bks&q=Leben%20zwischen%20den%20St%C3%BChlen
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Leben%20zwischen%20den%20St%C3%BChlen
 
-### 5. Inside the Outside
+### 5. 内外之间
 
 - 作者: Ruprecht von Kaufmann
 - 简介: “两个人之间的相遇”计划：肖像、难民与陌生人的面孔，文字与画并置。
 - Google Books: https://www.google.com/search?tbm=bks&q=Inside%20the%20Outside
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=Inside%20the%20Outside
 
-### 6. Bilderbuch（画册）
+### 6. 图画书
 
 - 作者: Ruprecht von Kaufmann
 - 简介: 跨越十年的 260 余幅小尺幅画作，像一本真正能翻的睡前故事书。
@@ -290,11 +290,11 @@
 
 > 7 artists · 499 years · the reading desk beside a private collection
 
-## 01 · Michelangelo 米开朗琪罗（1475 — 1564）
+## 01 · Michelangelo (1475 — 1564)
 
-Full name / 全名: Michelangelo Buonarroti
-Dates / 生卒: 1475 — 1564 · Florence & Rome, Italy
-Why collected / Setting free the figure imprisoned in the stone
+Full name: Michelangelo Buonarroti
+Dates: 1475 — 1564 · Florence & Rome, Italy
+Why collected: Setting free the figure imprisoned in the stone
 
 ### 1. Michelangelo: His Epic Life
 
@@ -328,11 +328,11 @@ Why collected / Setting free the figure imprisoned in the stone
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 - Douban: https://search.douban.com/book/subject_search?search_text=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 
-## 02 · Bernini 贝尼尼（1598 — 1680）
+## 02 · Bernini (1598 — 1680)
 
-Full name / 全名: Gian Lorenzo Bernini
-Dates / 生卒: 1598 — 1680 · Rome, Italy
-Why collected / The man who made marble soft
+Full name: Gian Lorenzo Bernini
+Dates: 1598 — 1680 · Rome, Italy
+Why collected: The man who made marble soft
 
 ### 1. Bernini: His Life and His Rome
 
@@ -360,17 +360,17 @@ Why collected / The man who made marble soft
 
 ### 4. The Life of Gian Lorenzo Bernini
 
-- Author: Domenico Bernini（英译 Franco Mormando）
+- Author: Domenico Bernini, trans. Franco Mormando
 - Published: Penn State University Press, 2011
 - Note: The son’s life of the father — a primary source, tender and distant at once.
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Life%20of%20Gian%20Lorenzo%20Bernini
 - Douban: https://search.douban.com/book/subject_search?search_text=The%20Life%20of%20Gian%20Lorenzo%20Bernini
 
-## 03 · Turner 透纳（1775 — 1851）
+## 03 · Turner (1775 — 1851)
 
-Full name / 全名: Joseph Mallord William Turner
-Dates / 生卒: 1775 — 1851 · London, England
-Why collected / Flooding the world with light
+Full name: Joseph Mallord William Turner
+Dates: 1775 — 1851 · London, England
+Why collected: Flooding the world with light
 
 ### 1. Turner
 
@@ -404,11 +404,11 @@ Why collected / Flooding the world with light
 - Google Books: https://www.google.com/search?tbm=bks&q=Modern%20Painters
 - Douban: https://search.douban.com/book/subject_search?search_text=Modern%20Painters
 
-## 04 · Monet 莫奈（1840 — 1926）
+## 04 · Monet (1840 — 1926)
 
-Full name / 全名: Claude Monet
-Dates / 生卒: 1840 — 1926 · Paris & Giverny, France
-Why collected / A lifetime of light, kept in one pond
+Full name: Claude Monet
+Dates: 1840 — 1926 · Paris & Giverny, France
+Why collected: A lifetime of light, kept in one pond
 
 ### 1. Monet: The Triumph of Impressionism
 
@@ -428,7 +428,7 @@ Why collected / A lifetime of light, kept in one pond
 
 ### 3. Monet by Himself
 
-- Author: Richard Kendall（编）
+- Author: Richard Kendall (ed.)
 - Published: 1989
 - Note: His own letters and interviews — more direct than any biography.
 - Google Books: https://www.google.com/search?tbm=bks&q=Monet%20by%20Himself
@@ -442,11 +442,11 @@ Why collected / A lifetime of light, kept in one pond
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Unknown%20Monet%3A%20Pastels%20and%20Drawings
 - Douban: https://search.douban.com/book/subject_search?search_text=The%20Unknown%20Monet%3A%20Pastels%20and%20Drawings
 
-## 05 · Clarence Gagnon 克拉伦斯·加尼翁（1881 — 1942）
+## 05 · Clarence Gagnon (1881 — 1942)
 
-Full name / 全名: Clarence Alphonse Gagnon
-Dates / 生卒: 1881 — 1942 · Montreal & Charlevoix, Canada
-Why collected / Quebec’s winter, painted like a song
+Full name: Clarence Alphonse Gagnon
+Dates: 1881 — 1942 · Montreal & Charlevoix, Canada
+Why collected: Quebec’s winter, painted like a song
 
 ### 1. Clarence Gagnon, 1881–1942: Dreaming the Landscape
 
@@ -480,15 +480,15 @@ Why collected / Quebec’s winter, painted like a song
 - Google Books: https://www.google.com/search?tbm=bks&q=A%20Concise%20History%20of%20Canadian%20Painting
 - Douban: https://search.douban.com/book/subject_search?search_text=A%20Concise%20History%20of%20Canadian%20Painting
 
-## 06 · David Hockney 大卫·霍克尼（1937 — 2026）
+## 06 · David Hockney (1937 — 2026)
 
-Full name / 全名: David Hockney
-Dates / 生卒: 1937 — 2026 · Bradford & Yorkshire, England
-Why collected / Bright colours, a truer light
+Full name: David Hockney
+Dates: 1937 — 2026 · Bradford & Yorkshire, England
+Why collected: Bright colours, a truer light
 
 ### 1. David Hockney: A Bigger Picture
 
-- Author: Marco Livingstone 等
+- Author: Marco Livingstone et al.
 - Published: Royal Academy of Arts / Thames & Hudson, 2012
 - Note: The 2012 Royal Academy exhibition catalogue — the Yorkshire years in full.
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20A%20Bigger%20Picture
@@ -518,15 +518,15 @@ Why collected / Bright colours, a truer light
 - Google Books: https://www.google.com/search?tbm=bks&q=David%20Hockney%3A%20The%20Biography
 - Douban: https://search.douban.com/book/subject_search?search_text=David%20Hockney%3A%20The%20Biography
 
-## 07 · Ruprecht von Kaufmann 鲁普雷希特·冯·考夫曼（1974 —）
+## 07 · Ruprecht von Kaufmann (1974 —)
 
-Full name / 全名: Ruprecht von Kaufmann
-Dates / 生卒: 1974 — · Munich & Berlin, Germany
-Why collected / Carving dreams into linoleum
+Full name: Ruprecht von Kaufmann
+Dates: 1974 — · Munich & Berlin, Germany
+Why collected: Carving dreams into linoleum
 
 ### 1. Hundert
 
-- Author: Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）
+- Author: Anna von Mandelsloh, Stefano Vastano, Marc Wellmann (ed. Marc Wellmann)
 - Published: HIRMER Verlag, 2025
 - Note: The Hundert monograph: 224 pages, c. 100 illustrations, covering the thirty-plus large paintings of 2021–23. Titled after the century since Weimar, with Otto Dix as its sharp companion. ISBN 978-3-7774-4749-0.
 - Google Books: https://www.google.com/search?tbm=bks&q=Hundert
@@ -534,7 +534,7 @@ Why collected / Carving dreams into linoleum
 
 ### 2. Der letzte Akt
 
-- Author: 展览图录
+- Author: Exhibition catalogue
 - Published: Museum im Kleihues-Bau, Kornwestheim, 2025
 - Note: Catalogue for the 2025 Kornwestheim solo show — figures, animals and stages rearranged for the museum.
 - Google Books: https://www.google.com/search?tbm=bks&q=Der%20letzte%20Akt
@@ -542,7 +542,7 @@ Why collected / Carving dreams into linoleum
 
 ### 3. Wasteland
 
-- Author: 展览图录
+- Author: Exhibition catalogue
 - Published: Museum Bensheim, 2024
 - Note: Catalogue for the 2024 Museum Bensheim show: ruins, waste ground and people still growing.
 - Google Books: https://www.google.com/search?tbm=bks&q=Wasteland

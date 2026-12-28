@@ -8,15 +8,15 @@ const WORKS_MAX = 20; // Masterworks capacity per artist (room shows the full se
 
 const UI = {
   readingList: { zh: "书单", en: "Reading List" },
-  downloadList: { zh: "下载完整书单（Markdown）", en: "Download the full reading list" },
+  downloadList: { zh: "下载完整书单", en: "Download the full reading list" },
   backTimeline: { zh: "作品回廊", en: "The Gallery" },
   timelineTitle: { zh: "时间轴", en: "Timeline" },
   enterArtist: { zh: "进入艺术家馆", en: "Enter the artist’s rooms" },
   enterArtistSub: { zh: "生平 · 阶段 · 代表作 · 馆藏 · 书单", en: "Life · Phases · Masterworks · Museums · Books" },
-  homeViewAll: { zh: "进入 {name} 的 room · 查看全部 {n} 件作品", en: "Enter {name}’s room · all {n} works" },
+  homeViewAll: { zh: "进入 {name} 的展厅 · 查看全部 {n} 件作品", en: "Enter {name}’s room · all {n} works" },
   featuredWorks: { zh: "三件代表作", en: "Three representative works" },
-  featuredWorksSub: { zh: "先看这三件，再进 room 慢慢逛", en: "Three to begin with — then wander the room" },
-  roomSwitch: { zh: "切换艺术家 room", en: "Switch room" },
+  featuredWorksSub: { zh: "先看这三件，再进展厅慢慢逛", en: "Three to begin with — then wander the room" },
+  roomSwitch: { zh: "切换艺术家展厅", en: "Switch room" },
   roomSwitchPrev: { zh: "上一位艺术家", en: "Previous artist" },
   roomSwitchNext: { zh: "下一位艺术家", en: "Next artist" },
   lookCloser: { zh: "细看", en: "A closer look" },
@@ -230,10 +230,10 @@ const ARTISTS = [
       { name: { zh: "斯福尔扎城堡", en: "Castello Sforzesco" }, city: { zh: "米兰", en: "Milan" }, text: { zh: "《隆达尼尼圣殇》，他最后一凿留下的身体。", en: "The Rondanini Pietà, the last body his chisel touched." } }
     ],
     books: [
-      { title: { zh: "米开朗琪罗：史诗一生（Michelangelo: His Epic Life）", en: "Michelangelo: His Epic Life" }, author: "Martin Gayford", year: "2013", publisher: "Fig Tree / Penguin", note: { zh: "最扎实的现代传记，把书信与账本里的米开朗琪罗还原成一个会疲惫、会算钱、会动笔写信的人。", en: "The most solid modern biography — Michelangelo restored to a man who tired, kept accounts and wrote letters." } },
-      { title: { zh: "米开朗琪罗：艺术家、人与他的时代（Michelangelo: The Artist, the Man, and His Times）", en: "Michelangelo: The Artist, the Man, and His Times" }, author: "William E. Wallace", year: "2010", publisher: "Cambridge University Press", note: { zh: "从委托人、朋友与对手的角度，看这位大师如何在人情里做事。", en: "The master seen through patrons, friends and rivals — art as a life among people." } },
-      { title: { zh: "米开朗琪罗（Michelangelo）", en: "Michelangelo" }, author: "Gilles Néret", publisher: "Taschen · Basic Art", note: { zh: "图版极佳的大开本入门，适合先看画，再读字。", en: "A generously illustrated entry point: look first, read after." } },
-      { title: { zh: "西斯廷礼拜堂：新的观看（The Sistine Chapel: A New Vision）", en: "The Sistine Chapel: A New Vision" }, author: "Heinrich W. Pfeiffer", year: "2007", publisher: "Abbeville Press", note: { zh: "逐格解读天顶画，配合图版一起看最过瘾。", en: "A scene-by-scene reading of the ceiling — best enjoyed beside the plates." } }
+      { title: { zh: "米开朗琪罗：史诗一生", en: "Michelangelo: His Epic Life" }, author: "Martin Gayford", year: "2013", publisher: "Fig Tree / Penguin", note: { zh: "最扎实的现代传记，把书信与账本里的米开朗琪罗还原成一个会疲惫、会算钱、会动笔写信的人。", en: "The most solid modern biography — Michelangelo restored to a man who tired, kept accounts and wrote letters." } },
+      { title: { zh: "米开朗琪罗：艺术家、人与他的时代", en: "Michelangelo: The Artist, the Man, and His Times" }, author: "William E. Wallace", year: "2010", publisher: "Cambridge University Press", note: { zh: "从委托人、朋友与对手的角度，看这位大师如何在人情里做事。", en: "The master seen through patrons, friends and rivals — art as a life among people." } },
+      { title: { zh: "米开朗琪罗", en: "Michelangelo" }, author: "Gilles Néret", publisher: "Taschen · Basic Art", note: { zh: "图版极佳的大开本入门，适合先看画，再读字。", en: "A generously illustrated entry point: look first, read after." } },
+      { title: { zh: "西斯廷礼拜堂：新的观看", en: "The Sistine Chapel: A New Vision" }, author: "Heinrich W. Pfeiffer", year: "2007", publisher: "Abbeville Press", note: { zh: "逐格解读天顶画，配合图版一起看最过瘾。", en: "A scene-by-scene reading of the ceiling — best enjoyed beside the plates." } }
     ],
     note: {
       zh: "他把一生都花在“不够”上：不够好，不够白，不够完整。可也正是在那些未完成的边缘，我第一次觉得石头是活的——它像人一样，会犹豫。",
@@ -350,10 +350,10 @@ const ARTISTS = [
       { name: { zh: "卢浮宫", en: "Musée du Louvre" }, city: { zh: "巴黎", en: "Paris" }, text: { zh: "路易十四胸像——一次短暂会面的长久回响。", en: "The bust of Louis XIV — the long echo of a single meeting." }, link: "https://www.louvre.fr/en" }
     ],
     books: [
-      { title: { zh: "贝尼尼：他的生活与他的罗马（Bernini: His Life and His Rome）", en: "Bernini: His Life and His Rome" }, author: "Franco Mormando", year: "2011", publisher: "University of Chicago Press", note: { zh: "把贝尼尼放回罗马的街道、宫廷与人情里，写得像一部时代剧。", en: "Bernini put back into the streets, court and gossip of Rome — it reads like a period drama." } },
-      { title: { zh: "贝尼尼：罗马巴洛克的雕塑家（Bernini: The Sculptor of the Roman Baroque）", en: "Bernini: The Sculptor of the Roman Baroque" }, author: "Rudolf Wittkower", year: "1955", publisher: "Phaidon", note: { zh: "艺术史家的经典研究，作品分析的标杆。", en: "The classic art-historical study; the benchmark for reading his sculptures." } },
-      { title: { zh: "贝尼尼：以泥塑形（Bernini: Sculpting in Clay）", en: "Bernini: Sculpting in Clay" }, author: "C. D. Dickerson III, Anthony Sigel, Ian Wardropper", year: "2012", publisher: "The Metropolitan Museum of Art / Yale", note: { zh: "看泥稿如何变成大理石——创作现场的“火候”。", en: "How clay sketches become marble — the heat of the workshop." } },
-      { title: { zh: "贝尼尼传（The Life of Gian Lorenzo Bernini）", en: "The Life of Gian Lorenzo Bernini" }, author: "Domenico Bernini（英译 Franco Mormando）", year: "2011", publisher: "Penn State University Press", note: { zh: "儿子写父亲的传记，一份带着深情也带着距离的一手文献。", en: "The son’s life of the father — a primary source, tender and distant at once." } }
+      { title: { zh: "贝尼尼：他的生活与他的罗马", en: "Bernini: His Life and His Rome" }, author: "Franco Mormando", year: "2011", publisher: "University of Chicago Press", note: { zh: "把贝尼尼放回罗马的街道、宫廷与人情里，写得像一部时代剧。", en: "Bernini put back into the streets, court and gossip of Rome — it reads like a period drama." } },
+      { title: { zh: "贝尼尼：罗马巴洛克的雕塑家", en: "Bernini: The Sculptor of the Roman Baroque" }, author: "Rudolf Wittkower", year: "1955", publisher: "Phaidon", note: { zh: "艺术史家的经典研究，作品分析的标杆。", en: "The classic art-historical study; the benchmark for reading his sculptures." } },
+      { title: { zh: "贝尼尼：以泥塑形", en: "Bernini: Sculpting in Clay" }, author: "C. D. Dickerson III, Anthony Sigel, Ian Wardropper", year: "2012", publisher: "The Metropolitan Museum of Art / Yale", note: { zh: "看泥稿如何变成大理石——创作现场的“火候”。", en: "How clay sketches become marble — the heat of the workshop." } },
+      { title: { zh: "贝尼尼传", en: "The Life of Gian Lorenzo Bernini" }, author: { zh: "多梅尼科·贝尼尼（Franco Mormando 英译）", en: "Domenico Bernini, trans. Franco Mormando" }, year: "2011", publisher: "Penn State University Press", note: { zh: "儿子写父亲的传记，一份带着深情也带着距离的一手文献。", en: "The son’s life of the father — a primary source, tender and distant at once." } }
     ],
     note: {
       zh: "贝尼尼从不掩饰他想打动你。他要你停下、抬头、倒吸一口气——很直白，很热烈。我喜欢他这种不讲道理的感染力：站在《圣特蕾莎》前，理性是最后才赶到的东西。",
@@ -471,10 +471,10 @@ const ARTISTS = [
       { name: { zh: "大都会艺术博物馆", en: "The Metropolitan Museum of Art" }, city: { zh: "纽约", en: "New York" }, text: { zh: "威尼斯组画与大量水彩。", en: "Venice watercolours and works on paper." }, link: "https://www.metmuseum.org/" }
     ],
     books: [
-      { title: { zh: "透纳（Turner）", en: "Turner" }, author: "Michael Bockemühl", publisher: "Taschen · Basic Art", note: { zh: "一册轻巧的入口，把“光的世界”讲得清清楚楚。", en: "A light-footed entry point that makes his “world of light” clear." } },
-      { title: { zh: "透纳：奇妙的心智（J. M. W. Turner: “A Wonderful Range of Mind”）", en: "J. M. W. Turner: “A Wonderful Range of Mind”" }, author: "John Gage", year: "1987", publisher: "Yale University Press", note: { zh: "关于色彩与观看的经典研究，读透纳绕不开的一本。", en: "The classic study of colour and seeing — unavoidable for reading Turner." } },
-      { title: { zh: "透纳：非凡的一生与时代（Turner: The Extraordinary Life and Momentous Times of J. M. W. Turner）", en: "Turner: The Extraordinary Life and Momentous Times of J. M. W. Turner" }, author: "Franny Moyle", year: "2016", publisher: "Viking", note: { zh: "把画家的倔强、吝啬与深情一并写进时代里。", en: "The painter’s stubbornness, meanness and tenderness, all set in their times." } },
-      { title: { zh: "现代画家（Modern Painters）", en: "Modern Painters" }, author: "John Ruskin", year: "1843", note: { zh: "为透纳辩护的那本书——从一位年轻批评家的笔下，透纳成为“现代”的开端。", en: "The defence of Turner — from a young critic’s pen, Turner becomes the beginning of the modern." } }
+      { title: { zh: "透纳", en: "Turner" }, author: "Michael Bockemühl", publisher: "Taschen · Basic Art", note: { zh: "一册轻巧的入口，把“光的世界”讲得清清楚楚。", en: "A light-footed entry point that makes his “world of light” clear." } },
+      { title: { zh: "透纳：奇妙的心智", en: "J. M. W. Turner: “A Wonderful Range of Mind”" }, author: "John Gage", year: "1987", publisher: "Yale University Press", note: { zh: "关于色彩与观看的经典研究，读透纳绕不开的一本。", en: "The classic study of colour and seeing — unavoidable for reading Turner." } },
+      { title: { zh: "透纳：非凡的一生与时代", en: "Turner: The Extraordinary Life and Momentous Times of J. M. W. Turner" }, author: "Franny Moyle", year: "2016", publisher: "Viking", note: { zh: "把画家的倔强、吝啬与深情一并写进时代里。", en: "The painter’s stubbornness, meanness and tenderness, all set in their times." } },
+      { title: { zh: "现代画家", en: "Modern Painters" }, author: "John Ruskin", year: "1843", note: { zh: "为透纳辩护的那本书——从一位年轻批评家的笔下，透纳成为“现代”的开端。", en: "The defence of Turner — from a young critic’s pen, Turner becomes the beginning of the modern." } }
     ],
     note: {
       zh: "透纳让我相信，风景画可以是关于人的：我们对风暴的恐惧、对落日的贪恋，都在那些快要化开的颜料里。他越到晚年越“看不见”，却越接近我们闭眼时看见的世界。",
@@ -593,10 +593,10 @@ const ARTISTS = [
       { name: { zh: "美国国家美术馆", en: "National Gallery of Art" }, city: { zh: "华盛顿", en: "Washington" }, text: { zh: "《撑阳伞的女人》与《议会大厦》。", en: "Woman with a Parasol and the Houses of Parliament." }, link: "https://www.nga.gov/" }
     ],
     books: [
-      { title: { zh: "莫奈：印象派的胜利（Monet: The Triumph of Impressionism）", en: "Monet: The Triumph of Impressionism" }, author: "Daniel Wildenstein", publisher: "Taschen", note: { zh: "最全的作品年表与图版，一本可以当画册收藏的厚书。", en: "The fullest catalogue and plates — a book to own as an album." } },
-      { title: { zh: "莫奈（Monet）", en: "Monet" }, author: "Christoph Heinrich", publisher: "Taschen · Basic Art", note: { zh: "轻巧的入门，适合先认识他的颜色。", en: "A compact introduction to his colour." } },
-      { title: { zh: "莫奈本人（Monet by Himself）", en: "Monet by Himself" }, author: "Richard Kendall（编）", year: "1989", note: { zh: "他自己的书信与访谈——比任何传记都更直接。", en: "His own letters and interviews — more direct than any biography." } },
-      { title: { zh: "不为人知的莫奈：色粉画与素描（The Unknown Monet: Pastels and Drawings）", en: "The Unknown Monet: Pastels and Drawings" }, author: "James A. Ganz & Richard Kendall", year: "2007", publisher: "Clark Art Institute / Yale", note: { zh: "在油画之外，补上他“手稿”的那一面。", en: "The draftsman beside the painter." } }
+      { title: { zh: "莫奈：印象派的胜利", en: "Monet: The Triumph of Impressionism" }, author: "Daniel Wildenstein", publisher: "Taschen", note: { zh: "最全的作品年表与图版，一本可以当画册收藏的厚书。", en: "The fullest catalogue and plates — a book to own as an album." } },
+      { title: { zh: "莫奈", en: "Monet" }, author: "Christoph Heinrich", publisher: "Taschen · Basic Art", note: { zh: "轻巧的入门，适合先认识他的颜色。", en: "A compact introduction to his colour." } },
+      { title: { zh: "莫奈本人", en: "Monet by Himself" }, author: { zh: "理查德·肯德尔（编）", en: "Richard Kendall (ed.)" }, year: "1989", note: { zh: "他自己的书信与访谈——比任何传记都更直接。", en: "His own letters and interviews — more direct than any biography." } },
+      { title: { zh: "不为人知的莫奈：色粉画与素描", en: "The Unknown Monet: Pastels and Drawings" }, author: "James A. Ganz & Richard Kendall", year: "2007", publisher: "Clark Art Institute / Yale", note: { zh: "在油画之外，补上他“手稿”的那一面。", en: "The draftsman beside the painter." } }
     ],
     note: {
       zh: "莫奈教给我的事很朴素：同一件事物，多看几次，每一次都不同，而且都值得。他老了以后眼睛几乎看不见，画的睡莲反而越来越像梦。也许真正的看见，从来不是用眼睛。",
@@ -690,10 +690,10 @@ const ARTISTS = [
       { name: { zh: "麦克迈克尔加拿大艺术收藏馆", en: "McMichael Canadian Art Collection" }, city: { zh: "克莱因堡", en: "Kleinburg" }, text: { zh: "与七人画派同室陈列的冬景。", en: "His winters alongside the Group of Seven." }, link: "https://mcmichael.com/" }
     ],
     books: [
-      { title: { zh: "克拉伦斯·加尼翁 1881–1942：梦一般的风景（Clarence Gagnon, 1881–1942: Dreaming the Landscape）", en: "Clarence Gagnon, 1881–1942: Dreaming the Landscape" }, author: "Hélène Sicotte & Michèle Grandbois", year: "2006", publisher: "Musée national des beaux-arts du Québec", note: { zh: "最权威的回顾展图录，研究加尼翁的必读。", en: "The definitive retrospective catalogue — essential for studying Gagnon." } },
-      { title: { zh: "玛丽亚·夏普德莱纳（Maria Chapdelaine，加尼翁插图版）", en: "Maria Chapdelaine (illustrated by Clarence Gagnon)" }, author: "Louis Hémon", year: "1933", note: { zh: "他配插图的经典小说，插图本身已是艺术品。找带加尼翁插图的版本。", en: "The classic novel he illustrated; the illustrations are artworks in their own right. Look for the Gagnon edition." } },
-      { title: { zh: "加拿大印象派：重新发现的旅程（Impressionism in Canada: A Journey of Rediscovery）", en: "Impressionism in Canada: A Journey of Rediscovery" }, author: "A. K. Prakash", year: "2015", publisher: "Arnoldsche", note: { zh: "把加尼翁放回加拿大印象派的脉络里。", en: "Places Gagnon within the current of Canadian Impressionism." } },
-      { title: { zh: "加拿大绘画简史（A Concise History of Canadian Painting）", en: "A Concise History of Canadian Painting" }, author: "Dennis Reid", publisher: "Oxford University Press", note: { zh: "先读一遍大历史，再回头看他的雪。", en: "Read the larger history first, then return to his snow." } }
+      { title: { zh: "克拉伦斯·加尼翁 1881–1942：梦一般的风景", en: "Clarence Gagnon, 1881–1942: Dreaming the Landscape" }, author: "Hélène Sicotte & Michèle Grandbois", year: "2006", publisher: "Musée national des beaux-arts du Québec", note: { zh: "最权威的回顾展图录，研究加尼翁的必读。", en: "The definitive retrospective catalogue — essential for studying Gagnon." } },
+      { title: { zh: "玛丽亚·夏普德莱纳（加尼翁插图版）", en: "Maria Chapdelaine (illustrated by Clarence Gagnon)" }, author: "Louis Hémon", year: "1933", note: { zh: "他配插图的经典小说，插图本身已是艺术品。找带加尼翁插图的版本。", en: "The classic novel he illustrated; the illustrations are artworks in their own right. Look for the Gagnon edition." } },
+      { title: { zh: "加拿大印象派：重新发现的旅程", en: "Impressionism in Canada: A Journey of Rediscovery" }, author: "A. K. Prakash", year: "2015", publisher: "Arnoldsche", note: { zh: "把加尼翁放回加拿大印象派的脉络里。", en: "Places Gagnon within the current of Canadian Impressionism." } },
+      { title: { zh: "加拿大绘画简史", en: "A Concise History of Canadian Painting" }, author: "Dennis Reid", publisher: "Oxford University Press", note: { zh: "先读一遍大历史，再回头看他的雪。", en: "Read the larger history first, then return to his snow." } }
     ],
     note: {
       zh: "第一次看到《红色雪橇》，是在一个没有雪的冬天。画里的雪却让我一下想起了小时候的早晨——那种冷是安静的，亮得像被人擦过。加尼翁画的不是风景，是北方人共有的童年。",
@@ -818,10 +818,10 @@ const ARTISTS = [
       { name: { zh: "洛杉矶郡立艺术博物馆", en: "LACMA" }, city: { zh: "洛杉矶", en: "Los Angeles" }, text: { zh: "《穆赫兰道：通往画室的路》——他画的那座城市。", en: "Mulholland Drive: The Road to the Studio — the city he painted." }, link: "https://www.lacma.org/" }
     ],
     books: [
-      { title: { zh: "大卫·霍克尼：更大的画面（David Hockney: A Bigger Picture）", en: "David Hockney: A Bigger Picture" }, author: "Marco Livingstone 等", year: "2012", publisher: "Royal Academy of Arts / Thames & Hudson", note: { zh: "2012 年皇家艺术学院大展图录，约克郡时期的集大成。", en: "The 2012 Royal Academy exhibition catalogue — the Yorkshire years in full." } },
-      { title: { zh: "春天不能被取消：霍克尼在诺曼底（Spring Cannot Be Cancelled: David Hockney in Normandy）", en: "Spring Cannot Be Cancelled: David Hockney in Normandy" }, author: "Martin Gayford & David Hockney", year: "2021", publisher: "Thames & Hudson", note: { zh: "与老友的对谈书信集：关于春天、光与一辈子画画这件事。", en: "Letters with an old friend on spring, light and a lifetime of painting." } },
-      { title: { zh: "隐秘的知识：重新发现古代大师的失传技法（Secret Knowledge）", en: "Secret Knowledge: Rediscovering the Lost Techniques of the Old Masters" }, author: "David Hockney", year: "2001", publisher: "Thames & Hudson", note: { zh: "他自己写的书：大师们是不是用了光学器械？“看”本身就是技术。", en: "His own book: did the old masters use lenses? Seeing is itself a technique." } },
-      { title: { zh: "大卫·霍克尼传（David Hockney: The Biography）", en: "David Hockney: The Biography" }, author: "Christopher Simon Sykes", year: "2011–2014", publisher: "Century / Doubleday", note: { zh: "两卷本传记，把那个永远好奇的约克郡男孩写活了。", en: "A two-volume life that brings the ever-curious Yorkshire boy alive." } }
+      { title: { zh: "大卫·霍克尼：更大的画面", en: "David Hockney: A Bigger Picture" }, author: { zh: "Marco Livingstone 等", en: "Marco Livingstone et al." }, year: "2012", publisher: "Royal Academy of Arts / Thames & Hudson", note: { zh: "2012 年皇家艺术学院大展图录，约克郡时期的集大成。", en: "The 2012 Royal Academy exhibition catalogue — the Yorkshire years in full." } },
+      { title: { zh: "春天不能被取消：霍克尼在诺曼底", en: "Spring Cannot Be Cancelled: David Hockney in Normandy" }, author: "Martin Gayford & David Hockney", year: "2021", publisher: "Thames & Hudson", note: { zh: "与老友的对谈书信集：关于春天、光与一辈子画画这件事。", en: "Letters with an old friend on spring, light and a lifetime of painting." } },
+      { title: { zh: "隐秘的知识：重新发现古代大师的失传技法", en: "Secret Knowledge: Rediscovering the Lost Techniques of the Old Masters" }, author: "David Hockney", year: "2001", publisher: "Thames & Hudson", note: { zh: "他自己写的书：大师们是不是用了光学器械？“看”本身就是技术。", en: "His own book: did the old masters use lenses? Seeing is itself a technique." } },
+      { title: { zh: "大卫·霍克尼传", en: "David Hockney: The Biography" }, author: "Christopher Simon Sykes", year: "2011–2014", publisher: "Century / Doubleday", note: { zh: "两卷本传记，把那个永远好奇的约克郡男孩写活了。", en: "A two-volume life that brings the ever-curious Yorkshire boy alive." } }
     ],
     note: {
       zh: "霍克尼让我意识到，明亮本身就是一种勇气。他七八十岁了，还在用 iPad 画春天、在诺曼底画四季——好像时间只是换了一种光。收藏他，其实是收藏一种“明天还可以更鲜亮”的信心。",
@@ -941,12 +941,12 @@ const ARTISTS = [
       { name: { zh: "德国联邦当代艺术收藏", en: "Sammlung zeitgenössischer Kunst der Bundesrepublik Deutschland" }, city: { zh: "波恩", en: "Bonn" }, text: { zh: "其作品被联邦收藏，并见于联邦银行、联邦议院等公共收藏；另有斯图加特美术馆、维琴察科波拉基金会、马德里 Colección Solo 等。", en: "In the federal collection and public holdings incl. the Bundesbank and Bundestag; also Kunstmuseum Stuttgart, Fondazione Coppola Vicenza and Colección Solo, Madrid." }, link: "https://www.bundeskunsthalle.de/" }
     ],
     books: [
-      { title: { zh: "Hundert", en: "Hundert" }, author: "Anna von Mandelsloh, Stefano Vastano, Marc Wellmann（编：Marc Wellmann）", year: "2025", publisher: "HIRMER Verlag", note: { zh: "《百年》系列画册：224 页、约 100 幅插图，收录 2021–2023 年的三十余幅大画。以“一百”为题回望魏玛与奥托·迪克斯，ISBN 978-3-7774-4749-0。", en: "The Hundert monograph: 224 pages, c. 100 illustrations, covering the thirty-plus large paintings of 2021–23. Titled after the century since Weimar, with Otto Dix as its sharp companion. ISBN 978-3-7774-4749-0." } },
-      { title: { zh: "Der letzte Akt（最后一幕）", en: "Der letzte Akt" }, author: "展览图录", year: "2025", publisher: "Museum im Kleihues-Bau, Kornwestheim", note: { zh: "2025 年科恩韦斯特海姆个展图录：在展览空间里重新编排人物、动物与舞台。", en: "Catalogue for the 2025 Kornwestheim solo show — figures, animals and stages rearranged for the museum." } },
-      { title: { zh: "Wasteland（荒原）", en: "Wasteland" }, author: "展览图录", year: "2024", publisher: "Museum Bensheim", note: { zh: "2024 年贝恩斯海姆个展图录：废墟、荒地与仍然生长的人。", en: "Catalogue for the 2024 Museum Bensheim show: ruins, waste ground and people still growing." } },
-      { title: { zh: "Leben zwischen den Stühlen（椅子之间的生活）", en: "Leben zwischen den Stühlen" }, author: "Ruprecht von Kaufmann", note: { zh: "围绕《椅子之间》与家庭系列的作品集，收入 2010 年代画作与创作手记。", en: "A monograph around Zwischen den Stühlen and the family cycles, with 2010s paintings and working notes." } },
-      { title: { zh: "Inside the Outside", en: "Inside the Outside" }, author: "Ruprecht von Kaufmann", note: { zh: "“两个人之间的相遇”计划：肖像、难民与陌生人的面孔，文字与画并置。", en: "The Encounter Between Two People project: portraits of refugees and strangers, images set beside text." } },
-      { title: { zh: "Bilderbuch（画册）", en: "Bilderbuch" }, author: "Ruprecht von Kaufmann", note: { zh: "跨越十年的 260 余幅小尺幅画作，像一本真正能翻的睡前故事书。", en: "More than 260 small-format paintings from a decade, laid out like a real bedside storybook." } }
+      { title: { zh: "一百", en: "Hundert" }, author: { zh: "Anna von Mandelsloh、Stefano Vastano、Marc Wellmann（编：Marc Wellmann）", en: "Anna von Mandelsloh, Stefano Vastano, Marc Wellmann (ed. Marc Wellmann)" }, year: "2025", publisher: "HIRMER Verlag", note: { zh: "《百年》系列画册：224 页、约 100 幅插图，收录 2021–2023 年的三十余幅大画。以“一百”为题回望魏玛与奥托·迪克斯，ISBN 978-3-7774-4749-0。", en: "The Hundert monograph: 224 pages, c. 100 illustrations, covering the thirty-plus large paintings of 2021–23. Titled after the century since Weimar, with Otto Dix as its sharp companion. ISBN 978-3-7774-4749-0." } },
+      { title: { zh: "最后一幕", en: "Der letzte Akt" }, author: { zh: "展览图录", en: "Exhibition catalogue" }, year: "2025", publisher: "Museum im Kleihues-Bau, Kornwestheim", note: { zh: "2025 年科恩韦斯特海姆个展图录：在展览空间里重新编排人物、动物与舞台。", en: "Catalogue for the 2025 Kornwestheim solo show — figures, animals and stages rearranged for the museum." } },
+      { title: { zh: "荒原", en: "Wasteland" }, author: { zh: "展览图录", en: "Exhibition catalogue" }, year: "2024", publisher: "Museum Bensheim", note: { zh: "2024 年贝恩斯海姆个展图录：废墟、荒地与仍然生长的人。", en: "Catalogue for the 2024 Museum Bensheim show: ruins, waste ground and people still growing." } },
+      { title: { zh: "椅子之间的生活", en: "Leben zwischen den Stühlen" }, author: "Ruprecht von Kaufmann", note: { zh: "围绕《椅子之间》与家庭系列的作品集，收入 2010 年代画作与创作手记。", en: "A monograph around Zwischen den Stühlen and the family cycles, with 2010s paintings and working notes." } },
+      { title: { zh: "内外之间", en: "Inside the Outside" }, author: "Ruprecht von Kaufmann", note: { zh: "“两个人之间的相遇”计划：肖像、难民与陌生人的面孔，文字与画并置。", en: "The Encounter Between Two People project: portraits of refugees and strangers, images set beside text." } },
+      { title: { zh: "图画书", en: "Bilderbuch" }, author: "Ruprecht von Kaufmann", note: { zh: "跨越十年的 260 余幅小尺幅画作，像一本真正能翻的睡前故事书。", en: "More than 260 small-format paintings from a decade, laid out like a real bedside storybook." } }
     ],
     note: {
       zh: "考夫曼让我重新相信“画”这件事：不用照片、不用模特，只凭想象，甚至把颜料从油毡上刻掉。那些歪斜的人影、夜路上的狗、一百年前的魏玛，都在说同一件事——绘画不是复制世界，而是追问它还能是什么。",

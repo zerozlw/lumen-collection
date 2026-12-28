@@ -49,9 +49,8 @@ function renderArtist(a) {
     '<section class="ap-hero">' +
     '<div class="ap-giant" aria-hidden="true">' + esc(a.no) + "</div>" +
     '<div class="ap-hero-text">' +
-    '<div class="ap-eyebrow">' + esc(loc(a.era)) + " · " + esc(other(a.era)) + " · " + esc(loc(a.place)) + "</div>" +
+    '<div class="ap-eyebrow">' + esc(loc(a.era)) + " · " + esc(loc(a.place)) + "</div>" +
     '<h1 class="ap-name">' + esc(loc(a.name)) + "</h1>" +
-    '<p class="ap-alt">' + esc(other(a.name)) + "</p>" +
     '<div class="ap-meta"><b>' + esc(yearsDash(a)) + "</b> · " + esc(loc(a.full)) + "</div>" +
     '<p class="ap-epithet">' + esc(loc(a.epithet)) + "</p>" +
     '<p class="ap-intro">' + esc(loc(a.intro)) + "</p>";
@@ -166,7 +165,7 @@ function renderArtist(a) {
       .map((b, i) => {
         const links = bookSearchLinks(b);
         const title = state.lang === "zh" ? "《" + loc(b.title) + "》" : loc(b.title);
-        const by = [b.author, b.publisher, b.year].filter(Boolean).join(" · ");
+        const by = [loc(b.author), b.publisher, b.year].filter(Boolean).join(" · ");
         return (
           '<div class="book"><div class="book-no">' + pad2(i + 1) + "</div>" +
           "<div>" +
@@ -200,11 +199,11 @@ function renderArtist(a) {
     '<button class="ap-next-btn prev" data-artist-prev="' + prev.id + '">' +
     '<span class="k">← ' + esc(t("prevArtist")) + "</span>" +
     '<span class="n">' + esc(loc(prev.name)) + "</span>" +
-    '<span class="e">' + esc(other(prev.name)) + " · " + esc(yearsDash(prev)) + "</span></button>" +
+    '<span class="e">' + esc(yearsDash(prev)) + "</span></button>" +
     '<button class="ap-next-btn next" data-artist-next="' + next.id + '">' +
     '<span class="k">' + esc(t("nextArtist")) + " →</span>" +
     '<span class="n">' + esc(loc(next.name)) + "</span>" +
-    '<span class="e">' + esc(other(next.name)) + " · " + esc(yearsDash(next)) + "</span></button>" +
+    '<span class="e">' + esc(yearsDash(next)) + "</span></button>" +
     "</div>";
 
   const foot = '<div class="ap-foot">' + esc(t("credits")) + "</div>";
@@ -239,18 +238,17 @@ function buildReadingList(lang) {
   );
   lines.push("");
   ARTISTS.forEach((a) => {
-    const nameOther = isZh ? a.name.en : a.name.zh;
-    lines.push("## " + a.no + " · " + pick(a.name) + " " + nameOther + "（" + a.years + "）");
+    lines.push("## " + a.no + " · " + pick(a.name) + (isZh ? "（" : " (") + a.years + (isZh ? "）" : ")"));
     lines.push("");
-    lines.push((isZh ? "全名 / Full name: " : "Full name / 全名: ") + pick(a.full));
-    lines.push((isZh ? "生卒 / Dates: " : "Dates / 生卒: ") + a.years + " · " + pick(a.place));
-    lines.push((isZh ? "收藏理由 / " : "Why collected / ") + pick(a.epithet));
+    lines.push((isZh ? "全名: " : "Full name: ") + pick(a.full));
+    lines.push((isZh ? "生卒: " : "Dates: ") + a.years + " · " + pick(a.place));
+    lines.push((isZh ? "收藏理由: " : "Why collected: ") + pick(a.epithet));
     lines.push("");
     a.books.forEach((b, i) => {
       const links = bookSearchLinks(b);
       lines.push("### " + (i + 1) + ". " + pick(b.title));
       lines.push("");
-      lines.push("- " + (isZh ? "作者" : "Author") + ": " + b.author);
+      lines.push("- " + (isZh ? "作者" : "Author") + ": " + pick(b.author));
       if (b.publisher || b.year) {
         lines.push("- " + (isZh ? "出版" : "Published") + ": " + [b.publisher, b.year].filter(Boolean).join(", "));
       }

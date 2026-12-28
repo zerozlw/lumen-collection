@@ -669,9 +669,9 @@ function corridorSectionHTML(a, idx) {
     "<figcaption><b>" + esc(t("profile")) + " · " + esc(loc(a.name)) + "</b>" + esc(loc(a.portraitNote) || "") + "</figcaption>" +
     "</figure>" +
     '<div class="g-intro-text">' +
-    '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(loc(a.era)) + " · " + esc(other(a.era)) + "</div>" +
+    '<div class="g-chapter">' + esc(a.no) + " / " + pad2(total) + " · " + esc(loc(a.era)) + "</div>" +
     '<h2 class="g-name"><button class="g-name-btn" data-artist="' + a.id + '">' +
-    '<span>' + esc(loc(a.name)) + '</span><span class="g-alt">' + esc(other(a.name)) + "</span></button></h2>" +
+    "<span>" + esc(loc(a.name)) + "</span></button></h2>" +
     '<div class="g-meta"><b>' + esc(dashYears(a.years)) + "</b> · " + esc(loc(a.place)) + "</div>" +
     '<p class="g-epithet">' + esc(loc(a.epithet)) + "</p>" +
     '<p class="g-bio">' + esc(loc(a.intro)) + "</p>" +
@@ -886,7 +886,6 @@ function lightboxHTML() {
     '<div class="lb-right">' +
     '<div class="lb-eyebrow">' + esc(loc(a.name)) + " · " + esc(loc(a.era)) + "</div>" +
     '<h2 class="lb-title">' + esc(loc(w.title)) + "</h2>" +
-    '<p class="lb-alt">' + esc(other(w.title)) + "</p>" +
     '<div class="lb-year">' + esc(w.year) + "</div>" +
     '<dl class="lb-placard">' + rows + "</dl>" +
     (w.note ? '<p class="lb-note">' + esc(loc(w.note)) + "</p>" : "") +
