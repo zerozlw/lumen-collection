@@ -1576,7 +1576,7 @@ function initFavMap(opts) {
       minZoom: 2,
       maxZoom: 11,
       zoomControl: false,
-      scrollWheelZoom: false,
+      scrollWheelZoom: true,
       worldCopyJump: true,
       attributionControl: true
     });
