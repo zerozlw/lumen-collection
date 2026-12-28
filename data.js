@@ -1,7 +1,7 @@
 /* =====================================================================
    zooollery — 收藏图录内容数据 (bilingual zh / en)
-   All artwork images live in assets/img/. Hockney works are represented by
-   original stylised colour plates (no image file) for copyright reasons.
+   All artwork images live in assets/img/ (real reproductions for every work,
+   including Hockney and Kaufmann; copyright remains with the respective holders).
    ===================================================================== */
 
 const UI = {
@@ -663,28 +663,28 @@ const ARTISTS = [
       }
     ],
     works: [
-      { id: "ho-splash", plate: "splash", title: { zh: "大水花", en: "A Bigger Splash" }, year: "1967", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
+      { id: "ho-splash", img: "assets/img/ho-splash.jpg", title: { zh: "大水花", en: "A Bigger Splash" }, year: "1967", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
         note: { zh: "画面里没有跳水的人，只有刚溅起的水花——那一瞬比任何人物都更在场。", en: "No diver in the picture — only the splash just raised. That instant is more present than any figure." },
         link: "https://www.tate.org.uk/art/artworks/hockney-a-bigger-splash-t03254" },
-      { id: "ho-clarks", plate: "clarks", title: { zh: "克拉克夫妇与珀西", en: "Mr and Mrs Clark and Percy" }, year: "1970–1971", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
+      { id: "ho-clarks", img: "assets/img/ho-clarks.jpg", title: { zh: "克拉克夫妇与珀西", en: "Mr and Mrs Clark and Percy" }, year: "1970–1971", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
         note: { zh: "一对新婚夫妇、一只白猫。猫在丈夫这边，不在妻子这边——婚姻里的张力全在构图上。", en: "Newlyweds and a white cat. The cat is on his side, not hers — the tension of a marriage in one composition." },
         link: "https://www.tate.org.uk/art/artworks/hockney-mr-and-mrs-clark-and-percy-t01269" },
-      { id: "ho-portrait", plate: "portrait", title: { zh: "艺术家肖像（泳池与两个人像）", en: "Portrait of an Artist (Pool with Two Figures)" }, year: "1972", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "私人收藏", en: "Private collection" },
+      { id: "ho-portrait", img: "assets/img/ho-portrait.jpg", title: { zh: "艺术家肖像（泳池与两个人像）", en: "Portrait of an Artist (Pool with Two Figures)" }, year: "1972", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "私人收藏", en: "Private collection" },
         note: { zh: "一个人在水里，一个人穿红衣站在岸上。2018 年以 9030 万美元售出，创下当时在世艺术家的拍卖纪录。", en: "One figure in the water, another in red on the bank. Sold in 2018 for $90.3 million — then a record for a living artist." },
         link: "https://www.christies.com/en/lot/lot-6171867" },
-      { id: "ho-drive", plate: "drive", title: { zh: "穆赫兰道：通往画室的路", en: "Mulholland Drive: The Road to the Studio" }, year: "1980", medium: { zh: "布面丙烯 · 多块拼贴", en: "Acrylic on canvas, multiple panels" }, museum: { zh: "洛杉矶郡立艺术博物馆 · 洛杉矶", en: "LACMA · Los Angeles" },
+      { id: "ho-drive", img: "assets/img/ho-drive.jpg", title: { zh: "穆赫兰道：通往画室的路", en: "Mulholland Drive: The Road to the Studio" }, year: "1980", medium: { zh: "布面丙烯 · 多块拼贴", en: "Acrylic on canvas, multiple panels" }, museum: { zh: "洛杉矶郡立艺术博物馆 · 洛杉矶", en: "LACMA · Los Angeles" },
         note: { zh: "从空中俯瞰洛杉矶的蜿蜒道路，像把车窗外的一切摊平在画布上。", en: "Los Angeles from the air, the winding road spread flat like a windshield unfolded onto canvas." },
         link: "https://collections.lacma.org/object/45065" },
-      { id: "ho-canyon", plate: "canyon", title: { zh: "更大的大峡谷", en: "A Bigger Grand Canyon" }, year: "1998", medium: { zh: "布面丙烯 · 60 块画布", en: "Oil / acrylic on 60 canvases" }, museum: { zh: "澳大利亚国家美术馆 · 堪培拉", en: "National Gallery of Australia · Canberra" },
+      { id: "ho-canyon", img: "assets/img/ho-canyon.jpg", title: { zh: "更大的大峡谷", en: "A Bigger Grand Canyon" }, year: "1998", medium: { zh: "布面丙烯 · 60 块画布", en: "Oil / acrylic on 60 canvases" }, museum: { zh: "澳大利亚国家美术馆 · 堪培拉", en: "National Gallery of Australia · Canberra" },
         note: { zh: "由 60 块画布拼成的大峡谷，让观众像转动头部一样看风景。", en: "Sixty canvases joined into one Grand Canyon, asking the viewer to turn their head like a tourist." },
         link: "https://searchthecollection.nga.gov.au/object/20923" },
-      { id: "ho-garrowby", plate: "garrowby", title: { zh: "加罗比山", en: "Garrowby Hill" }, year: "1998", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "波士顿美术馆 · 波士顿", en: "Museum of Fine Arts · Boston" },
+      { id: "ho-garrowby", img: "assets/img/ho-garrowby.jpg", title: { zh: "加罗比山", en: "Garrowby Hill" }, year: "1998", medium: { zh: "布面丙烯", en: "Acrylic on canvas" }, museum: { zh: "波士顿美术馆 · 波士顿", en: "Museum of Fine Arts · Boston" },
         note: { zh: "约克郡的丘陵被画成一条通往天际的路，田野像拼布一样铺开。", en: "The Yorkshire Wolds painted as a road leading straight to the sky, fields spread like a patchwork quilt." },
         link: "https://collections.mfa.org/search/garrowby%20hill/objects" },
-      { id: "ho-trees", plate: "trees", title: { zh: "沃特附近的大树", en: "Bigger Trees Near Warter" }, year: "2007", medium: { zh: "布面油画 · 50 块画布", en: "Oil on 50 canvases" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
+      { id: "ho-trees", img: "assets/img/ho-trees.jpg", title: { zh: "沃特附近的大树", en: "Bigger Trees Near Warter" }, year: "2007", medium: { zh: "布面油画 · 50 块画布", en: "Oil on 50 canvases" }, museum: { zh: "泰特不列颠 · 伦敦", en: "Tate Britain · London" },
         note: { zh: "50 块画布拼接的约克郡早春。他把它挂满一面墙，又在屋顶上架起画架。", en: "Fifty joined canvases of an early Yorkshire spring — painted from a scaffold on the roof and hung as one wall." },
         link: "https://www.tate.org.uk/art/artworks/hockney-bigger-trees-near-warter-or-ou-peinture-sur-le-motif-pour-le-nouvel-age-post-t12887" },
-      { id: "ho-spring", plate: "spring", title: { zh: "2011 年沃德盖特东约克郡的春天到来", en: "The Arrival of Spring in Woldgate, East Yorkshire in 2011" }, year: "2011", medium: { zh: "iPad 绘画", en: "iPad drawings" }, museum: { zh: "多处及私人收藏", en: "Various collections" },
+      { id: "ho-spring", img: "assets/img/ho-spring.jpg", title: { zh: "2011 年沃德盖特东约克郡的春天到来", en: "The Arrival of Spring in Woldgate, East Yorkshire in 2011" }, year: "2011", medium: { zh: "iPad 绘画", en: "iPad drawings" }, museum: { zh: "多处及私人收藏", en: "Various collections" },
         note: { zh: "每天一张 iPad 画，记录同一段路的春天。他喜欢那种可以立刻放大、再画一笔的感觉。", en: "An iPad drawing a day, recording spring along one lane. He loved that he could zoom, draw again, start over." },
         link: "https://www.thedavidhockneyfoundation.org/chronology/2011" }
     ],
@@ -769,23 +769,23 @@ const ARTISTS = [
       }
     ],
     works: [
-      { id: "hu-flamingo", plate: "rvkFlamingo", title: { zh: "火烈鸟革命", en: "Die Flamingo Revolution" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
+      { id: "hu-flamingo", img: "assets/img/hu-flamingo.jpg", title: { zh: "火烈鸟革命", en: "Die Flamingo Revolution" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
         note: { zh: "暮色里一个提粉色袋子的老人、一只蓝灰色的狗、一个穿荧光绿外套奔跑的人。Hundert 系列中最早被认出的面孔之一：荒诞、温柔，又有点不安。", en: "At dusk an old man with a pink bag, a blue-grey dog, a runner in a lime jacket. One of the first faces of Hundert: absurd, tender and faintly unsettling." } },
-      { id: "hu-manifest", plate: "rvkManifest", title: { zh: "宣言", en: "Manifest" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
+      { id: "hu-manifest", img: "assets/img/hu-manifest.jpg", title: { zh: "宣言", en: "Manifest" }, year: "2023", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（Hundert 系列）", en: "Private collection (Hundert)" },
         note: { zh: "一张侧脸的近景：青蓝色的皮肤、金绿色的头发、亮得发光的眼睛。像一张一百年前的海报，也像今天的社交媒体头像。", en: "A close profile: turquoise skin, olive-gold hair, an eye lit like a lamp. It looks like a poster from a century ago, and like today’s profile picture." } },
-      { id: "hu-herbst", plate: "rvkHerbst", title: { zh: "秋日傍晚", en: "Herbstabend" }, year: "2025", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "Haus am Lützowplatz · 柏林（HERBST，2025–26）", en: "Haus am Lützowplatz · Berlin (HERBST, 2025–26)" },
+      { id: "hu-herbst", img: "assets/img/hu-herbst.jpg", title: { zh: "秋日傍晚", en: "Herbstabend" }, year: "2025", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "Haus am Lützowplatz · 柏林（HERBST，2025–26）", en: "Haus am Lützowplatz · Berlin (HERBST, 2025–26)" },
         note: { zh: "从高处俯看一座庭院：斜窗、垃圾桶、黄色货车、几组低声说话的人。巨大的尺幅让日常变得像舞台布景。", en: "A courtyard seen from above: slanting windows, bins, a yellow van, groups of people murmuring. Its huge scale turns the everyday into stage scenery." } },
-      { id: "hu-wal", plate: "rvkWal", title: { zh: "白鲸", en: "Der weiße Wal" }, year: "2024", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "蓝骑士艺术 · 上海（2024）", en: "Bluerider ART · Shanghai (2024)" },
+      { id: "hu-wal", img: "assets/img/hu-wal.jpg", title: { zh: "白鲸", en: "Der weiße Wal" }, year: "2024", medium: { zh: "亚麻油毡上的油画与聚酯薄膜拼贴", en: "Oil and Mylar collage on linoleum" }, museum: { zh: "蓝骑士艺术 · 上海（2024）", en: "Bluerider ART · Shanghai (2024)" },
         note: { zh: "绿松石色海面上，一条白鲸托起小船；水下，一个穿芥末黄裤子的人死死抓住船沿。梅尔维尔的巨大沉默，被他画成一场温柔的搏斗。", en: "On a turquoise sea a white whale lifts a small boat; underwater a figure in mustard trousers clings to its edge. Melville’s vast silence becomes a tender struggle." } },
-      { id: "hu-eltern", plate: "rvkEltern", title: { zh: "我的父母（当他们像我如今这般年纪）", en: "Meine Eltern (als sie so alt waren wie ich jetzt)" }, year: "2018", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+      { id: "hu-eltern", img: "assets/img/hu-eltern.jpg", title: { zh: "我的父母（当他们像我如今这般年纪）", en: "Meine Eltern (als sie so alt waren wie ich jetzt)" }, year: "2018", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
         note: { zh: "母亲涂着蓝嘴唇，父亲穿着巴伐利亚皮裤，两人坐在黄色沙发上。白色的刮痕横贯画面，像时间从照片上擦过。", en: "Mother with blue lips, father in Bavarian leather breeches, both on a yellow sofa. White scrapes run across the picture like time dragged over a photograph." } },
-      { id: "hu-ogygia", plate: "rvkOgygia", title: { zh: "逃离奥吉吉亚", en: "Die Flucht von Ogygia" }, year: "2014", medium: { zh: "亚麻油毡上的油画、丙烯与聚酯薄膜拼贴", en: "Oil, acrylic and Mylar collage on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+      { id: "hu-ogygia", img: "assets/img/hu-ogygia.jpg", title: { zh: "逃离奥吉吉亚", en: "Die Flucht von Ogygia" }, year: "2014", medium: { zh: "亚麻油毡上的油画、丙烯与聚酯薄膜拼贴", en: "Oil, acrylic and Mylar collage on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
         note: { zh: "奥吉吉亚是荷马笔下卡吕普索困住奥德修斯的岛。金黄的田地、幽灵般的白船、右侧伸来的巨大手臂——归途从来不是一条直线。", en: "Ogygia is the island where Calypso kept Odysseus. A yellow field, a ghostly white boat, a giant arm reaching in from the right — the way home is never a straight line." } },
-      { id: "hu-fabel", plate: "rvkFabel", title: { zh: "寓言", en: "Fabel" }, year: "2014", medium: { zh: "布面油画与丙烯 · 四联", en: "Oil and acrylic on canvas, four panels" }, museum: { zh: "乔治·科尔贝博物馆 · 柏林（2014）", en: "Georg Kolbe Museum · Berlin (2014)" },
+      { id: "hu-fabel", img: "assets/img/hu-fabel.jpg", title: { zh: "寓言", en: "Fabel" }, year: "2014", medium: { zh: "布面油画与丙烯 · 四联", en: "Oil and acrylic on canvas, four panels" }, museum: { zh: "乔治·科尔贝博物馆 · 柏林（2014）", en: "Georg Kolbe Museum · Berlin (2014)" },
         note: { zh: "八米宽的环形剧场：马、粉象、条纹球、白色拱廊、从天上缓缓降下的人。他把寓言画成一座谁都可以走进去的游乐园。", en: "An eight-metre ring of theatre: a horse, pink elephants, a striped ball, white arcades, a figure descending from the sky. He paints a fable as an amusement park anyone can walk into." } },
-      { id: "hu-entertainer", plate: "rvkEntertainer", title: { zh: "表演者", en: "Der Entertainer" }, year: "2017", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
+      { id: "hu-entertainer", img: "assets/img/hu-entertainer.jpg", title: { zh: "表演者", en: "Der Entertainer" }, year: "2017", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏", en: "Private collection" },
         note: { zh: "一个穿浅薄荷色西装的男人瘫在芥末黄扶手椅上，头顶升起一根白色的烟。表演结束之后的那几秒，才是最真实的表演。", en: "A man in a pale mint suit slumps in a mustard armchair, a white column of smoke rising above his head. The few seconds after the show are the truest performance." } },
-      { id: "hu-fake", plate: "rvkFake", title: { zh: "塑料假树", en: "Fake Plastic Trees" }, year: "2021", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（In the Street）", en: "Private collection (In the Street)" },
+      { id: "hu-fake", img: "assets/img/hu-fake.jpg", title: { zh: "塑料假树", en: "Fake Plastic Trees" }, year: "2021", medium: { zh: "亚麻油毡上的油画", en: "Oil on linoleum" }, museum: { zh: "私人收藏（In the Street）", en: "Private collection (In the Street)" },
         note: { zh: "青绿色瓷砖浴室：浴缸里躺着一个女人，前景一个男人蹲着，眼前蒙着一团白光。漂浮的灯泡像宗教画里的光晕——一个明亮却失神的现代场景。", en: "A teal-tiled bathroom: a woman lies in the tub while a man crouches in the foreground, a white glare blotting his eyes. Floating bulbs stand in for haloes — a bright, distracted modern scene." } }
     ],
     museums: [
