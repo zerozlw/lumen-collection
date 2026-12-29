@@ -205,6 +205,19 @@ function displayNameOf(profile) {
   });
   return words.join(" ") || local || profile.email || "";
 }
+function randomNameOf() {
+  const zh = [
+    ["清晨", "午后", "黄昏", "夜半", "远山", "晴窗", "海边", "旧城"],
+    ["看画人", "收藏家", "漫游者", "旅人", "观画者"]
+  ];
+  const en = [
+    ["Quiet", "Curious", "Wandering", "Afternoon", "Window-lit", "Coastal", "Old-town"],
+    ["Collector", "Traveller", "Viewer", "Wanderer", "Visitor"]
+  ];
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  if (state.lang === "en") return pick(en[0]) + " " + pick(en[1]);
+  return pick(zh[0]) + pick(zh[1]);
+}
 function initialsOf(name) {
   const parts = String(name || "").trim().split(/\s+/).filter(Boolean);
   if (!parts.length) return "·";
@@ -256,17 +269,16 @@ function storageReady() {
     return false;
   }
 }
-function loginAccount(emailRaw, nameRaw) {
+function loginAccount(emailRaw) {
   const email = normalizeEmail(emailRaw);
   if (!isEmail(email)) return { ok: false, error: "email" };
   if (!storageReady()) return { ok: false, error: "storage" };
   const accounts = loadAccounts();
   const prev = accounts[email] || null;
   const now = new Date().toISOString();
-  const typedName = typeof nameRaw === "string" ? nameRaw.trim().slice(0, 40) : "";
   const profile = {
     email: email,
-    name: typedName || (prev && prev.name) || displayNameOf({ email: email }),
+    name: (prev && prev.name) || randomNameOf(),
     joinedAt: (prev && prev.joinedAt) || now,
     lastLoginAt: now,
     logins: ((prev && prev.logins) || 0) + 1
@@ -354,8 +366,6 @@ function authModalHTML(mode) {
     '<label class="auth-label" for="auth-email">' + esc(t("authEmailLabel")) + "</label>" +
     '<input class="auth-input" id="auth-email" data-auth-email data-auth-field="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="' + esc(t("authEmailPh")) + '" value="' + esc(emailVal) + '">' +
     '<p class="auth-err" data-auth-err="email" role="alert"></p>' +
-    '<label class="auth-label" for="auth-name">' + esc(t("authNameLabel")) + '<span class="auth-opt">' + esc(t("authNameOpt")) + "</span></label>" +
-    '<input class="auth-input" id="auth-name" data-auth-name name="name" type="text" autocomplete="nickname" maxlength="40" placeholder="' + esc(t("authNamePh")) + '">' +
     '<p class="auth-err" data-auth-err="general" role="alert"></p>' +
     '<button class="btn-primary auth-submit" type="submit"><span>' + esc(t("authSubmit")) + '</span><span class="arr">→</span></button>' +
     "</form>" +
@@ -441,7 +451,6 @@ function refreshAccountUI() {
 }
 function submitAuthForm(form) {
   const emailEl = form.querySelector("[data-auth-email]");
-  const nameEl = form.querySelector("[data-auth-name]");
   const errEmail = form.querySelector('[data-auth-err="email"]');
   const errGen = form.querySelector('[data-auth-err="general"]');
   if (errEmail) errEmail.textContent = "";
@@ -457,7 +466,7 @@ function submitAuthForm(form) {
     if (emailEl) { emailEl.classList.add("bad"); emailEl.focus(); }
     return;
   }
-  const res = loginAccount(norm, nameEl ? nameEl.value : "");
+  const res = loginAccount(norm);
   if (!res.ok) {
     if (errGen) errGen.textContent = t(res.error === "storage" ? "authErrStorage" : "authErrEmailInvalid");
     return;
