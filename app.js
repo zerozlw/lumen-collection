@@ -368,6 +368,7 @@ function authModalHTML(mode) {
     '<label class="auth-label" for="auth-email">' + esc(t("authEmailLabel")) + "</label>" +
     '<input class="auth-input" id="auth-email" data-auth-email data-auth-field="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="' + esc(t("authEmailPh")) + '" value="' + esc(emailVal) + '">' +
     '<p class="auth-err" data-auth-err="email" role="alert"></p>' +
+    '<p class="auth-known" data-auth-known' + (known ? "" : " hidden") + "></p>" +
     '<div class="auth-name-field"' + (known ? " hidden" : "") + ">" +
     '<label class="auth-label" for="auth-name">' + esc(t("authNameLabel")) + '<span class="auth-opt">' + esc(t("authNameNew")) + "</span></label>" +
     '<input class="auth-input" id="auth-name" data-auth-name data-auth-field="name" name="name" type="text" autocomplete="nickname" maxlength="40" placeholder="' + esc(t("authNamePh")) + '">' +
@@ -408,11 +409,17 @@ function syncAuthNameField(holder) {
   if (!holder) return;
   const emailEl = holder.querySelector("[data-auth-email]");
   const wrap = holder.querySelector(".auth-name-field");
+  const knownEl = holder.querySelector("[data-auth-known]");
   if (!emailEl || !wrap) return;
   const email = normalizeEmail(emailEl.value);
-  const known = isEmail(email) && Object.prototype.hasOwnProperty.call(loadAccounts(), email);
-  wrap.hidden = !!known;
-  if (known) {
+  const accounts = isEmail(email) ? loadAccounts() : {};
+  const profile = Object.prototype.hasOwnProperty.call(accounts, email) ? accounts[email] : null;
+  wrap.hidden = !!profile;
+  if (knownEl) {
+    knownEl.hidden = !profile;
+    knownEl.textContent = profile ? tf("authWelcomeBack", { name: displayNameOf(profile) }) : "";
+  }
+  if (profile) {
     const nameEl = holder.querySelector("[data-auth-name]");
     const err = holder.querySelector('[data-auth-err="name"]');
     if (nameEl) { nameEl.classList.remove("bad"); }

@@ -114,6 +114,7 @@ const UI = {
   authNamePh: { zh: "例如 Zoe", en: "e.g. Zoe" },
   authSubmit: { zh: "登录并继续", en: "Sign in and continue" },
   authErrNameRequired: { zh: "请先填写昵称。", en: "Please enter a name." },
+  authWelcomeBack: { zh: "欢迎回来，{name} —— 这个邮箱会沿用已保存的昵称与收藏。", en: "Welcome back, {name} — this email keeps its saved name and collection." },
   authErrEmailRequired: { zh: "请先填写邮箱。", en: "Please enter your email address." },
   authErrEmailInvalid: { zh: "邮箱格式好像不太对，检查一下？", en: "That email doesn’t look quite right — please check it." },
   authErrStorage: { zh: "浏览器禁用了本地存储，暂时无法登录。", en: "This browser has local storage disabled, so sign-in is unavailable." },
