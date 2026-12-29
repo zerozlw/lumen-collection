@@ -125,8 +125,8 @@ function brandBtn() {
     '<span class="brand-en">zooollery</span></button>'
   );
 }
-function dlBooksBtn(cls) {
-  return '<button class="' + (cls || "link-btn") + '" data-dl-books>' + esc(t("downloadList")) + " ↓</button>";
+function booksNavBtn(cls) {
+  return '<button class="' + (cls || "link-btn") + '" data-go="#/books">' + esc(t("booksIndex")) + "</button>";
 }
 function heartSVG(cls) {
   return (
@@ -743,7 +743,7 @@ function renderCorridor() {
   return (
     '<div class="corridor" id="corridor" style="--tint:' + a0.color + ";--tint-soft:" + hexToRgba(a0.color, 0.13) + '">' +
     '<header class="topbar">' + brandBtn() +
-    '<div class="topbar-right">' + dlBooksBtn() + favNavBtn() + accountBtn() + langBtn() + "</div></header>" +
+    '<div class="topbar-right">' + booksNavBtn() + favNavBtn() + accountBtn() + langBtn() + "</div></header>" +
     '<main class="corridor-main">' +
     ARTISTS.map((a, i) => corridorSectionHTML(a, i)).join("") +
     "</main>" +
@@ -1071,23 +1071,6 @@ function bindZoom(holder) {
     { passive: false }
   );
   media.addEventListener("dragstart", (e) => e.preventDefault());
-}
-
-/* ---------------------------------------------------------------------
-   Reading list download
-   --------------------------------------------------------------------- */
-function downloadReadingList() {
-  const lang = state.lang;
-  const md = buildReadingList(lang);
-  const blob = new Blob(["﻿" + md], { type: "text/markdown;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "zooollery-reading-list-" + lang + ".md";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1200);
 }
 
 /* ---------------------------------------------------------------------
@@ -2017,6 +2000,65 @@ function focusPlaceOnMap(placeId) {
 }
 
 /* ---------------------------------------------------------------------
+   Book index page (#/books) — search + artist filter
+   --------------------------------------------------------------------- */
+let booksFilter = "all";
+let booksQuery = "";
+
+function applyBooksFilter() {
+  const tokens = booksQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const cards = document.querySelectorAll("[data-bk-card]");
+  const shownByGroup = {};
+  let shown = 0;
+  Array.prototype.forEach.call(cards, (card) => {
+    const aid = card.getAttribute("data-bk-artist");
+    const hay = card.getAttribute("data-bk-q") || "";
+    const okArtist = booksFilter === "all" || booksFilter === aid;
+    const okQuery = !tokens.length || tokens.every((tk) => hay.indexOf(tk) !== -1);
+    const show = okArtist && okQuery;
+    card.hidden = !show;
+    if (show) {
+      shown++;
+      shownByGroup[aid] = (shownByGroup[aid] || 0) + 1;
+    }
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bk-group]"), (g) => {
+    g.hidden = !(shownByGroup[g.getAttribute("data-bk-group")] > 0);
+  });
+  const shownEl = document.querySelector("[data-bk-shown]");
+  if (shownEl) shownEl.textContent = tf("booksShown", { n: shown, total: cards.length });
+  const empty = document.querySelector("[data-bk-empty]");
+  if (empty) empty.hidden = shown !== 0;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-bk-filter]"), (chip) => {
+    const on = (chip.getAttribute("data-bk-filter") || "all") === booksFilter;
+    chip.classList.toggle("on", on);
+    chip.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function bindBooksPage() {
+  const input = document.querySelector("[data-bk-search]");
+  if (input) {
+    input.value = booksQuery;
+    input.addEventListener("input", () => {
+      booksQuery = input.value;
+      applyBooksFilter();
+    });
+  }
+  applyBooksFilter();
+}
+
+function renderBooksInto(opts) {
+  const keepScroll = opts && opts.keepScroll ? window.scrollY || 0 : 0;
+  const app = document.getElementById("app");
+  if (!app) return;
+  app.innerHTML = renderBooksPage();
+  bindBooksPage();
+  if (keepScroll) window.scrollTo({ top: keepScroll, behavior: "instant" });
+  syncFavButtons();
+}
+
+/* ---------------------------------------------------------------------
    Rendering into #app
    --------------------------------------------------------------------- */
 function renderCorridorInto() {
@@ -2040,6 +2082,8 @@ function updateTitle() {
     if (a) s = loc(a.name) + " — zooollery";
   } else if (state.view === "favorites") {
     s = zh ? "zooollery — 如果我在旅行" : "zooollery — If I Were Travelling";
+  } else if (state.view === "books") {
+    s = "zooollery — " + t("booksIndexTitle");
   }
   document.title = s;
 }
@@ -2054,6 +2098,9 @@ function parseHash(hash) {
   if (seg[0] === "favorites") {
     return { view: "favorites", artistId: null };
   }
+  if (seg[0] === "books") {
+    return { view: "books", artistId: null };
+  }
   if (seg[0] === "artist" && seg[1] && ARTIST_INDEX[seg[1]] !== undefined) {
     return { view: "artist", artistId: seg[1] };
   }
@@ -2067,6 +2114,23 @@ function parseHash(hash) {
 function route() {
   if (state.lb) closeLightbox();
   const r = parseHash();
+  if (r.view === "books") {
+    destroyFavMap();
+    if (state.view !== "books") {
+      booksFilter = "all";
+      booksQuery = "";
+    }
+    if (typeof artistObserver !== "undefined" && artistObserver) {
+      artistObserver.disconnect();
+      artistObserver = null;
+    }
+    state.view = "books";
+    state.artistId = null;
+    renderBooksInto();
+    window.scrollTo({ top: 0, behavior: "instant" });
+    updateTitle();
+    return;
+  }
   if (r.view === "favorites") {
     if (state.view !== "favorites") {
       favDetailPlace = null;
@@ -2135,6 +2199,8 @@ function toggleLang() {
     const y = window.scrollY || 0;
     renderFavoritesInto({ keepView: true });
     window.scrollTo({ top: y, behavior: "instant" });
+  } else if (state.view === "books") {
+    renderBooksInto({ keepScroll: true });
   }
   updateTitle();
 }
@@ -2144,7 +2210,8 @@ function toggleLang() {
    --------------------------------------------------------------------- */
 const CLICK_SELECTOR =
   "[data-fav],[data-fav-drawer],[data-fav-drawer-close],[data-fav-scrim],[data-fav-detail-close],[data-fav-detail-switch],[data-fav-card-open]," +
-  "[data-map-place],[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle],[data-dl-books]," +
+  "[data-map-place],[data-work],[data-artist],[data-go],[data-tl-idx],[data-lang-toggle]," +
+  "[data-bk-filter],[data-bk-reset],[data-book-jump]," +
   "[data-lb-close],[data-lb-prev],[data-lb-next],[data-scroll],[data-artist-prev],[data-artist-next]," +
   "[data-auth-open],[data-account-open],[data-auth-close],[data-auth-logout],[data-auth-map]";
 
@@ -2248,7 +2315,24 @@ function onDocClick(e) {
     return;
   }
   if (tgt.hasAttribute("data-lang-toggle")) { toggleLang(); return; }
-  if (tgt.hasAttribute("data-dl-books")) { downloadReadingList(); return; }
+  if (tgt.hasAttribute("data-bk-filter")) {
+    booksFilter = tgt.getAttribute("data-bk-filter") || "all";
+    applyBooksFilter();
+    return;
+  }
+  if (tgt.hasAttribute("data-bk-reset")) {
+    booksFilter = "all";
+    booksQuery = "";
+    const bkInput = document.querySelector("[data-bk-search]");
+    if (bkInput) bkInput.value = "";
+    applyBooksFilter();
+    return;
+  }
+  if (tgt.hasAttribute("data-book-jump")) {
+    const bkEl = document.getElementById(tgt.getAttribute("data-book-jump"));
+    if (bkEl) bkEl.scrollIntoView({ behavior: prefersReduced() ? "auto" : "smooth", block: "start" });
+    return;
+  }
   if (tgt.hasAttribute("data-artist-prev")) { go("#/artist/" + tgt.getAttribute("data-artist-prev")); return; }
   if (tgt.hasAttribute("data-artist-next")) { go("#/artist/" + tgt.getAttribute("data-artist-next")); return; }
   if (tgt.hasAttribute("data-scroll")) {

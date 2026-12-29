@@ -28,6 +28,35 @@ function bookSearchLinks(book) {
   };
 }
 
+function bookCoverAlt(b) {
+  return tf("booksCoverAlt", { t: loc(b.title) });
+}
+
+function bookTitleText(b) {
+  return state.lang === "zh" ? "《" + loc(b.title) + "》" : loc(b.title);
+}
+
+function bookCoverHTML(b, cls) {
+  if (!b.cover) return "";
+  return (
+    '<figure class="' + (cls || "book-cover") + '">' +
+    '<img src="' + esc(b.cover) + '" alt="' + esc(bookCoverAlt(b)) + '" loading="lazy" decoding="async">' +
+    "</figure>"
+  );
+}
+
+function bookLinksHTML(b, cls) {
+  const links = bookSearchLinks(b);
+  return (
+    '<div class="' + (cls || "book-links") + '">' +
+    '<a class="book-link" href="' + links.google + '" target="_blank" rel="noopener">' + esc(t("bookGoogle")) + " ↗</a>" +
+    (state.lang === "zh"
+      ? '<a class="book-link" href="' + links.douban + '" target="_blank" rel="noopener">' + esc(t("bookDouban")) + " ↗</a>"
+      : "") +
+    "</div>"
+  );
+}
+
 function apSecHead(rn, key, subKey) {
   return (
     '<div class="ap-sec-head"><span class="ap-sec-no">' + rn + "</span>" +
@@ -158,33 +187,42 @@ function renderArtist(a) {
     "</div></section>";
 
   /* ---------- V · books ---------- */
+  const jumpChips = a.books
+    .map((b, i) => {
+      const bid = "book-" + a.id + "-" + (i + 1);
+      return (
+        '<button class="bk-jump" data-book-jump="' + bid + '" title="' + esc(loc(b.title)) + '">' +
+        '<span class="bk-jump-no">' + pad2(i + 1) + "</span>" +
+        '<span class="bk-jump-t">' + esc(loc(b.title)) + "</span></button>"
+      );
+    })
+    .join("");
   const books =
     '<section class="ap-sec" id="sec-books">' + apSecHead("V", "secBooks", "secBooksSub") +
+    '<div class="book-index"><span class="book-index-k">' + esc(t("booksIndexJump")) + "</span>" +
+    '<div class="book-index-list">' + jumpChips + "</div></div>" +
     '<div class="books">' +
     a.books
       .map((b, i) => {
-        const links = bookSearchLinks(b);
-        const title = state.lang === "zh" ? "《" + loc(b.title) + "》" : loc(b.title);
+        const bid = "book-" + a.id + "-" + (i + 1);
         const by = [loc(b.author), b.publisher, b.year].filter(Boolean).join(" · ");
         return (
-          '<div class="book"><div class="book-no">' + pad2(i + 1) + "</div>" +
-          "<div>" +
-          '<h3 class="book-title">' + esc(title) + "</h3>" +
+          '<article class="book" id="' + bid + '">' +
+          bookCoverHTML(b, "book-cover") +
+          '<div class="book-no">' + pad2(i + 1) + "</div>" +
+          '<div class="book-main">' +
+          '<h3 class="book-title">' + esc(bookTitleText(b)) + "</h3>" +
           '<div class="book-by">' + esc(by) + "</div>" +
           '<p class="book-note">' + esc(loc(b.note)) + "</p>" +
           "</div>" +
-          '<div class="book-links">' +
-          '<a class="book-link" href="' + links.google + '" target="_blank" rel="noopener">' + esc(t("bookGoogle")) + " ↗</a>" +
-          (state.lang === "zh"
-            ? '<a class="book-link" href="' + links.douban + '" target="_blank" rel="noopener">' + esc(t("bookDouban")) + " ↗</a>"
-            : "") +
-          "</div></div>"
+          bookLinksHTML(b, "book-links") +
+          "</article>"
         );
       })
       .join("") +
     "</div>" +
     '<div class="books-foot"><p>' + esc(t("booksFoot")) + "</p>" +
-    '<button class="btn-dark" data-dl-books>' + esc(t("downloadList")) + " ↓</button></div>" +
+    '<button class="btn-dark" data-go="#/books">' + esc(t("booksIndexBtn")) + " →</button></div>" +
     "</section>";
 
   /* ---------- VI · collector's note ---------- */
@@ -269,6 +307,96 @@ function buildReadingList(lang) {
 }
 
 /* ---------------------------------------------------------------------
+   Book index page (#/books) — searchable, filterable by artist
+   --------------------------------------------------------------------- */
+function bookSearchHaystack(a, b) {
+  return [
+    b.title && b.title.zh, b.title && b.title.en,
+    b.author && b.author.zh, b.author && b.author.en, typeof b.author === "string" ? b.author : "",
+    b.publisher, b.year,
+    a.name && a.name.zh, a.name && a.name.en
+  ]
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase();
+}
+
+function renderBooksPage() {
+  const total = ARTISTS.reduce((n, a) => n + a.books.length, 0);
+  const chips = ARTISTS.map(
+    (a) =>
+      '<button class="bp-chip" data-bk-filter="' + a.id + '" aria-pressed="false" style="--chip-tint:' + a.color + '">' +
+      '<i class="bp-chip-dot" aria-hidden="true"></i>' + esc(loc(a.name)) + " <b>" + a.books.length + "</b></button>"
+  ).join("");
+  const groups = ARTISTS.map((a, ai) => {
+    const cards = a.books
+      .map((b, i) => {
+        const by = [loc(b.author), b.publisher, b.year].filter(Boolean).join(" · ");
+        return (
+          '<article class="bk-card" data-bk-card data-bk-artist="' + a.id + '" data-bk-q="' + esc(bookSearchHaystack(a, b)) + '">' +
+          bookCoverHTML(b, "bk-cover") +
+          '<div class="bk-body">' +
+          '<div class="bk-no">' + esc(a.no) + " · " + pad2(i + 1) + "</div>" +
+          '<h3 class="bk-title">' + esc(bookTitleText(b)) + "</h3>" +
+          '<div class="bk-by">' + esc(by) + "</div>" +
+          '<p class="bk-note">' + esc(loc(b.note)) + "</p>" +
+          bookLinksHTML(b, "bk-links") +
+          "</div></article>"
+        );
+      })
+      .join("");
+    return (
+      '<section class="bk-group" data-bk-group="' + a.id + '" style="--tint:' + a.color + ";--tint-soft:" + hexToRgba(a.color, 0.13) + '">' +
+      '<div class="bk-group-head">' +
+      '<span class="bk-group-no">' + esc(a.no) + "</span>" +
+      '<h2 class="bk-group-name"><button data-artist="' + a.id + '">' + esc(loc(a.name)) + "</button></h2>" +
+      '<span class="bk-group-meta">' + esc(dashYears(a.years)) + " · " + esc(tf("booksCount", { n: a.books.length })) + "</span>" +
+      '<button class="bk-group-link" data-artist="' + a.id + '">' + esc(t("enterArtist")) + " →</button>" +
+      "</div>" +
+      '<div class="bk-grid">' + cards + "</div>" +
+      "</section>"
+    );
+  }).join("");
+  const searchIcon =
+    '<svg class="bp-search-ico" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false">' +
+    '<circle cx="10.8" cy="10.8" r="6.4"/><path d="M15.6 15.6 20.4 20.4"/></svg>';
+  return (
+    '<div class="bp" id="books-page">' +
+    '<header class="topbar">' +
+    '<div class="bp-brand">' + brandBtn() +
+    '<button class="ap-back" data-go="#/">← ' + esc(t("backTimeline")) + "</button></div>" +
+    '<div class="topbar-right">' + favNavBtn() + accountBtn() + langBtn() + "</div>" +
+    "</header>" +
+    '<main class="bp-main">' +
+    '<div class="bp-hero">' +
+    '<div class="bp-eyebrow">' + esc(t("readingList")) + "</div>" +
+    '<h1 class="bp-title">' + esc(t("booksIndexTitle")) + "</h1>" +
+    '<p class="bp-sub">' + esc(t("booksIndexSub")) + "</p>" +
+    '<div class="bp-stats">' + esc(tf("booksStats", { a: ARTISTS.length, n: total })) + "</div>" +
+    "</div>" +
+    '<div class="bp-tools">' +
+    '<div class="bp-search">' + searchIcon +
+    '<input type="search" data-bk-search placeholder="' + esc(t("booksSearchPh")) + '" aria-label="' + esc(t("booksSearchAria")) + '" autocomplete="off" spellcheck="false">' +
+    "</div>" +
+    '<div class="bp-chips" role="group" aria-label="' + esc(t("booksFilterAria")) + '">' +
+    '<button class="bp-chip on" data-bk-filter="all" aria-pressed="true">' + esc(t("booksFilterAll")) + " <b>" + total + "</b></button>" +
+    chips +
+    "</div>" +
+    '<div class="bp-shown" data-bk-shown aria-live="polite">' + esc(tf("booksShown", { n: total, total: total })) + "</div>" +
+    "</div>" +
+    '<div class="bp-groups">' + groups + "</div>" +
+    '<div class="bp-empty" data-bk-empty hidden>' +
+    "<p>" + esc(t("booksEmpty")) + "</p>" +
+    '<button class="btn-outline" data-bk-reset>' + esc(t("booksReset")) + "</button>" +
+    "</div>" +
+    '<div class="bp-foot"><p>' + esc(t("booksFoot")) + "</p></div>" +
+    "</main>" +
+    '<footer class="g-foot">' + esc(t("credits")) + "</footer>" +
+    "</div>"
+  );
+}
+
+/* ---------------------------------------------------------------------
    Scroll-spy for the sticky section nav
    --------------------------------------------------------------------- */
 let artistObserver = null;
@@ -313,5 +441,5 @@ function bindArtistPage() {
 }
 
 if (typeof module !== "undefined" && module.exports) {
-  module.exports = { renderArtist, buildReadingList, bindArtistPage, bookSearchLinks };
+  module.exports = { renderArtist, renderBooksPage, buildReadingList, bindArtistPage, bookSearchLinks };
 }
