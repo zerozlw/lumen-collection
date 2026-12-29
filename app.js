@@ -1100,6 +1100,7 @@ let favMarkers = {};
 let favDetailPlace = null;
 let favDrawerOpen = false;
 let favCityInfo = {};
+let favCardsTick = null;
 
 function favoritesData() {
   const entries = state.favs.map((id) => WORK_INDEX[id]).filter(Boolean);
@@ -1484,6 +1485,14 @@ function destroyFavMap() {
   favCluster = null;
   favMarkers = {};
   favCityInfo = {};
+  if (favCardsTick) {
+    if (favCardsTick.raf && typeof window !== "undefined" && typeof window.cancelAnimationFrame === "function") {
+      window.cancelAnimationFrame(favCardsTick.id);
+    } else {
+      clearTimeout(favCardsTick.id);
+    }
+    favCardsTick = null;
+  }
 }
 
 function buildFavCityInfo(d) {
@@ -1691,6 +1700,10 @@ function positionFavCards() {
     ];
     let best = cands[0];
     let bestScore = Infinity;
+    const pinL = a.pt.x - 22;
+    const pinT = a.pt.y - 56;
+    const pinW = 44;
+    const pinH = 58;
     for (let i = 0; i < cands.length; i++) {
       const c = cands[i];
       let overlap = 0;
@@ -1701,10 +1714,13 @@ function positionFavCards() {
         const oy = Math.min(c.top + a.h, b.top + b.h) - Math.max(c.top, b.top);
         if (ox > 0 && oy > 0) overlap += ox * oy;
       }
+      const pox = Math.min(c.left + a.w, pinL + pinW) - Math.max(c.left, pinL);
+      const poy = Math.min(c.top + a.h, pinT + pinH) - Math.max(c.top, pinT);
+      const pinOverlap = pox > 0 && poy > 0 ? pox * poy : 0;
       const dx = Math.max(c.left - a.pt.x, 0, a.pt.x - (c.left + a.w));
       const dy = Math.max(c.top - a.pt.y, 0, a.pt.y - (c.top + a.h));
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const score = overlap * 1000 + dist + (c.side === "above" || c.side === "below" ? 10 : 0);
+      const score = overlap * 1000 + pinOverlap * 1000 + dist + (c.side === "above" || c.side === "below" ? 10 : 0);
       if (score < bestScore) {
         bestScore = score;
         best = c;
@@ -1937,8 +1953,8 @@ function initFavMap(opts) {
     favMarkers[p.id] = marker;
   });
   if (typeof cluster.addTo === "function") cluster.addTo(map);
-  map.on("move zoom", positionFavCards);
-  map.on("resize", positionFavCards);
+  map.on("move zoom", scheduleFavCards);
+  map.on("resize", scheduleFavCards);
   map.on("click", function () {
     if (favDetailPlace) closeFavDetail();
   });
@@ -1949,6 +1965,19 @@ function initFavMap(opts) {
     }
   }, 80);
   positionFavCards();
+}
+
+function scheduleFavCards() {
+  if (favCardsTick) return;
+  const run = function () {
+    favCardsTick = null;
+    positionFavCards();
+  };
+  if (typeof window !== "undefined" && typeof window.requestAnimationFrame === "function") {
+    favCardsTick = { raf: true, id: window.requestAnimationFrame(run) };
+  } else {
+    favCardsTick = { raf: false, id: setTimeout(run, 16) };
+  }
 }
 
 function renderFavoritesInto(opts) {
