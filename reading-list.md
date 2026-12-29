@@ -40,6 +40,14 @@
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 - 豆瓣: https://search.douban.com/book/subject_search?search_text=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 
+### 5. 名人传
+
+- 作者: 罗曼·罗兰
+- 出版: Cahiers de la Quinzaine, 1906
+- 简介: 罗曼·罗兰“巨人三传”的合集——《贝多芬传》《米开朗琪罗传》《托尔斯泰传》；傅雷的译本让它在中文世界几乎无人不晓，写米开朗琪罗的这一卷最沉稳。
+- Google Books: https://www.google.com/search?tbm=bks&q=Heroes%3A%20Beethoven%2C%20Michelangelo%2C%20Tolstoy
+- 豆瓣: https://search.douban.com/book/subject_search?search_text=Heroes%3A%20Beethoven%2C%20Michelangelo%2C%20Tolstoy
+
 ## 02 · 贝尼尼（1598 — 1680）
 
 全名: 吉安·洛伦佐·贝尼尼
@@ -327,6 +335,14 @@ Why collected: Setting free the figure imprisoned in the stone
 - Note: A scene-by-scene reading of the ceiling — best enjoyed beside the plates.
 - Google Books: https://www.google.com/search?tbm=bks&q=The%20Sistine%20Chapel%3A%20A%20New%20Vision
 - Douban: https://search.douban.com/book/subject_search?search_text=The%20Sistine%20Chapel%3A%20A%20New%20Vision
+
+### 5. Heroes: Beethoven, Michelangelo, Tolstoy
+
+- Author: Romain Rolland
+- Published: Cahiers de la Quinzaine, 1906
+- Note: Romain Rolland’s trio of lives in one volume — Beethoven, Michelangelo and Tolstoy. The Michelangelo essay, written in 1906, is the quiet centre of the set.
+- Google Books: https://www.google.com/search?tbm=bks&q=Heroes%3A%20Beethoven%2C%20Michelangelo%2C%20Tolstoy
+- Douban: https://search.douban.com/book/subject_search?search_text=Heroes%3A%20Beethoven%2C%20Michelangelo%2C%20Tolstoy
 
 ## 02 · Bernini (1598 — 1680)
 

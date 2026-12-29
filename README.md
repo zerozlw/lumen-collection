@@ -16,7 +16,7 @@ A private collection catalogue — a gallery of works, and the lives, places and
   - 登出后顶部与收藏页回到未登录状态，收藏仍保留在原邮箱名下，再次用同一邮箱登录即可恢复
 - **收藏 Favourites** — 每件作品卡片右上角与灯箱内都有一颗心，点一下即可收藏；未登录时点击会先弹出邮箱登录并在登录成功后自动完成这次收藏；顶部入口显示收藏数，并会跨标签页同步
 - **如果我在旅行 If I Were Travelling** (`#/favorites`) — 未登录时地图上显示登录引导（不展示他人/本机收藏）；登录后显示「{称呼} 的私人旅行地图」与地图主人邮箱，按城市与展馆整理该邮箱收藏的作品：每座城市下面列出对应画廊/博物馆的名称、地址、官网，以及在这里能看到哪几件收藏；手绘水彩地图为每个有收藏的展馆打上带数量的图钉（聚合簇 + 弹出作品清单），点「在地图上看」可定位到对应图钉；未能定位到具体展馆的收藏（私人收藏等）会在页面底部单独列出
-- **推荐书单与书单索引** — 每本书都展示封面书影，并附 Google Books / 豆瓣搜索外链；艺术家页书单顶部有本页索引（点书名直接跳到对应书目），底部按钮进入完整书单索引 [`#/books`](https://zerozlw.github.io/lumen-collection/#/books)：可按书名、作者、出版社、年份搜索，也可按艺术家筛选，分组展示 30 本书的封面与简介；仓库里的 [`reading-list.md`](reading-list.md) 保留为静态纯文本镜像（不再提供下载按钮）
+- **推荐书单与书单索引** — 每本书都展示封面书影，并附 Google Books / 豆瓣搜索外链；艺术家页书单顶部有本页索引（点书名直接跳到对应书目），底部按钮进入完整书单索引 [`#/books`](https://zerozlw.github.io/lumen-collection/#/books)：可按书名、作者、出版社、年份搜索，也可按艺术家筛选，分组展示 31 本书的封面与简介；仓库里的 [`reading-list.md`](reading-list.md) 保留为静态纯文本镜像（不再提供下载按钮）
 
 ## Structure
 
@@ -28,7 +28,7 @@ plates.js        original flat-colour SVG plates (fallback, currently unused)
 artist.js        artist page + book index page renderer, reading-list builder
 app.js           state, hash router, gallery corridor, lightbox, local email accounts, favourites page, events
 assets/img/      138 images (131 works + 7 portraits)
-assets/img/books/ 30 book cover images (≤500px, edition reference only)
+assets/img/books/ 31 book cover images (≤500px, edition reference only)
 assets/fonts/    self-hosted Array / Bespoke Serif / Sora woff2 files
 assets/vendor/   Leaflet 1.9.4 + Leaflet.markercluster 1.5.3 (vendored locally)
 reading-list.md  static reading list (中 + EN)
