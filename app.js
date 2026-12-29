@@ -269,16 +269,17 @@ function storageReady() {
     return false;
   }
 }
-function loginAccount(emailRaw) {
+function loginAccount(emailRaw, nameRaw) {
   const email = normalizeEmail(emailRaw);
   if (!isEmail(email)) return { ok: false, error: "email" };
   if (!storageReady()) return { ok: false, error: "storage" };
   const accounts = loadAccounts();
   const prev = accounts[email] || null;
   const now = new Date().toISOString();
+  const typedName = typeof nameRaw === "string" ? nameRaw.trim().slice(0, 40) : "";
   const profile = {
     email: email,
-    name: (prev && prev.name) || randomNameOf(),
+    name: (prev && prev.name) || typedName || randomNameOf(),
     joinedAt: (prev && prev.joinedAt) || now,
     lastLoginAt: now,
     logins: ((prev && prev.logins) || 0) + 1
@@ -352,6 +353,7 @@ function authModalHTML(mode) {
       if (isEmail(last)) emailVal = normalizeEmail(last);
     }
   } catch (e) {}
+  const known = emailVal && Object.prototype.hasOwnProperty.call(loadAccounts(), emailVal);
   return (
     '<div class="auth-backdrop" data-auth-backdrop></div>' +
     '<div class="auth-modal auth-login" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">' +
@@ -366,6 +368,11 @@ function authModalHTML(mode) {
     '<label class="auth-label" for="auth-email">' + esc(t("authEmailLabel")) + "</label>" +
     '<input class="auth-input" id="auth-email" data-auth-email data-auth-field="email" name="email" type="email" autocomplete="email" maxlength="254" required placeholder="' + esc(t("authEmailPh")) + '" value="' + esc(emailVal) + '">' +
     '<p class="auth-err" data-auth-err="email" role="alert"></p>' +
+    '<div class="auth-name-field"' + (known ? " hidden" : "") + ">" +
+    '<label class="auth-label" for="auth-name">' + esc(t("authNameLabel")) + '<span class="auth-opt">' + esc(t("authNameNew")) + "</span></label>" +
+    '<input class="auth-input" id="auth-name" data-auth-name data-auth-field="name" name="name" type="text" autocomplete="nickname" maxlength="40" placeholder="' + esc(t("authNamePh")) + '">' +
+    '<p class="auth-err" data-auth-err="name" role="alert"></p>' +
+    "</div>" +
     '<p class="auth-err" data-auth-err="general" role="alert"></p>' +
     '<button class="btn-primary auth-submit" type="submit"><span>' + esc(t("authSubmit")) + '</span><span class="arr">→</span></button>' +
     "</form>" +
@@ -390,10 +397,27 @@ function renderAuthModal() {
       if (err) err.textContent = "";
       const gen = holder.querySelector('[data-auth-err="general"]');
       if (gen) gen.textContent = "";
+      if (field === "email") syncAuthNameField(holder);
     });
   });
+  syncAuthNameField(holder);
   const first = holder.querySelector(authMode === "login" ? "[data-auth-email]" : "[data-auth-close]");
   if (first) first.focus({ preventScroll: true });
+}
+function syncAuthNameField(holder) {
+  if (!holder) return;
+  const emailEl = holder.querySelector("[data-auth-email]");
+  const wrap = holder.querySelector(".auth-name-field");
+  if (!emailEl || !wrap) return;
+  const email = normalizeEmail(emailEl.value);
+  const known = isEmail(email) && Object.prototype.hasOwnProperty.call(loadAccounts(), email);
+  wrap.hidden = !!known;
+  if (known) {
+    const nameEl = holder.querySelector("[data-auth-name]");
+    const err = holder.querySelector('[data-auth-err="name"]');
+    if (nameEl) { nameEl.classList.remove("bad"); }
+    if (err) err.textContent = "";
+  }
 }
 function setAuthBackgroundInert(on) {
   const app = document.getElementById("app");
@@ -451,9 +475,12 @@ function refreshAccountUI() {
 }
 function submitAuthForm(form) {
   const emailEl = form.querySelector("[data-auth-email]");
+  const nameEl = form.querySelector("[data-auth-name]");
   const errEmail = form.querySelector('[data-auth-err="email"]');
+  const errName = form.querySelector('[data-auth-err="name"]');
   const errGen = form.querySelector('[data-auth-err="general"]');
   if (errEmail) errEmail.textContent = "";
+  if (errName) errName.textContent = "";
   if (errGen) errGen.textContent = "";
   const norm = normalizeEmail(emailEl ? emailEl.value : "");
   if (!norm) {
@@ -466,7 +493,14 @@ function submitAuthForm(form) {
     if (emailEl) { emailEl.classList.add("bad"); emailEl.focus(); }
     return;
   }
-  const res = loginAccount(norm);
+  const known = Object.prototype.hasOwnProperty.call(loadAccounts(), norm);
+  const typedName = nameEl ? nameEl.value.trim() : "";
+  if (!known && !typedName) {
+    if (errName) errName.textContent = t("authErrNameRequired");
+    if (nameEl) { nameEl.classList.add("bad"); nameEl.focus(); }
+    return;
+  }
+  const res = loginAccount(norm, typedName);
   if (!res.ok) {
     if (errGen) errGen.textContent = t(res.error === "storage" ? "authErrStorage" : "authErrEmailInvalid");
     return;

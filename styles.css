@@ -2735,6 +2735,7 @@ img { max-width: 100%; }
   color: var(--ink-2);
 }
 .auth-form .auth-label:first-child { margin-top: 0; }
+.auth-name-field[hidden] { display: none; }
 .auth-opt {
   font-size: 10px;
   letter-spacing: .06em;
